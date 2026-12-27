@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
+  "homepage": "https://malbakkum.vercel.app",
   "engines": {
     "node": ">=20.9.0"
   },
