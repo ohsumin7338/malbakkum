@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.next-rehearsal/
+.cache/
+.env
+.env.*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+.rehearsal-data/
+
+# 내부 기획 메모와 가상 자료 영상은 공개하지 않는다
+docs/brief/
+demo/rehearsal*
+demo/*.webm

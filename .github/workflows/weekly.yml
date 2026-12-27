@@ -1,0 +1,26 @@
+# 완료된 새 판이 있는지 확인해 최소 파생 자료만 커밋한다. 커밋이 배포를 부른다. 실패하면 이전 배포가 그대로 남는다.
+# 켜는 법: 저장소 Variables에 GENRANK_SYNC_ENABLED=true, Secrets에 GENRANK_API_KEY
+name: weekly-sync
+on:
+  schedule: [{ cron: '17 1 * * 1,2,3' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: weekly-sync
+jobs:
+  sync:
+    if: vars.GENRANK_SYNC_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run sync
+        env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
+      - run: npm run validate && npm test && npm run build
+      - run: |
+          git config user.name "malbakkum-sync"
+          git config user.email "sync@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "data: 새 측정 판" && git push)
