@@ -78,3 +78,5 @@
   .line { font-size: 1.5rem; padding: 20px 0; }
   .preview { grid-template-columns: 420px 1fr; }
 }
+
+.wide { width: 100%; } .wide > div { max-width: none; }

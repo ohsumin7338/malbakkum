@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { PairList, Source } from '@/components/bits'
 import { Seats } from '@/components/Finding'
-import { findingOf } from '@/core/finding.mjs'
+import { leadOf } from '@/core/finding.mjs'
 import { bookSlugs, decode, isNew, pairsOfBook } from '@/lib/data'
 import { bookPath, genrank } from '@/lib/site'
 
@@ -25,7 +25,7 @@ export default async function Book({ params }: P) {
     <main id="main" className="wrap page">
       <div>
         <h1>{book.name}</h1>
-        <p className="lead">{findingOf(items[0].pair).lead}. 같은 책이 서로 다른 질문의 답에 나왔습니다. 질문한 사람이 다르면 첫 문장도 달라져야 합니다.</p>
+        <p className="lead">{leadOf(items[0].pair)}. 같은 책이 서로 다른 질문의 답에 나왔습니다. 질문한 사람이 다르면 첫 문장도 달라져야 합니다.</p>
       </div>
       <section aria-labelledby="asked">
         <h2 id="asked" style={{ marginBottom: 12 }}>이 책이 나온 질문</h2>

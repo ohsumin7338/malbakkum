@@ -2,31 +2,31 @@
 // 질문 원문에서 '어떤 청중인가'를 읽는 편집 규칙. GenRank의 분류가 아니라 말바꿈의 자체 분류다.
 // opener는 전부 직접 쓴 예문이다. AI 답변 인용도, 책 줄거리도 아니다.
 
-/** @typedef {{ key: string, label: string, match: RegExp, opener: string | null, situation?: boolean }} Context */
+/** @typedef {{ key: string, short: string, label: string, match: RegExp, opener: string | null, situation?: boolean }} Context */
 
 /** @type {Context[]} 위에서부터 먼저 맞는 것 하나. 목적과 상황이 장르보다 먼저다. */
 export const CONTEXTS = [
-  { key: 'relationship', label: '사람 사이가 고민인 독자', match: /인간\s?관계|대인|대화법|소통|커뮤니케이션|사람들?과의/, opener: '미안하다는 말을 자꾸 내일로 미룬 적 있나요?', situation: true },
-  { key: 'leadership', label: '팀을 이끄는 독자', match: /리더|팀장|관리자/, opener: '조용해진 회의에서 마지막으로 먼저 물어본 게 언제였나요?', situation: true },
-  { key: 'business', label: '사업을 꾸리는 독자', match: /창업|경영|사업가|비즈니스|마케팅|스타트업/, opener: '사업 계획서를 덮고 싶어진 날, 가방에 한 권만 넣는다면요?', situation: true },
-  { key: 'money', label: '돈 공부를 시작한 독자', match: /재테크|투자|주식|경제|부자|돈\s?(공부|관리)/, opener: '통장 앱을 열기 전에 숨부터 고르는 분, 여기 계신가요?', situation: true },
-  { key: 'comfort', label: '지친 하루를 보낸 독자', match: /위로|힐링|번아웃|지친|지칠|우울|불안/, opener: '오늘은 힘내라는 말 대신 옆자리에 조용히 앉아 있을게요.', situation: true },
-  { key: 'children', label: '아이와 함께 읽는 독자', match: /어린이|아이(?!디어|돌|템)|유아|초등|동화|그림책|자녀/, opener: '잠들기 전에 "한 번만 더"를 듣고 싶은 부모님, 계시죠?', situation: true },
-  { key: 'teen', label: '청소년 독자', match: /청소년|중학생|고등학생|십대|10대/, opener: '독후감은 잠시 잊고, 짝꿍한테 뺏기기 싫은 책부터 골라 볼까요?', situation: true },
-  { key: 'habit', label: '생활을 바꾸고 싶은 독자', match: /습관|자기\s?계발|동기\s?부여|생산성|시간\s?관리/, opener: '이번 달도 작심삼일이었다면, 넷째 날에 할 일부터 정해 봅시다.', situation: true },
-  { key: 'psychology', label: '사람 마음이 궁금한 독자', match: /심리학/, opener: '그 사람이 왜 그랬을까, 잠들기 전까지 추리해 본 적 있나요?' },
-  { key: 'mystery', label: '긴장감을 찾는 독자', match: /추리|미스터리|스릴러|범죄/, opener: '오늘 밤 불을 끄기 전에 딱 한 가지만 의심해 보세요.' },
-  { key: 'scifi', label: '낯선 세계를 찾는 독자', match: /SF|공상\s?과학|과학\s?소설|판타지/i, opener: '내일 아침 세상의 규칙 하나가 바뀐다면, 무엇부터 확인하시겠어요?' },
-  { key: 'romance', label: '연애 이야기를 찾는 독자', match: /로맨스|연애/, opener: '답장을 썼다 지운 적이 있다면, 오늘은 당신 쪽 자리입니다.' },
-  { key: 'biography', label: '다른 인생이 궁금한 독자', match: /전기(?!차|\s?자동차)|자서전|회고록|평전|위인/, opener: '이력서에 못 쓴 1년이 있다면, 남의 인생부터 펼쳐 봅시다.' },
-  { key: 'comics', label: '그림으로 읽는 독자', match: /만화|그래픽\s?노블|웹툰/, opener: '글자만 보면 졸린 분, 오늘은 그림부터 따라가셔도 됩니다.' },
-  { key: 'beginner', label: '이제 막 읽기 시작한 독자', match: /입문|처음\s?(읽|시작|접)|초보|독서를\s?시작|책과\s?친해|안\s?읽(는|던)|술술|읽기\s?쉬운|쉽게\s?읽/, opener: '끝까지 읽겠다는 약속은 빼고, 오늘은 딱 한 장만 같이 펴볼까요?', situation: true },
-  { key: 'nonfiction', label: '배우려고 읽는 독자', match: /논픽션|비소설|교양|인문|역사|과학/, opener: '아는 척하다 들킬 뻔한 주제, 하나씩 있으시죠?' },
-  { key: 'fiction', label: '이야기를 찾는 독자', match: /소설|문학/, opener: '줄거리는 아껴 둘게요. 첫 문장만 소리 내어 읽어 봅시다.' },
+  { key: 'relationship', short: '인간관계 책', label: '사람 사이가 고민인 독자', match: /인간\s?관계|대인|대화법|소통|커뮤니케이션|사람들?과의/, opener: '미안하다는 말을 자꾸 내일로 미룬 적 있나요?', situation: true },
+  { key: 'leadership', short: '리더십 책', label: '팀을 이끄는 독자', match: /리더|팀장|관리자/, opener: '조용해진 회의에서 마지막으로 먼저 물어본 게 언제였나요?', situation: true },
+  { key: 'business', short: '사업 책', label: '사업을 꾸리는 독자', match: /창업|경영|사업가|비즈니스|마케팅|스타트업/, opener: '사업 계획서를 덮고 싶어진 날, 가방에 한 권만 넣는다면요?', situation: true },
+  { key: 'money', short: '돈 공부 책', label: '돈 공부를 시작한 독자', match: /재테크|투자|주식|경제|부자|돈\s?(공부|관리)/, opener: '통장 앱을 열기 전에 숨부터 고르는 분, 여기 계신가요?', situation: true },
+  { key: 'comfort', short: '위로가 되는 책', label: '지친 하루를 보낸 독자', match: /위로|힐링|번아웃|지친|지칠|우울|불안/, opener: '오늘은 힘내라는 말 대신 옆자리에 조용히 앉아 있을게요.', situation: true },
+  { key: 'children', short: '어린이책', label: '아이와 함께 읽는 독자', match: /어린이|아이(?!디어|돌|템)|유아|초등|동화|그림책|자녀/, opener: '잠들기 전에 "한 번만 더"를 듣고 싶은 부모님, 계시죠?', situation: true },
+  { key: 'teen', short: '청소년책', label: '청소년 독자', match: /청소년|중학생|고등학생|십대|10대/, opener: '독후감은 잠시 잊고, 짝꿍한테 뺏기기 싫은 책부터 골라 볼까요?', situation: true },
+  { key: 'habit', short: '자기계발서', label: '생활을 바꾸고 싶은 독자', match: /습관|자기\s?계발|동기\s?부여|생산성|시간\s?관리/, opener: '이번 달도 작심삼일이었다면, 넷째 날에 할 일부터 정해 봅시다.', situation: true },
+  { key: 'psychology', short: '심리학 책', label: '사람 마음이 궁금한 독자', match: /심리학/, opener: '그 사람이 왜 그랬을까, 잠들기 전까지 추리해 본 적 있나요?' },
+  { key: 'mystery', short: '추리 소설', label: '긴장감을 찾는 독자', match: /추리|미스터리|스릴러|범죄/, opener: '오늘 밤 불을 끄기 전에 딱 한 가지만 의심해 보세요.' },
+  { key: 'scifi', short: '판타지', label: '낯선 세계를 찾는 독자', match: /SF|공상\s?과학|과학\s?소설|판타지/i, opener: '내일 아침 세상의 규칙 하나가 바뀐다면, 무엇부터 확인하시겠어요?' },
+  { key: 'romance', short: '로맨스 소설', label: '연애 이야기를 찾는 독자', match: /로맨스|연애/, opener: '답장을 썼다 지운 적이 있다면, 오늘은 당신 쪽 자리입니다.' },
+  { key: 'biography', short: '전기', label: '다른 인생이 궁금한 독자', match: /전기(?!차|\s?자동차)|자서전|회고록|평전|위인/, opener: '이력서에 못 쓴 1년이 있다면, 남의 인생부터 펼쳐 봅시다.' },
+  { key: 'comics', short: '만화책', label: '그림으로 읽는 독자', match: /만화|그래픽\s?노블|웹툰/, opener: '글자만 보면 졸린 분, 오늘은 그림부터 따라가셔도 됩니다.' },
+  { key: 'beginner', short: '술술 읽히는 책', label: '이제 막 읽기 시작한 독자', match: /입문|처음\s?(읽|시작|접)|초보|독서를\s?시작|책과\s?친해|안\s?읽(는|던)|술술|읽기\s?쉬운|쉽게\s?읽/, opener: '끝까지 읽겠다는 약속은 빼고, 오늘은 딱 한 장만 같이 펴볼까요?', situation: true },
+  { key: 'nonfiction', short: '논픽션', label: '배우려고 읽는 독자', match: /논픽션|비소설|교양|인문|역사|과학/, opener: '아는 척하다 들킬 뻔한 주제, 하나씩 있으시죠?' },
+  { key: 'fiction', short: '소설', label: '이야기를 찾는 독자', match: /소설|문학/, opener: '줄거리는 아껴 둘게요. 첫 문장만 소리 내어 읽어 봅시다.' },
 ]
 
 /** @type {Context} */
-export const GENERAL = { key: 'general', label: '좋은 책을 묻는 독자', match: /$^/, opener: null }
+export const GENERAL = { key: 'general', short: '좋은 책', label: '좋은 책을 묻는 독자', match: /$^/, opener: null }
 
 /** @param {string} text @returns {Context} */
 export function contextOf(text) {

@@ -13,7 +13,7 @@ const lines = [
   `| 데이터 | ${t.real ? `실측 ${e.edition} 판, 문제 ${e.pairs.length}개, 동기화 ${e.syncedAt.slice(0, 10)}` : '실측 없음. 가상 자료로 내부 리허설만 했음'} |`,
   `| 브라우저 테스트 | ${s ? `통과 ${s.expected}, 실패 ${s.unexpected}, 건너뜀 ${s.skipped} (${t.real ? '실측 판' : '가상 자료'})` : '기록 없음'} |`,
   `| 배포 주소 | ${site || '아직 없음'} |`, `| 저장소 | ${git('remote', 'get-url', 'origin') || '아직 없음'} |`, '| 제출할 커밋 | 제출 직전 저장소의 main 최신 커밋 주소(…/commit/…). 배포된 커밋과 같아야 함 |',
-  `| 제출용 시연 영상 | ${t.real && video ? `${video} (아직 공개하지 않음)` : '아직 없음. 가상 자료 리허설 영상은 제출할 수 없음'} |`,
+  `| 제출용 시연 영상 | ${t.real && video ? `${video} (공개한 영상은 이전 판. 새 파일로 교체 필요)` : '아직 없음. 가상 자료 리허설 영상은 제출할 수 없음'} |`,
 ]
 const f = at('docs/SUBMIT.md'), text = fs.readFileSync(f, 'utf8')
 writeAtomic(f, text.replace(/(<!-- auto -->)[\s\S]*?(<!-- \/auto -->)/, `$1\n${lines.join('\n')}\n$2`))

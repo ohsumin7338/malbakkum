@@ -55,6 +55,25 @@ export function Method({ edition: e, pair }: { edition: Edition; pair?: Pair }) 
   )
 }
 
+export function WayMethod({ edition: e }: { edition: Edition }) {
+  return (
+    <div>
+      <details>
+        <summary>책 사이의 길을 찾은 방법</summary>
+        <div>
+          <p>GenRank.com API에서 도서 질문 {e.atlas.asked}개의 같은 기간 집계를 읽었습니다. 질문 하나를 독자 한 부류로 보고, 두 질문의 답에 모두 {e.rule.minHits}번 이상 나온 책을 돌로 놓았습니다. 그다음 가장 적은 책으로 닿는 길을 찾고, 길이가 같으면 더 자주 나온 책을 골랐습니다.</p>
+          <p>독자의 이름은 말바꿈이 질문을 읽고 붙인 것입니다. 이름이 같은 다른 작품은 합치지 않고 뺐습니다. 길과 돌은 말바꿈의 자체 계산이며 GenRank.com의 공식 순위가 아닙니다.</p>
+          <p>AI의 답변에 책이 나온 기록이지, 실제 독자가 책을 옮겨 읽은 기록은 아닙니다. 표본이 작아 다음 주에는 길이 바뀔 수 있습니다.</p>
+        </div>
+      </details>
+      <details>
+        <summary>이어받은 말을 세는 방법</summary>
+        <div><p>앞 문장과 앞글자 두 자 이상이 같은 말을 이어받은 말로 봅니다. 조사만 달라도 이어진 것으로 셉니다. 말솜씨를 매긴 값이 아니며, 계산은 모두 이 브라우저 안에서 합니다.</p></div>
+      </details>
+    </div>
+  )
+}
+
 export function Empty() {
   return (
     <main className="wrap page" id="main">

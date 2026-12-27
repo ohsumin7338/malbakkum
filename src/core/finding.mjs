@@ -54,15 +54,5 @@ export function findingOf(p) {
 /** 한국 시간으로 며칠째인가 @param {number} ms */
 export const kstDay = ms => Math.floor((ms + 9 * 3600e3) / 864e5)
 
-/** 날마다 돌아가는 문제들. 발견이 있는 문제를 먼저 쓴다. @param {Pair[]} pairs @returns {Pair[]} */
-export function dailyPool(pairs) {
-  const strong = pairs.filter(p => findingOf(p).kind !== 'rare')
-  const pool = strong.length >= 3 ? strong : pairs, seen = new Set()
-  // 한 주에 같은 책이 되도록 겹치지 않게, 처음 나오는 책을 앞에 둔다.
-  const fresh = pool.filter(p => !seen.has(p.book.id) && seen.add(p.book.id))
-  return [...fresh, ...pool.filter(p => !fresh.includes(p))]
-}
-/** 갈림이 뚜렷한 순서 @param {Pair[]} pairs @returns {Pair[]} */
-export const byPower = pairs => pairs.filter(p => findingOf(p).kind !== 'rare').sort((x, y) => findingOf(y).power - findingOf(x).power)
-/** @param {Pair[]} pairs @param {number} day @returns {Pair} */
-export const dailyPair = (pairs, day) => { const pool = dailyPool(pairs); return pool[((day % pool.length) + pool.length) % pool.length] }
+/** 문제의 제목 줄: 두 독자의 답이 얼마나 겹쳤나 @param {Pair} p */
+export const leadOf = p => `두 질문에 나온 책 ${p.union}권 중 겹친 책은 ${p.common}권뿐입니다`

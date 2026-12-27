@@ -4,12 +4,12 @@ import type { Edition, Pair } from '@/core/edition.mjs'
 import Link from 'next/link'
 import { contextByKey } from '@/core/contexts.mjs'
 import { openerOf } from '@/core/select.mjs'
-import { findingOf } from '@/core/finding.mjs'
+import { findingOf, leadOf } from '@/core/finding.mjs'
 import { fold, type Segment } from '@/core/text.mjs'
 import { drawSheet } from '@/lib/sheet'
 import { parse, snapshot, store } from '@/lib/saved'
 import { markToday } from '@/lib/days'
-import { bookPath, genrank, playPath, WHAT } from '@/lib/site'
+import { bookPath, genrank, playPath, WHAT_ONE } from '@/lib/site'
 import { Source } from './bits'
 import { Origin, Seats, Strip } from './Finding'
 import Fresh from './Fresh'
@@ -50,12 +50,12 @@ export default function Practice({ edition, pair, site, next = null, home = fals
   return (
     <div className={css.play} data-practice>
       <section className={css.scene} aria-labelledby="book">
-        <p className={css.what}>{WHAT}</p>
+        <p className={css.what}>{WHAT_ONE}</p>
         <div className={css.cover}>
           <h1 id="book" ref={start} tabIndex={-1} className={css.title}>{pair.book.name}</h1>
         </div>
         <div className={css.stage}>
-          <p className={css.finding} data-finding={finding.kind}>{finding.lead}</p>
+          <p className={css.finding} data-finding>{leadOf(pair)}</p>
           {opener ? (
             <>
               <blockquote className={css.line}>“{opener.line}”</blockquote>
@@ -70,7 +70,7 @@ export default function Practice({ edition, pair, site, next = null, home = fals
           ) : (
             <ul className={css.choices}>{sides.map((s, i) => <li key={s.slug} className={css.plain}><Seat i={i} /><span>{s.text}</span></li>)}</ul>
           )}
-          <div className={css.origin}><p className="note">네 자리가 AI 한 곳입니다. 네 번 물어 이 책이 나온 만큼 자리가 찼습니다.</p><Origin edition={edition} pair={pair} /><Source edition={edition} compact /><Fresh edition={edition.edition} /></div>
+          <div className={css.origin}><p className="note">한 칸이 AI에 한 번 물은 것입니다. 이 책이 나온 만큼 칸이 찼습니다.</p><Origin edition={edition} pair={pair} /><Source edition={edition} compact /><Fresh edition={edition.edition} /></div>
         </div>
       </section>
 
@@ -85,9 +85,9 @@ export default function Practice({ edition, pair, site, next = null, home = fals
 
       {(guess || writing) && (
         <section className={css.block} aria-labelledby="why">
-          <h2 id="why">{finding.kind === 'rare' ? '이 책이 나온 자리' : 'AI들의 답은 이렇게 갈렸습니다'}</h2>
-          <p className={css.intro}>{finding.detail}</p>
-          <Seats pair={pair} synthetic={edition.synthetic} />
+          <h2 id="why">이 책이 나온 자리</h2>
+          <p className={css.intro}>첫 질문은 {pair.a.n}번 중 {pair.a.hits}번, 둘째 질문은 {pair.b.n}번 중 {pair.b.hits}번 이 책을 답했습니다.</p>
+          <details className={css.wide}><summary>답변 기록 자세히 보기</summary><div><p>{finding.kind !== 'rare' && finding.detail}</p><Seats pair={pair} synthetic={edition.synthetic} /></div></details>
         </section>
       )}
 

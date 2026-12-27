@@ -1,13 +1,14 @@
 // @ts-check
 // 공개해도 되는 최소 파생 자료(한 판)의 모양과 검사.
 import { week } from './normalize.mjs'
+import { checkAtlas } from './way.mjs'
 
 /**
  * @typedef {import('./select.mjs').Pair} Pair
  * @typedef {import('./select.mjs').Side} Side
  * @typedef {'standard' | 'focus' | 'explore'} Mode
  * @typedef {{ schema: 1, synthetic: boolean, edition: string, methodology: string, from: string, to: string, syncedAt: string, mode: Mode,
- *   rule: { minHits: number, minTrials: number, minBooks: number }, questionsRead: number, summary: ReturnType<typeof import('./select.mjs').summarize>, pairs: Pair[] }} Edition
+ *   rule: { minHits: number, minTrials: number, minBooks: number }, questionsRead: number, summary: ReturnType<typeof import('./select.mjs').summarize>, atlas: import('./way.mjs').Atlas, pairs: Pair[] }} Edition
  */
 
 /** @param {number} count @param {number} min @returns {Mode} */
@@ -25,6 +26,7 @@ export function checkEdition(value) {
   if (Number.isNaN(Date.parse(e.syncedAt))) bad.push('syncedAt이 날짜가 아닙니다')
   if (!Array.isArray(e.pairs) || !e.pairs.length) return [...bad, '문제가 하나도 없습니다']
   if (!e.summary || !(e.summary.books >= e.summary.oneQuestion) || !Array.isArray(e.summary.questions)) bad.push('판 요약이 없습니다')
+  bad.push(...checkAtlas(e.atlas, e.rule))
   const ids = new Set()
   for (const p of e.pairs) {
     const at = `${p.book?.name ?? '?'}(${p.id})`

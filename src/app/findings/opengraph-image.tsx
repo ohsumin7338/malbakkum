@@ -1,5 +1,5 @@
-import { byPower, findingOf } from '@/core/finding.mjs'
+import { factsOf } from '@/core/way.mjs'
 import { latest } from '@/lib/data'
 import { card, footOf, size as s } from '@/lib/og'
-export const size = s, contentType = 'image/png', alt = 'AI마다 달랐던 책 추천'
-export default function Image() { const e = latest(), p = e && (byPower(e.pairs)[0] ?? e.pairs[0]); return card({ title: p ? findingOf(p).lead : 'AI마다 달랐던 책 추천', lines: [], foot: `${p ? findingOf(p).detail + ' ' : ''}${footOf(e)}` }) }
+export const size = s, contentType = 'image/png', alt = '가장 많이 나왔지만 못 건너간 책'
+export default function Image() { const e = latest(), r = e && factsOf(e.atlas).stuck[0]; return card({ title: '가장 많이 나왔는데 못 건너간 책', lines: r?.top ? [[String(r.top.hits), `번 나온 ${r.top.book.name}`], ['0', `번, 나머지 질문 ${e.atlas.asked - 1}개에서는`]] : [], foot: footOf(e) }) }

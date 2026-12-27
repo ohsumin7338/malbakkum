@@ -3,6 +3,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { ImageResponse } from 'next/og'
 import type { Edition, Pair } from '@/core/edition.mjs'
+import { nameOf, type Way } from '@/core/way.mjs'
 import { day, NAME, TAGLINE } from './site'
 
 export const size = { width: 1200, height: 630 }
@@ -28,6 +29,23 @@ export async function card(o: { title: string; lines: [string, string][]; foot: 
         ))}
       </div>
       <div style={{ display: 'flex', marginTop: 24, fontSize: 24, color: '#55635D' }}>{foot}</div>
+    </div>,
+    { ...size, fonts: [{ name: 'serif', data: serif, weight: 800 }, { name: 'sans', data: sans, weight: 500 }] },
+  )
+}
+/** 두 독자 사이에 책이 놓인 병풍 그림 */
+export async function wayCard(title: string, way: Way | null, foot: string) {
+  const [serif, sans] = await Promise.all([font('NanumMyeongjo-ExtraBold.ttf'), font('IBMPlexSansKR-Medium.ttf')])
+  const cells = way ? way.readers.flatMap((r, i) => [{ t: nameOf(r), book: false }, ...(way.stones[i] ? [{ t: way.stones[i].book.name, book: true }] : [])]) : []
+  const w = cells.length ? 1072 / cells.length : 0
+  return new ImageResponse(
+    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: '#E9E4D4', color: '#192B26', padding: '52px 64px', fontFamily: 'sans' }}>
+      <div style={{ display: 'flex', fontFamily: 'serif', fontSize: 60, lineHeight: 1.28, wordBreak: 'keep-all' }}>{cut(plain(title), 48)}</div>
+      <div style={{ display: 'flex', position: 'relative', height: 270, marginTop: 'auto' }}>
+        <svg width="1072" height="270" viewBox="0 0 1072 270" style={{ position: 'absolute', left: 0, top: 0 }}>{cells.map((c, i) => <path key={i} d={c.book ? `M${i * w} 22L${(i + 1) * w} 0V270L${i * w} 248Z` : `M${i * w} 0L${(i + 1) * w} 22V248L${i * w} 270Z`} fill={c.book ? '#192B26' : '#FFFDF6'} />)}</svg>
+        {cells.map((c, i) => <div key={i} style={{ display: 'flex', width: w, height: 270, alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 18px', fontFamily: 'serif', fontSize: 34, lineHeight: 1.35, color: c.book ? '#F8F5EC' : '#192B26', wordBreak: 'keep-all' }}>{cut(plain(c.t), 18)}</div>)}
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 'auto', fontSize: 25, color: '#4A5751' }}><span>말바꿈</span><span>{plain(foot)}</span></div>
     </div>,
     { ...size, fonts: [{ name: 'serif', data: serif, weight: 800 }, { name: 'sans', data: sans, weight: 500 }] },
   )

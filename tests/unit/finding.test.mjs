@@ -1,11 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { dailyPair, dailyPool, findingOf, josa, kstDay, modelName } from '../../src/core/finding.mjs'
+import { findingOf, josa, kstDay, modelName } from '../../src/core/finding.mjs'
 import { calendar } from '../../src/core/calendar.mjs'
 import { summarize } from '../../src/core/select.mjs'
 import { normalizeResult } from '../../src/core/normalize.mjs'
 import { rawEdition } from '../fixtures/synthetic.mjs'
-import { syntheticEdition } from '../../scripts/rehearsal-data.mjs'
 
 const by = (...h) => h.map((hits, i) => ({ model: `x/m-${i}`, hits, n: 4 }))
 const pair = (a, b, more = {}) => ({ book: { id: 't', slug: 't', name: '빈 의자' }, a: { text: '질문가', n: a.length * 4, byModel: by(...a) }, b: { text: '질문나', n: b.length * 4, byModel: by(...b) }, common: 1, union: 9, complete: true, ...more })
@@ -22,9 +21,8 @@ test('조사와 AI 이름', () => {
   assert.deepEqual([josa('소년이 온다', '을'), josa('미움받을 용기', '은'), josa('거인의 노트', '이'), josa('수학책', '을'), josa('Maus', '을')], ['를', '는', '가', '을', '을(를)'])
   assert.equal(modelName('openai/gpt-6-luna'), 'GPT 6 Luna'); assert.equal(modelName('serpapi/naver-ai-overview'), 'Naver AI Overview')
 })
-test('오늘의 문제: 한국 자정에 바뀌고 이어지는 날은 다른 문제', () => {
+test('오늘: 한국 자정에 바뀐다', () => {
   assert.equal(kstDay(Date.parse('2026-12-27T14:59:59Z')) + 1, kstDay(Date.parse('2026-12-27T15:00:00Z')))
-  const { pairs } = syntheticEdition('2026-12-27'); assert.notEqual(dailyPair(pairs, 100).id, dailyPair(pairs, 101).id); assert.ok(dailyPool(pairs).includes(dailyPair(pairs, -3)))
 })
 test('판 요약은 따로 세어도 같다', () => {
   const raw = rawEdition('2026-12-27'), s = summarize(raw.map(r => normalizeResult(r, { slug: r.question.slug }))), seen = {}

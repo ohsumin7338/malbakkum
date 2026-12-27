@@ -2,7 +2,9 @@ import 'server-only'
 import fs from 'node:fs'
 import path from 'node:path'
 import { cache } from 'react'
-import { dailyPair, dailyPool, kstDay } from '@/core/finding.mjs'
+import { kstDay } from '@/core/finding.mjs'
+import { dailyWays, kwon, nameOf, type Way } from '@/core/way.mjs'
+import { playPath, wayPath } from './site'
 import { checkEdition, type Edition, type Pair } from '@/core/edition.mjs'
 
 const dir = path.resolve(/* turbopackIgnore: true */ process.cwd(), process.env.MALBAKKUM_DATA_DIR || 'data')
@@ -42,8 +44,14 @@ export const questionSlugs = () => [...new Set(editions().flatMap(e => e.pairs.f
 export const isNew = (e: Edition, p: Pair) => { const all = editions(), before = all[all.indexOf(e) + 1]; return !!before && !before.pairs.some(q => q.id === p.id) }
 export const decode = (s: string) => { try { return decodeURIComponent(s).normalize('NFC') } catch { return s } }
 
-/** 오늘(한국 시간)부터 이레 동안의 문제 */
+/** 길의 양 끝 */
+export const endsOf = (w: Way) => ({ from: w.readers[0], to: w.readers[w.readers.length - 1] })
+export const wayText = (w: Way) => { const { from, to } = endsOf(w); return `${nameOf(from)}에서 ${nameOf(to)}까지, 책 ${kwon(w.stones.length)}` }
+export const wayUrl = (w: Way) => { const { from, to } = endsOf(w); return wayPath(from.slug, to.slug) }
+/** 오늘(한국 시간)부터 이레 동안의 길 */
 export function week(e: Edition) {
-  const now = kstDay(Date.now()), n = Math.min(7, dailyPool(e.pairs).length)
-  return Array.from({ length: n }, (_, i) => { const date = new Date((now + i) * 864e5); return { pair: dailyPair(e.pairs, now + i), date: date.toISOString().slice(0, 10), label: `${date.getUTCDate()}일 ${'일월화수목금토'[date.getUTCDay()]}` } })
+  const pool = dailyWays(e.atlas), now = kstDay(Date.now())
+  return Array.from({ length: Math.min(7, pool.length) }, (_, i) => { const date = new Date((now + i) * 864e5); return { way: pool[(now + i) % pool.length], date: date.toISOString().slice(0, 10), label: `${date.getUTCDate()}일 ${'일월화수목금토'[date.getUTCDay()]}` } })
 }
+/** 돌 하나만 자세히 연습할 수 있는 문제의 주소 */
+export const playsOf = (e: Edition): Record<string, string> => Object.fromEntries(e.pairs.map(p => [`${[p.a.slug, p.b.slug].sort().join('|')}|${p.book.id}`, playPath(e.edition, p.id)]))

@@ -1,51 +1,41 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Empty, Method } from '@/components/bits'
-import Finder from '@/components/Finder'
-import { FindingCard } from '@/components/Finding'
-import css from '@/components/Finding.module.css'
-import Practice from '@/components/Practice'
+import { Empty, WayMethod } from '@/components/bits'
 import Remind from '@/components/Remind'
 import Saved from '@/components/Saved'
+import Stuck from '@/components/Stuck'
+import Way from '@/components/Way'
 import Week from '@/components/Week'
-import { byPower } from '@/core/finding.mjs'
-import { latest, week } from '@/lib/data'
-import { rowsOf } from '@/lib/rows'
-import { playPath, SITE } from '@/lib/site'
+import { nameOf } from '@/core/way.mjs'
+import { endsOf, latest, playsOf, wayText, wayUrl, week } from '@/lib/data'
+import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
-/** 한 시간마다 다시 그려 자정이 지나면 오늘의 문제가 바뀐다. */
+/** 한 시간마다 다시 그려 자정이 지나면 오늘의 길이 바뀐다. */
 export const revalidate = 3600
 
 export default function Home() {
-  const e = latest()
-  if (!e) return <Empty />
-  const days = week(e), first = days[0].pair, next = days[1]?.pair
-  const others = byPower(e.pairs).filter(p => p.id !== first.id && p.book.id !== first.book.id).filter((p, i, a) => a.findIndex(x => x.book.id === p.book.id) === i).slice(0, 2)
+  const e = latest(), days = e ? week(e) : []
+  if (!e || !days.length) return <Empty />
+  const { from, to } = endsOf(days[0].way), next = days[1]?.way
   return (
     <main id="main" className="wrap">
-      <Practice edition={e} pair={first} next={next ? { book: next.book.name, path: playPath(e.edition, next.id) } : null} site={SITE} home />
-      <div className="page" style={{ paddingTop: 72 }}>
-        {others.length > 0 && (
-          <section aria-labelledby="found">
-            <h2 id="found" style={{ marginBottom: 16 }}>AI마다 달랐던 추천</h2>
-            <ul className={css.list}>{others.map(p => <FindingCard key={p.id} edition={e} pair={p} />)}</ul>
-            <p style={{ marginTop: 16 }}><Link href="/findings">이번 주 발견 모두 보기</Link></p>
-          </section>
-        )}
+      <Way edition={{ edition: e.edition, from: e.from, to: e.to, synthetic: e.synthetic, rule: e.rule }} atlas={e.atlas} from={from.slug} to={to.slug} site={SITE} plays={playsOf(e)} next={next ? { text: wayText(next), path: wayUrl(next) } : null} />
+      <div className="page" style={{ paddingTop: 64 }}>
+        <Stuck edition={e} limit={3} />
         <section aria-labelledby="days">
-          <h2 id="days" style={{ marginBottom: 6 }}>날마다 한 문제</h2>
-          <p style={{ marginBottom: 16 }}>자정이 지나면 오늘의 책이 바뀝니다.</p>
-          <Week slots={days.map(d => ({ date: d.date, label: d.label, book: d.pair.book.name, path: playPath(e.edition, d.pair.id) }))} />
+          <h2 id="days" style={{ marginBottom: 6 }}>날마다 다른 두 사람</h2>
+          <p style={{ marginBottom: 16 }}>자정이 지나면 오늘의 두 사람이 바뀝니다. 매주 새로 측정하면 놓을 수 있는 책도 바뀝니다.</p>
+          <Week slots={days.map(d => { const x = endsOf(d.way); return { date: d.date, label: d.label, from: nameOf(x.from), to: nameOf(x.to), path: wayUrl(d.way) } })} />
           <div style={{ marginTop: 16 }}><Remind site={SITE} path="/" title="말바꿈 1분 연습" day={4} time="22:00" /></div>
         </section>
         <Saved />
-        <section aria-labelledby="who">
-          <h2 id="who" style={{ marginBottom: 6 }}>내가 말할 두 사람 고르기</h2>
-          <p style={{ marginBottom: 16 }}>두 사람이 할 법한 질문을 고르면, 두 질문에 모두 나온 책을 찾아 드립니다.</p>
-          <Finder rows={rowsOf(e)} />
+        <section aria-labelledby="one">
+          <h2 id="one" style={{ marginBottom: 6 }}>책 한 권이 이미 정해졌다면</h2>
+          <p style={{ marginBottom: 14, maxWidth: '58ch' }}>같은 책을 두 사람에게 소개하는 짧은 연습도 있습니다. 두 문장을 쓰고 같은 말을 접으면, 그 사람에게만 한 말이 남습니다.</p>
+          <Link className="btn line" href="/category/content-books">책 골라 연습하기</Link>
         </section>
-        <Method edition={e} pair={first} />
+        <WayMethod edition={e} />
       </div>
     </main>
   )

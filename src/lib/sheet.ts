@@ -1,10 +1,10 @@
 import { day } from './site'
 export type SheetData = { book: string; questions: [string, string]; first: [string, string]; revised: [string | null, string | null]; clue: string | null; edition: string; from: string; to: string; synthetic: boolean; sample: boolean }
 
-const W = 1080, H = 1350, X = 84
-const INK = '#192B26', SOFT = '#55635D', RED = '#B13621'
-const serif = (px: number, w = 800) => `${w} ${px}px "Nanum Myeongjo", serif`
-const sans = (px: number, w = 400) => `${w} ${px}px "IBM Plex Sans KR", sans-serif`
+export const W = 1080, H = 1350, X = 84
+export const INK = '#192B26', SOFT = '#55635D', RED = '#B13621'
+export const serif = (px: number, w = 800) => `${w} ${px}px "Nanum Myeongjo", serif`
+export const sans = (px: number, w = 400) => `${w} ${px}px "IBM Plex Sans KR", sans-serif`
 
 function wrap(c: CanvasRenderingContext2D, text: string, width: number): string[] {
   const out: string[] = []
@@ -19,7 +19,7 @@ function wrap(c: CanvasRenderingContext2D, text: string, width: number): string[
   return line ? [...out, line] : out
 }
 /** 정한 줄 수 안에 들어갈 때까지 글자를 줄인다. 그래도 넘치면 말줄임표를 붙인다. */
-function block(c: CanvasRenderingContext2D, text: string, x: number, y: number, width: number, font: (px: number) => string, px: number, lines: number, lead = 1.45) {
+export function block(c: CanvasRenderingContext2D, text: string, x: number, y: number, width: number, font: (px: number) => string, px: number, lines: number, lead = 1.45) {
   let rows: string[] = []
   for (; ; px -= 2) { c.font = font(px); rows = wrap(c, text, width); if (rows.length <= lines || px <= 24) break }
   if (rows.length > lines) { rows = rows.slice(0, lines); rows[lines - 1] = rows[lines - 1].slice(0, -1) + '…' }

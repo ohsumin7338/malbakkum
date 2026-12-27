@@ -1,0 +1,7 @@
+.lead { max-width: 58ch; margin: 6px 0 18px; }
+.list { border-top: 1.5px solid var(--ink); margin-bottom: 20px; }
+.list > li { display: grid; gap: 4px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.list h3 { font-size: 1.5rem; } .list h3 a { text-decoration-color: var(--rule); display: inline-block; padding: 2px 0; }
+.tally { display: grid; grid-template-columns: 4.25rem 1fr; align-items: baseline; } .tally span { font-variant-numeric: tabular-nums; color: var(--soft); } .tally b { font: 800 1.5rem/1.3 var(--serif); color: var(--red); }
+.list li > p:last-child { color: var(--soft); font-size: .9375rem; margin-top: 4px; } .list li > p:last-child a { color: var(--ink); }
+@media (min-width: 800px) { .list > li { grid-template-columns: 19rem 1fr; column-gap: 32px; } .list h3 { grid-row: 1 / 4; } .list li > p { grid-column: 2; } }

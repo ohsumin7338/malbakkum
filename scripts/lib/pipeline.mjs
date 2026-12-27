@@ -4,6 +4,7 @@ import path from 'node:path'
 import { normalizeResult, oneEdition, SchemaError } from '../../src/core/normalize.mjs'
 import { selectPairs, summarize, MIN_HITS, MIN_TRIALS, MIN_BOOKS } from '../../src/core/select.mjs'
 import { contextOf, excludeReason, titleOf, typeIsNotBook } from '../../src/core/contexts.mjs'
+import { atlasBooks, atlasOf, mapBooks } from '../../src/core/way.mjs'
 import { checkEdition, modeOf } from '../../src/core/edition.mjs'
 import { readJson, writeAtomic } from './util.mjs'
 
@@ -75,9 +76,9 @@ async function verifyBooks(client, cacheDir, results, choose, log) {
   const nameOf = new Map(results.flatMap(r => r.entities.map(e => [e.id, e.name])))
   // 한글 이름이 없는 책은 API가 주는 별칭에서 한글 제목을 찾는다. 없으면 원래 이름을 쓴다.
   const needs = id => !known[id] || (!known[id].reject && known[id].ko === undefined && !HANGUL.test(nameOf.get(id) ?? ''))
-  let budget = 30, chosen = choose(reject)
+  let budget = 45, chosen = choose(reject)
   for (let round = 0; round < 3; round++) {
-    const ids = [...new Set(chosen.pairs.flatMap(p => [p.book.id, p.neighborA?.book.id, p.neighborB?.book.id]).filter(id => id && needs(id)))]
+    const ids = [...new Set(chosen.pairs.flatMap(p => [p.book.id, p.neighborA?.book.id, p.neighborB?.book.id]).concat(atlasBooks(chosen.atlas)).filter(id => id && needs(id)))]
     if (!ids.length || budget <= 0) break
     let changed = false
     for (const id of ids) {
@@ -100,9 +101,9 @@ async function verifyBooks(client, cacheDir, results, choose, log) {
   const types = {}
   for (const v of Object.values(known)) types[v.type || '(없음)'] = (types[v.type || '(없음)'] ?? 0) + 1
   log(`책 종류 확인: ${Object.entries(types).map(([k, n]) => `${k} ${n}`).join(', ') || '없음'}`)
-  const local = b => b && (HANGUL.test(b.name) || !known[b.id]?.ko ? b : { ...b, name: titleOf(known[b.id].ko) })
+  const local = b => b && { ...b, name: titleOf(HANGUL.test(b.name) || !known[b.id]?.ko ? b.name : known[b.id].ko) }
   const near = n => n && { ...n, book: local(n.book) }
-  return { ...chosen, reject, pairs: chosen.pairs.map(p => ({ ...p, book: local(p.book), neighborA: near(p.neighborA), neighborB: near(p.neighborB) })) }
+  return { ...chosen, reject, atlas: mapBooks(chosen.atlas, local), pairs: chosen.pairs.map(p => ({ ...p, book: local(p.book), neighborA: near(p.neighborA), neighborB: near(p.neighborB) })) }
 }
 
 function toEdition(results, chosen, min, now) {
@@ -110,7 +111,7 @@ function toEdition(results, chosen, min, now) {
   return {
     schema: 1, synthetic: false, edition: r.week_start, methodology: r.methodology_version, from: r.cells_4w.from_week, to: r.cells_4w.to_week,
     syncedAt: new Date(now).toISOString(), mode: modeOf(chosen.pairs.length, min),
-    rule: { minHits: min, minTrials: MIN_TRIALS, minBooks: MIN_BOOKS }, questionsRead: results.length, summary: summarize(results), pairs: chosen.pairs,
+    rule: { minHits: min, minTrials: MIN_TRIALS, minBooks: MIN_BOOKS }, questionsRead: results.length, summary: summarize(results), atlas: chosen.atlas, pairs: chosen.pairs,
   }
 }
 
@@ -133,7 +134,7 @@ export async function buildWeek(client, cacheDir, ordered, week, log, { steps = 
     log(`${week} 판: 질문 ${kept.length}개에서 실측 짝 ${quick.pairs.length}개`)
     if (new Set(quick.pairs.map(p => p.book.id)).size >= 6 || limited || taken >= ordered.length || step === steps.at(-1)) {
       for (const min of [MIN_HITS, EXPLORE_MIN]) {
-        const choose = reject => selectPairs(kept, { min, reject })
+        const choose = reject => ({ ...selectPairs(kept, { min, reject }), atlas: atlasOf(kept, { min, reject }) })
         if (!choose(new Set()).pairs.length) continue
         const chosen = await verifyBooks(client, cacheDir, kept, choose, log)
         if (chosen.pairs.length) return { edition: toEdition(kept, chosen, min, now), results: kept, skipped: chosen.skipped }

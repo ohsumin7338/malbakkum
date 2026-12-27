@@ -1,37 +1,39 @@
 import type { Metadata } from 'next'
-import { Empty, Source } from '@/components/bits'
-import { FindingCard } from '@/components/Finding'
-import css from '@/components/Finding.module.css'
-import { byPower, findingOf } from '@/core/finding.mjs'
+import Link from 'next/link'
+import { Empty, Source, WayMethod } from '@/components/bits'
+import Stuck from '@/components/Stuck'
+import { josa } from '@/core/finding.mjs'
+import { factsOf, kwon, nameOf } from '@/core/way.mjs'
 import { latest } from '@/lib/data'
-import { day, genrank } from '@/lib/site'
+import { day, genrank, wayPath } from '@/lib/site'
 
 export function generateMetadata(): Metadata {
-  const e = latest(), title = 'AI마다 달랐던 책 추천'
-  const description = e ? `${findingOf((byPower(e.pairs)[0] ?? e.pairs[0])).lead}. ${day(e.edition)} 측정에서 찾은 뜻밖의 추천을 AI별 기록과 함께 봅니다.` : '측정 자료를 기다리는 중입니다.'
+  const e = latest(), title = '가장 많이 나왔지만 못 건너간 책', t = e && factsOf(e.atlas).stuck[0]?.top
+  const description = t ? `『${t.book.name}』${josa(t.book.name, '은')} ${t.n}번 중 ${t.hits}번 나왔지만 나머지 질문 ${e.atlas.asked - 1}개에는 없었습니다. ${day(e.edition)} 측정에서 독자 사이를 건너간 책과 못 건너간 책을 찾았습니다.` : '독자 사이를 건너간 책과 못 건너간 책을 찾습니다.'
   return { title, description, alternates: { canonical: '/findings' }, openGraph: { title, description, url: '/findings' } }
 }
 export default function Findings() {
   const e = latest()
   if (!e) return <Empty />
-  const list = byPower(e.pairs), s = e.summary, top = s.questions[0]
-  const none = s.questions.filter(q => q.all === 0).length
+  const f = factsOf(e.atlas), alone = e.atlas.readers.filter(r => !e.atlas.links.some(l => l.a === r.slug || l.b === r.slug))
   return (
     <main id="main" className="wrap page">
       <div>
-        <h1>AI에게 책을 물었더니, 답이 이렇게 갈렸습니다</h1>
-        <p className="lead">질문 {s.questions.length}개에 나온 책은 모두 {s.books}권입니다. 그중 {s.oneQuestion}권은 한 질문에만 나왔습니다. {none > 0 && `질문 ${none}개에서는 모든 AI가 함께 꼽은 책이 한 권도 없었습니다.`}</p>
+        <h1>{f.joined ? `독자 ${f.joined}부류는 어느 둘을 골라도 책 ${kwon(f.within)} 안에 이어집니다` : '이번 판에는 독자를 잇는 책이 없습니다'}</h1>
+        <p className="lead">두 사람씩 짝지은 {f.pairs}쌍 중 {f.apart}쌍은 바로 이어 줄 책이 없었습니다. {f.detour > 0 && `그중 ${f.detour}쌍은 가운데에 다른 독자를 세우자 길이 생겼습니다. `}{alone.length > 0 && `${alone.map(nameOf).join(', ')} 독자는 누구와도 이어지지 않았습니다.`}</p>
         <div style={{ marginTop: 12 }}><Source edition={e} /></div>
       </div>
-      <section aria-labelledby="odd"><h2 id="odd" style={{ marginBottom: 16 }}>한 AI만 답했거나, 독자마다 답한 AI가 달랐던 책</h2>
-        {list.length ? <ul className={css.list}>{list.map(p => <FindingCard key={p.id} edition={e} pair={p} />)}</ul> : <p>이번 판에는 그런 책이 없습니다.</p>}
-      </section>
-      <section aria-labelledby="agree">
-        <h2 id="agree" style={{ marginBottom: 6 }}>질문마다 AI가 얼마나 달랐나</h2>
-        <p style={{ marginBottom: 12 }}>{top && <>가장 많이 갈린 질문은 “{top.text}”입니다. 책 {top.books}권이 나왔고 {top.single}권은 한 AI만 답했습니다.</>}</p>
-        <ul className="pairs">{s.questions.map(q => <li key={q.slug} style={{ gridTemplateColumns: 'minmax(0,1fr) auto' }}><span>{e.synthetic ? q.text : <a href={genrank.question(q.slug)}>{q.text}</a>}</span><span>책 {q.books}권, 모두가 꼽은 책 {q.all}권</span></li>)}</ul>
-        <p className="note" style={{ marginTop: 12 }}>말바꿈의 자체 계산이며 GenRank.com의 공식 순위가 아닙니다. AI마다 네 번 안팎 물은 작은 표본이라 다음 주에는 달라질 수 있고, 책의 품질을 뜻하지 않습니다.</p>
-      </section>
+      <Stuck edition={e} />
+      {f.keys.length > 0 && (
+        <section aria-labelledby="keys">
+          <h2 id="keys" style={{ marginBottom: 6 }}>빼면 길이 멀어지는 책</h2>
+          <p style={{ marginBottom: 14 }}>이 책 한 권을 치우면 돌아가야 하거나 끊기는 두 사람의 수입니다.</p>
+          <ul className="pairs">{f.keys.map(k => { const l = e.atlas.links.find(x => x.books[0].book.id === k.book.id) ?? e.atlas.links.find(x => x.books.some(s => s.book.id === k.book.id))!; return (
+            <li key={k.book.id} data-key><h3>{e.synthetic ? k.book.name : <a href={genrank.book(k.book.slug)}>{k.book.name}</a>}</h3><span>{k.longer}쌍이 멀어집니다</span><Link className="btn line go" href={wayPath(l.a, l.b)} aria-label={`${k.book.name}, 이 책이 놓인 길`}>이 책이 놓인 길</Link></li>
+          ) })}</ul>
+        </section>
+      )}
+      <WayMethod edition={e} />
     </main>
   )
 }

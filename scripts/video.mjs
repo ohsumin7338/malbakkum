@@ -1,14 +1,16 @@
-// 실제 앱을 조작하며 화면을 녹화한다. 무음, 자막, 약 50초. 실측 판이 없으면 '내부 리허설' 파일로 따로 만든다.
+// 실제 앱을 조작하며 화면을 녹화한다. 무음, 자막, 약 1분. 실측 판이 없으면 '내부 리허설' 파일로 따로 만든다.
 import fs from 'node:fs'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { chromium } from '@playwright/test'
 import { serve } from './lib/app.mjs'
-import { openerOf } from '../src/core/select.mjs'
+import { dailyWays, factsOf, nameOf, wayBetween } from '../src/core/way.mjs'
 import { at, readJson, target } from './lib/util.mjs'
 
 const t = target(), index = readJson(path.join(t.dataDir, 'index.json')), edition = readJson(path.join(t.dataDir, 'editions', `${index.editions[0]}.json`))
-const pair = edition.pairs[0], opener = openerOf(pair), url = `/play/${edition.edition}/${pair.id}`
+const atlas = edition.atlas, has = s => atlas.readers.some(r => r.slug === s)
+const A = 'books-romance-best-general', B = 'leadership-books-ko', known = has(A) && has(B) ? wayBetween(atlas, A, B) : null
+const way = known?.stones.length === 2 ? known : dailyWays(atlas).find(w => w.stones.length === 2) ?? dailyWays(atlas)[0], from = way.readers[0].slug, to = way.readers.at(-1).slug
 const ffmpeg = [process.env.FFMPEG_PATH, 'ffmpeg'].find(f => f && spawnSync(f, ['-version']).status === 0)
 const out = at('demo'), tmp = at('.cache/video'), name = t.real ? 'malbakkum-demo' : 'rehearsal-not-for-submission'
 fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true }); fs.mkdirSync(out, { recursive: true })
@@ -47,37 +49,33 @@ const tap = async l => {
   await page.evaluate(() => { const c = document.getElementById('cur'); c.classList.remove('on'); void c.offsetWidth; c.classList.add('on') })
   await page.waitForTimeout(140); await l.click(); await cursor().catch(() => {})
 }
-const show = async l => { await l.evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'smooth' })); await page.waitForTimeout(700) }
 const btn = n => page.getByRole('button', { name: n })
-const intoWrite = async () => { if (opener) { await page.locator(`[data-choice=${opener.side}]`).click(); await page.waitForTimeout(500) } }
 const site = (readJson(at('package.json')).homepage ?? '말바꿈').replace('https://', '')
 const credit = t.real ? 'GenRank.com API' : '가상 자료(실측 아님)'
 
 try {
-  // 0~5초: 같은 두 문장이 접혀 사라진다
-  await page.goto(url); await page.evaluate(() => document.fonts.ready); await intoWrite(); if (opener) await btn('이번엔 내가 두 사람에게 말하기').click()
-  await btn('연습 예문으로 먼저 보기').click(); await page.waitForTimeout(900)
-  await page.locator('[data-result]').evaluate(e => e.scrollIntoView({ block: 'start' })); await say('분명 다른 사람한테 말했는데, 왜 똑같지?'); await page.waitForTimeout(400)
-  roll(); await until(1.5); await tap(btn('같은 말 접기')); await until(5); await cut()
-  // 5~12초: 데이터에서 찾은 사실
-  await page.goto('/findings'); await page.evaluate(() => document.fonts.ready); await page.locator('main ul > li').first().evaluate(e => e.scrollIntoView({ block: 'start' })); await say(`${credit}: 같은 질문에 한 AI만 거듭 답한 책을 찾았습니다`); await page.waitForTimeout(300)
-  roll(); await until(12); await cut()
-  // 첫 문제
-  await page.goto(url); await page.evaluate(() => document.fonts.ready); await say(opener ? '이 첫마디는 두 독자 중 누구에게 한 말일까요?' : '같은 책을 묻는 두 독자가 있습니다'); await page.waitForTimeout(300)
-  roll(); await until(15.5); await (opener ? tap(page.locator(`[data-choice=${opener.side}]`)) : null); await page.locator('[data-proof="0"]').waitFor({ timeout: 3000 }).catch(() => {})
-  await until(18)
-  // 13~22초: 근거와 옆자리 책
-  if (await page.locator('[data-proof="0"]').count()) { await say(`${credit}: 두 질문에 같은 책이 나왔지만 답한 AI가 다릅니다`); await page.locator('#why').evaluate(e => e.scrollIntoView({ block: 'start', behavior: 'smooth' })); await page.waitForTimeout(2600); await page.locator('#proof').evaluate(e => e.scrollIntoView({ block: 'start', behavior: 'smooth' })); await until(21); await say('독자마다 함께 나온 옆자리 책은 다릅니다. 여기서 말할 거리를 찾습니다'); await until(26) }
-  const compare = btn('이 책과 비교해서 말하기'); if (await compare.count()) await tap(compare); else if (opener) await tap(btn('이번엔 내가 두 사람에게 말하기'))
-  await say('두 사람에게 할 첫 문장을 직접 씁니다 (연습 예문)'); await page.waitForTimeout(700)
-  const box = page.locator('section[aria-labelledby=write] textarea')
-  await tap(box.nth(0)); await box.nth(0).pressSequentially('이 책은 오늘 한 장만 읽어 보세요.', { delay: 65 }); await tap(box.nth(1)); await box.nth(1).pressSequentially('이 책은 오늘 천천히 읽어 보세요.', { delay: 65 })
-  await tap(btn('두 문장 나란히 보기')); await until(36); await say('같은 말을 접으면 누구에게만 한 말인지 드러납니다'); await tap(btn('같은 말 접기')); await until(39.5)
-  await say('한 문장만 다시 고칩니다'); await tap(page.locator('[data-fix="1"]')); await page.locator('#fix1').fill(''); await page.locator('#fix1').pressSequentially('답장을 미룬 사람을 떠올리며 읽어 보세요.', { delay: 60 }); await tap(btn('고친 문장 쓰기')); await until(47)
-  await page.locator('#ask').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'smooth' })); await say('옆 사람에게 건네면 질문을 가리고 순서를 섞습니다'); await page.waitForTimeout(900); await tap(btn('상대에게 건네기'))
-  await say('기능 시연입니다. 실제 청중의 답이 아닙니다'); await until(50); await tap(btn('건네지 않기')); await page.waitForTimeout(200)
-  await say('질문, 전후 문장, 측정 주와 출처를 담아 한 장으로 저장합니다'); await tap(btn('연습지 미리보기')); await page.locator('figure img').waitFor(); await page.locator('figure').evaluate(e => e.scrollIntoView({ block: 'start', behavior: 'smooth' })); await until(50)
-  await say(`같은 책으로 당신이라면 어떻게 시작할까요?  ${site}`); await until(clock() + 4.5); await cut()
+  const url = (x, y) => `/way/${encodeURIComponent(x)}/${encodeURIComponent(y)}`, stage = page.locator('ol[data-count]'), box = i => page.locator(`[data-person="${i}"] textarea`)
+  const top = l => l.evaluate(e => scrollTo({ top: e.getBoundingClientRect().top + scrollY - 16, behavior: 'smooth' }))
+  const mid = way.readers[1].slug, F = nameOf(way.readers[0]), T = nameOf(way.readers.at(-1))
+  // 0~6초: 마지막 사람을 바꾸면 길이 다시 놓인다
+  await page.goto(url(from, way.readers.length > 2 ? mid : to)); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(500); await say(`${F}만 읽는 사람에게, ${T}까지 권할 수 있을까요?`); await page.waitForTimeout(300)
+  roll(); await until(2); await tap(page.locator('[data-end="1"]')); await page.keyboard.press('Escape'); await page.locator('[data-end="1"]').selectOption(to); await until(5.5)
+  // 데이터
+  await say(`${credit}: 두 질문에 두 번 이상 함께 나온 책은 없지만, 한 사람을 거치면 이어집니다`); await top(stage); await until(11.5)
+  // 쓰기
+  await say('이제 앞 문장의 말 하나를 이어받으며 건너갑니다 (연습 예문)'); await tap(box(0)); await box(0).pressSequentially('답장을 썼다 지운 밤, 어디로 걸어가 봤나요?', { delay: 60 })
+  const take = async (i, word) => { const b = page.locator(`[data-person="${i}"] [data-take]`, { hasText: word }).first(); await tap(b) }
+  await take(1, '답장을'); await box(1).pressSequentially('미룬 사람에게 오늘은 먼저 말을 걸어 보세요.', { delay: 60 })
+  if (way.readers.length > 2) { await take(2, '먼저'); await box(2).pressSequentially('묻는 사람이 조용한 회의를 바꿉니다.', { delay: 60 }) }
+  await say('이어받은 말은 책 위에 붉은 띠로 남습니다'); await page.waitForTimeout(2600)
+  // 접기
+  await say('가운데를 접으면, 첫마디와 끝마디가 마주 봅니다'); await tap(btn(/가운데를 접어/)); await page.waitForTimeout(3600)
+  await say('결과에 맞는 지금 할 일을 하나만 알려 줍니다'); await page.locator('[data-todo]').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'smooth' })); await page.waitForTimeout(1800)
+  await tap(btn('한 장으로 남기기')); await page.locator('[data-card] img').waitFor(); await say('내일 모임에서 볼 한 장. 그림과 대본으로 가져갑니다'); await page.locator('[data-card]').evaluate(e => e.scrollIntoView({ block: 'start', behavior: 'smooth' })); await page.waitForTimeout(3600); await cut()
+  // 못 건넌 책
+  const f = factsOf(atlas), lost = f.stuck[0]?.top
+  if (lost) { await page.goto('/findings'); await page.evaluate(() => document.fonts.ready); await say(`${lost.n}번 중 ${lost.hits}번 나온 『${lost.book.name}』, 나머지 질문 ${atlas.asked - 1}개에서는 0번`); await page.waitForTimeout(400); roll(); await page.waitForTimeout(2600); await top(page.locator('#stuck')); await page.waitForTimeout(3400); await cut() }
+  await page.goto(url(from, to)); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(500); await say(`당신은 누구에게서 누구에게로 건너가 볼까요?  ${site}`); roll(); await page.waitForTimeout(4500); await cut()
 } finally { await context.close(); await browser.close(); app.stop() }
 
 const gap = ffmpeg ? Math.max(...frames.map((x, i) => (frames[i + 1]?.t ?? total) - x.t)) : 0

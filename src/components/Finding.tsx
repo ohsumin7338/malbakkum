@@ -1,7 +1,6 @@
-import Link from 'next/link'
 import type { Edition, Pair, Side } from '@/core/edition.mjs'
-import { findingOf, modelName } from '@/core/finding.mjs'
-import { genrank, playPath } from '@/lib/site'
+import { modelName } from '@/core/finding.mjs'
+import { genrank } from '@/lib/site'
 import css from './Finding.module.css'
 
 /** 자료 옆에 붙는 원본 주소: 이 책, 질문 가, 질문 나 */
@@ -14,8 +13,8 @@ export function Origin({ edition, pair: p }: { edition: Pick<Edition, 'synthetic
 
 const Dots = ({ hits, n }: { hits: number; n: number }) => <span className={css.dots} aria-hidden="true">{Array.from({ length: n }, (_, i) => <i key={i} data-on={i < hits ? '' : undefined} />)}</span>
 
-/** 질문 하나에 대한 AI들의 답을 한 줄로. 네 자리씩 AI 한 곳이다. */
-export const Strip = ({ side: s }: { side: Side }) => <span className={css.strip} aria-hidden="true">{s.byModel.map(m => <Dots key={m.model} hits={m.hits} n={m.n} />)}</span>
+/** 이 질문에서 책이 나온 비율을 칸으로 */
+export const Strip = ({ side: s }: { side: Side }) => <span className={css.strip} aria-hidden="true"><Dots hits={s.hits} n={s.n} /></span>
 
 /** AI 한 곳이 한 줄, 물어본 횟수가 좌석. 이 책을 답한 만큼 자리가 찬다. 좁은 화면에서도 모든 AI가 보인다. */
 export function Seats({ pair: p, synthetic }: { pair: Pair; synthetic: boolean }) {
@@ -30,18 +29,5 @@ export function Seats({ pair: p, synthetic }: { pair: Pair; synthetic: boolean }
         ) })}</tr>
       ))}</tbody>
     </table>
-  )
-}
-
-export function FindingCard({ edition: e, pair: p }: { edition: Edition; pair: Pair }) {
-  const f = findingOf(p)
-  return (
-    <li className={css.item}>
-      <h3>{f.lead}</h3>
-      <p>{f.detail}</p>
-      <Seats pair={p} synthetic={e.synthetic} />
-      <Origin edition={e} pair={p} />
-      <Link className="btn line" href={playPath(e.edition, p.id)}>{p.book.name}, 두 사람에게 소개해 보기</Link>
-    </li>
   )
 }
