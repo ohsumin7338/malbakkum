@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { PairList, Source } from '@/components/bits'
+import { Seats } from '@/components/Finding'
+import { findingOf } from '@/core/finding.mjs'
 import { bookSlugs, decode, isNew, pairsOfBook } from '@/lib/data'
 import { bookPath, genrank } from '@/lib/site'
 
@@ -23,13 +25,14 @@ export default async function Book({ params }: P) {
     <main id="main" className="wrap page">
       <div>
         <h1>{book.name}</h1>
-        <p className="lead">같은 책이 서로 다른 질문의 답에 나왔습니다. 질문한 사람이 다르면 첫 문장도 달라져야 합니다.</p>
+        <p className="lead">{findingOf(items[0].pair).lead}. 같은 책이 서로 다른 질문의 답에 나왔습니다. 질문한 사람이 다르면 첫 문장도 달라져야 합니다.</p>
       </div>
       <section aria-labelledby="asked">
         <h2 id="asked" style={{ marginBottom: 12 }}>이 책이 나온 질문</h2>
         <ul className="pairs">{[...seen.values()].map(s => (
           <li key={s.slug} style={{ gridTemplateColumns: '1fr auto' }}><span>{e.synthetic ? s.text : <a href={genrank.question(s.slug)}>{s.text}</a>}</span><span>{s.n}번 중 {s.hits}번 언급</span></li>
         ))}</ul>
+        <div style={{ marginTop: 20 }}><Seats pair={items[0].pair} synthetic={e.synthetic} /></div>
         <div style={{ marginTop: 12 }}><Source edition={e} />{!e.synthetic && <p className="note"><a href={genrank.book(book.slug)}>GenRank.com에서 이 책 보기</a></p>}</div>
       </section>
       <section aria-labelledby="play"><h2 id="play" style={{ marginBottom: 16 }}>이 책으로 연습하기</h2><PairList items={items} fresh={isNew} /></section>

@@ -19,8 +19,9 @@ jobs:
       - run: npm run sync
         env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
       - run: npm run validate && npm test && npm run build
-      - run: |
+      - if: always()
+        run: |
           git config user.name "malbakkum-sync"
           git config user.email "sync@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || (git commit -m "data: 새 측정 판" && git push)
+          git diff --cached --quiet || (git commit -m "data: 측정 판 확인" && git push)

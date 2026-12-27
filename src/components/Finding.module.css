@@ -1,0 +1,10 @@
+.origin { font-size: .875rem; color: var(--soft); } .origin a { color: var(--ink); display: inline-block; padding: 3px 0; }
+.seats { position: relative; border-collapse: collapse; width: 100%; max-width: 680px; table-layout: fixed; font-size: .9375rem; line-height: 1.4; }
+.seats caption { text-align: left; caption-side: bottom; color: var(--soft); padding-top: 8px; font-size: .8125rem; }
+.seats th, .seats td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--rule); text-align: left; font-weight: 400; vertical-align: middle; }
+.seats thead th { vertical-align: bottom; font-size: .875rem; } .seats thead th b { font-family: var(--serif); } .seats thead tr > * { border-bottom: 1.5px solid var(--ink); }
+.dots { display: inline-flex; gap: 3px; vertical-align: middle; } .dots i { width: 12px; height: 15px; border: 1.5px solid #87918B; border-radius: 5px 5px 0 0; } .dots i[data-on] { background: var(--red); border-color: var(--red); }
+.of { margin-left: 8px; font-variant-numeric: tabular-nums; color: var(--soft); font-size: .8125rem; }
+.strip { display: flex; flex-wrap: wrap; gap: 4px 7px; margin-top: 7px; } .strip .dots { gap: 1.5px; } .strip .dots i { width: 7px; height: 10px; border-width: 1px; border-radius: 3px 3px 0 0; }
+.item { display: grid; gap: 14px; padding: 28px 0; border-bottom: 1px solid var(--rule); justify-items: start; } .item > * { max-width: 100%; } .item h3 { font-size: 1.375rem; max-width: 32em; }
+.list { border-top: 1.5px solid var(--ink); }

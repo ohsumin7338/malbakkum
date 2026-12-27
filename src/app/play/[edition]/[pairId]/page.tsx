@@ -19,10 +19,11 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 export default async function Play({ params }: P) {
   const { edition, pairId } = await params, f = findPair(edition, pairId)
   if (!f) notFound()
+  const all = f.edition.pairs, after = all.slice(all.indexOf(f.pair) + 1).concat(all).find(p => p.book.id !== f.pair.book.id)
   return (
     <main id="main" className="wrap">
       {edition !== latest()?.edition && <p className="note" style={{ paddingTop: 16 }}>{day(edition)} 판의 문제입니다. <Link href="/">최신 문제로 가기</Link></p>}
-      <Practice edition={f.edition} pair={f.pair} site={SITE} />
+      <Practice edition={f.edition} pair={f.pair} next={after ? { book: after.book.name, path: playPath(edition, after.id) } : null} site={SITE} />
       <div className="page" style={{ paddingTop: 72 }}><Method edition={f.edition} pair={f.pair} /></div>
     </main>
   )

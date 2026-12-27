@@ -2,7 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { normalizeResult, oneEdition, SchemaError } from '../../src/core/normalize.mjs'
-import { selectPairs, MIN_HITS, MIN_TRIALS, MIN_BOOKS } from '../../src/core/select.mjs'
+import { selectPairs, summarize, MIN_HITS, MIN_TRIALS, MIN_BOOKS } from '../../src/core/select.mjs'
 import { contextOf, excludeReason, titleOf, typeIsNotBook } from '../../src/core/contexts.mjs'
 import { checkEdition, modeOf } from '../../src/core/edition.mjs'
 import { readJson, writeAtomic } from './util.mjs'
@@ -110,7 +110,7 @@ function toEdition(results, chosen, min, now) {
   return {
     schema: 1, synthetic: false, edition: r.week_start, methodology: r.methodology_version, from: r.cells_4w.from_week, to: r.cells_4w.to_week,
     syncedAt: new Date(now).toISOString(), mode: modeOf(chosen.pairs.length, min),
-    rule: { minHits: min, minTrials: MIN_TRIALS, minBooks: MIN_BOOKS }, questionsRead: results.length, pairs: chosen.pairs,
+    rule: { minHits: min, minTrials: MIN_TRIALS, minBooks: MIN_BOOKS }, questionsRead: results.length, summary: summarize(results), pairs: chosen.pairs,
   }
 }
 
@@ -182,7 +182,7 @@ export function publish(edition, dataDir) {
     // 이미 공유된 주소가 깨지지 않도록 같은 판의 기존 문제를 남긴다.
     const same = { ...edition, syncedAt: before.syncedAt }
     if (JSON.stringify(same) === JSON.stringify(before)) return { changed: false, file }
-    if (before.methodology === edition.methodology && before.from === edition.from && before.rule.minHits === edition.rule.minHits) edition = { ...edition, pairs: [...edition.pairs, ...before.pairs.filter(p => !edition.pairs.some(q => q.id === p.id)).map(refresh)] }
+    if (before.methodology === edition.methodology && before.from === edition.from && before.rule.minHits === edition.rule.minHits) edition = { ...edition, pairs: [...edition.pairs, ...before.pairs.filter(p => p.a.byModel && !edition.pairs.some(q => q.id === p.id)).map(refresh)] }
   }
   writeAtomic(file, JSON.stringify(edition, null, 1) + '\n')
   const editions = fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map(f => f.slice(0, 10)).sort().reverse()

@@ -29,12 +29,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         {e?.synthetic && <p className="rehearsal">내부 리허설: 책, 질문, 숫자가 모두 가상입니다</p>}
         <header className="wrap top">
           <Link className="logo" href="/"><Mark />{NAME}</Link>
-          <nav aria-label="주요 메뉴"><Link href="/category/content-books">이번 주 문제</Link><Link href="/rounds">모임 진행표</Link></nav>
+          <nav aria-label="주요 메뉴"><Link href="/findings">뜻밖의 발견</Link><Link href="/category/content-books">이번 주 문제</Link><Link href="/rounds">모임 진행표</Link></nav>
         </header>
         {children}
         <footer className="wrap foot">
           {e?.synthetic ? <p>가상 테스트 자료로 동작 중입니다.</p> : <p>데이터 출처: <a href={genrank.category}>GenRank.com</a> API. AI가 언급한 기록이며 품질이나 판매 순위가 아닙니다.</p>}
-          <p>쓴 문장은 서버로 보내지 않습니다. 저장을 누른 경우에만 이 브라우저에 남습니다.</p>
+          <p>쓴 문장은 서버로 보내지 않고, 저장을 눌러야만 이 브라우저에 남습니다. 연습한 날짜와 문제 번호는 자동으로 이 브라우저에만 남습니다.</p>
         </footer>
       </body>
     </html>

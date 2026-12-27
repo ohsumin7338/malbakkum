@@ -19,6 +19,8 @@ export default function config(phase) {
     // /dev 화면(page.dev.tsx)은 개발 서버에서만 경로가 된다. 운영 빌드에는 파일 자체가 들어가지 않는다.
     pageExtensions: dev ? ['tsx', 'ts', 'dev.tsx'] : ['tsx', 'ts'],
     outputFileTracingRoot: import.meta.dirname,
+    // 날마다 문제를 바꾸며 다시 그릴 때 읽는 파일
+    outputFileTracingIncludes: { '/*': ['./data/**/*.json', './assets/fonts/*.ttf'] },
     async headers() { return [{ source: '/:path*', headers: headers(dev) }] },
   }
 }

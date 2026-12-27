@@ -4,9 +4,10 @@ import { week } from './normalize.mjs'
 
 /**
  * @typedef {import('./select.mjs').Pair} Pair
+ * @typedef {import('./select.mjs').Side} Side
  * @typedef {'standard' | 'focus' | 'explore'} Mode
  * @typedef {{ schema: 1, synthetic: boolean, edition: string, methodology: string, from: string, to: string, syncedAt: string, mode: Mode,
- *   rule: { minHits: number, minTrials: number, minBooks: number }, questionsRead: number, pairs: Pair[] }} Edition
+ *   rule: { minHits: number, minTrials: number, minBooks: number }, questionsRead: number, summary: ReturnType<typeof import('./select.mjs').summarize>, pairs: Pair[] }} Edition
  */
 
 /** @param {number} count @param {number} min @returns {Mode} */
@@ -23,6 +24,7 @@ export function checkEdition(value) {
   if (typeof e.synthetic !== 'boolean') bad.push('synthetic 표시가 없습니다')
   if (Number.isNaN(Date.parse(e.syncedAt))) bad.push('syncedAt이 날짜가 아닙니다')
   if (!Array.isArray(e.pairs) || !e.pairs.length) return [...bad, '문제가 하나도 없습니다']
+  if (!e.summary || !(e.summary.books >= e.summary.oneQuestion) || !Array.isArray(e.summary.questions)) bad.push('판 요약이 없습니다')
   const ids = new Set()
   for (const p of e.pairs) {
     const at = `${p.book?.name ?? '?'}(${p.id})`
@@ -33,6 +35,7 @@ export function checkEdition(value) {
     for (const s of [p.a, p.b]) {
       if (!s?.text) bad.push(`${at}: 질문 원문이 없습니다`)
       if (!(Number.isSafeInteger(s?.hits) && Number.isSafeInteger(s?.n) && s.hits >= e.rule.minHits && s.hits <= s.n && s.n >= e.rule.minTrials)) bad.push(`${at}: 언급 수가 기준과 맞지 않습니다`)
+      if (!Array.isArray(s?.byModel) || s.byModel.reduce((n, m) => n + m.hits, 0) !== s.hits || s.byModel.reduce((n, m) => n + m.n, 0) !== s.n) bad.push(`${at}: AI별 수를 더한 값이 합계와 다릅니다`)
     }
     if (!(p.common >= 1 && p.common <= p.union && p.union === p.a.books + p.b.books - p.common)) bad.push(`${at}: 합집합과 교집합이 맞지 않습니다`)
     for (const n of [p.neighborA, p.neighborB]) {

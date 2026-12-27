@@ -2,7 +2,7 @@
 import { pathToFileURL } from 'node:url'
 import { rawEdition, WEEKS } from '../tests/fixtures/synthetic.mjs'
 import { normalizeResult } from '../src/core/normalize.mjs'
-import { selectPairs, MIN_BOOKS, MIN_HITS, MIN_TRIALS } from '../src/core/select.mjs'
+import { selectPairs, summarize, MIN_BOOKS, MIN_HITS, MIN_TRIALS } from '../src/core/select.mjs'
 import { checkEdition, modeOf } from '../src/core/edition.mjs'
 import { at, writeAtomic } from './lib/util.mjs'
 
@@ -11,7 +11,7 @@ export function syntheticEdition(week, shift = 0) {
   const { pairs } = selectPairs(results)
   return {
     schema: 1, synthetic: true, edition: week, methodology: 'test-0', from: results[0].cells_4w.from_week, to: week, syncedAt: `${week}T12:00:00.000Z`,
-    mode: modeOf(pairs.length, MIN_HITS), rule: { minHits: MIN_HITS, minTrials: MIN_TRIALS, minBooks: MIN_BOOKS }, questionsRead: results.length, pairs,
+    mode: modeOf(pairs.length, MIN_HITS), rule: { minHits: MIN_HITS, minTrials: MIN_TRIALS, minBooks: MIN_BOOKS }, questionsRead: results.length, summary: summarize(results), pairs,
   }
 }
 export function writeRehearsal() {

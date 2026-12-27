@@ -59,22 +59,25 @@ try {
   await btn('연습 예문으로 먼저 보기').click(); await page.waitForTimeout(900)
   await page.locator('[data-result]').evaluate(e => e.scrollIntoView({ block: 'start' })); await say('분명 다른 사람한테 말했는데, 왜 똑같지?'); await page.waitForTimeout(400)
   roll(); await until(1.5); await tap(btn('같은 말 접기')); await until(5); await cut()
-  // 5~13초: 첫 문제
-  await page.goto('/'); await page.evaluate(() => document.fonts.ready); await say(opener ? '이 첫마디는 두 독자 중 누구에게 한 말일까요?' : '같은 책을 묻는 두 독자가 있습니다'); await page.waitForTimeout(300)
-  roll(); await until(9.5); await (opener ? tap(page.locator(`[data-choice=${opener.side}]`)) : null); await page.locator('[data-proof="0"]').waitFor({ timeout: 3000 }).catch(() => {})
-  await until(12.5)
+  // 5~12초: 데이터에서 찾은 사실
+  await page.goto('/findings'); await page.evaluate(() => document.fonts.ready); await page.locator('main ul > li').first().evaluate(e => e.scrollIntoView({ block: 'start' })); await say(`${credit}: 같은 질문에 한 AI만 거듭 답한 책을 찾았습니다`); await page.waitForTimeout(300)
+  roll(); await until(12); await cut()
+  // 첫 문제
+  await page.goto(url); await page.evaluate(() => document.fonts.ready); await say(opener ? '이 첫마디는 두 독자 중 누구에게 한 말일까요?' : '같은 책을 묻는 두 독자가 있습니다'); await page.waitForTimeout(300)
+  roll(); await until(15.5); await (opener ? tap(page.locator(`[data-choice=${opener.side}]`)) : null); await page.locator('[data-proof="0"]').waitFor({ timeout: 3000 }).catch(() => {})
+  await until(18)
   // 13~22초: 근거와 옆자리 책
-  if (await page.locator('[data-proof="0"]').count()) { await say(`${credit}: 두 질문에 같은 책이 나왔습니다`); await show(page.locator('#proof')); await page.locator('#proof').evaluate(e => e.scrollIntoView({ block: 'start', behavior: 'smooth' })); await until(16.5); await say('독자마다 함께 나온 옆자리 책은 다릅니다. 여기서 말할 거리를 찾습니다'); await until(22) }
+  if (await page.locator('[data-proof="0"]').count()) { await say(`${credit}: 두 질문에 같은 책이 나왔지만 답한 AI가 다릅니다`); await page.locator('#why').evaluate(e => e.scrollIntoView({ block: 'start', behavior: 'smooth' })); await page.waitForTimeout(2600); await page.locator('#proof').evaluate(e => e.scrollIntoView({ block: 'start', behavior: 'smooth' })); await until(21); await say('독자마다 함께 나온 옆자리 책은 다릅니다. 여기서 말할 거리를 찾습니다'); await until(26) }
   const compare = btn('이 책과 비교해서 말하기'); if (await compare.count()) await tap(compare); else if (opener) await tap(btn('이번엔 내가 두 사람에게 말하기'))
   await say('두 사람에게 할 첫 문장을 직접 씁니다 (연습 예문)'); await page.waitForTimeout(700)
   const box = page.locator('section[aria-labelledby=write] textarea')
   await tap(box.nth(0)); await box.nth(0).pressSequentially('이 책은 오늘 한 장만 읽어 보세요.', { delay: 65 }); await tap(box.nth(1)); await box.nth(1).pressSequentially('이 책은 오늘 천천히 읽어 보세요.', { delay: 65 })
-  await tap(btn('두 문장 나란히 보기')); await until(32); await say('같은 말을 접으면 누구에게만 한 말인지 드러납니다'); await tap(btn('같은 말 접기')); await until(35.5)
-  await say('한 문장만 다시 고칩니다'); await tap(page.locator('[data-fix="1"]')); await page.locator('#fix1').fill(''); await page.locator('#fix1').pressSequentially('답장을 미룬 사람을 떠올리며 읽어 보세요.', { delay: 60 }); await tap(btn('고친 문장 쓰기')); await until(42)
+  await tap(btn('두 문장 나란히 보기')); await until(36); await say('같은 말을 접으면 누구에게만 한 말인지 드러납니다'); await tap(btn('같은 말 접기')); await until(39.5)
+  await say('한 문장만 다시 고칩니다'); await tap(page.locator('[data-fix="1"]')); await page.locator('#fix1').fill(''); await page.locator('#fix1').pressSequentially('답장을 미룬 사람을 떠올리며 읽어 보세요.', { delay: 60 }); await tap(btn('고친 문장 쓰기')); await until(47)
   await page.locator('#ask').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'smooth' })); await say('옆 사람에게 건네면 질문을 가리고 순서를 섞습니다'); await page.waitForTimeout(900); await tap(btn('상대에게 건네기'))
-  await say('기능 시연입니다. 실제 청중의 답이 아닙니다'); await until(45.5); await tap(btn('건네지 않기')); await page.waitForTimeout(200)
+  await say('기능 시연입니다. 실제 청중의 답이 아닙니다'); await until(50); await tap(btn('건네지 않기')); await page.waitForTimeout(200)
   await say('질문, 전후 문장, 측정 주와 출처를 담아 한 장으로 저장합니다'); await tap(btn('연습지 미리보기')); await page.locator('figure img').waitFor(); await page.locator('figure').evaluate(e => e.scrollIntoView({ block: 'start', behavior: 'smooth' })); await until(50)
-  await say(`같은 책으로 당신이라면 어떻게 시작할까요?  ${site}`); await until(Math.max(56, clock() + 5)); await cut()
+  await say(`같은 책으로 당신이라면 어떻게 시작할까요?  ${site}`); await until(clock() + 4.5); await cut()
 } finally { await context.close(); await browser.close(); app.stop() }
 
 const gap = ffmpeg ? Math.max(...frames.map((x, i) => (frames[i + 1]?.t ?? total) - x.t)) : 0

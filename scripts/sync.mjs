@@ -1,7 +1,7 @@
 import { createClient } from './lib/client.mjs'
 import { run, publish } from './lib/pipeline.mjs'
 import { tallies } from '../src/core/select.mjs'
-import { at, env } from './lib/util.mjs'
+import { at, env, writeAtomic } from './lib/util.mjs'
 
 const probe = process.argv.includes('--probe')
 const log = m => console.log(`  ${m}`)
@@ -10,6 +10,8 @@ if (!key) {
   console.log('실측 검증에만 API 키가 필요합니다. .env.local의 GENRANK_API_KEY에 직접 저장해 주세요. 채팅에 붙이지 마세요.')
   process.exit(3)
 }
+/** 화면에서 '마지막 확인'을 알려 주기 위한 기록. 실패해도 이전 판은 그대로다. */
+const note = (state, message) => { if (!probe) writeAtomic(at('data/status.json'), JSON.stringify({ checkedAt: new Date().toISOString(), state, message }, null, 1) + '\n') }
 const cacheDir = at('.cache/genrank')
 const client = createClient({ key, ledgerFile: at('.cache/genrank/ledger.json'), log })
 try {
@@ -24,15 +26,18 @@ try {
     }
   } else if (!out.edition) {
     console.log('최근 네 판에서 쓸 수 있는 짝을 찾지 못했습니다. 이전에 공개한 판은 그대로 둡니다. 공개 준비 미완료.')
+    note('empty', '새 판에서 쓸 수 있는 문제를 찾지 못했습니다.')
     process.exitCode = 2
   } else {
     const { changed } = publish(out.edition, at('data'))
+    note('ok', '')
     log(`건너뛴 후보: ${JSON.stringify(out.skipped)}`)
     if (out.edition.edition !== out.latestWeek) log(`가장 최근 판 ${out.latestWeek}이 아니라 ${out.edition.edition} 판을 씁니다.`)
     console.log(`${changed ? '저장' : '변경 없음'}: ${out.edition.edition} 판, 문제 ${out.edition.pairs.length}개 (${out.edition.mode})`)
   }
   console.log(`API 요청 ${client.stats.calls}건, 오늘 ${client.ledger.dayCount}건`)
 } catch (e) {
+  note('failed', { quota: 'GenRank.com API 한도를 다 써서 확인을 미뤘습니다.', rate: 'GenRank.com API가 바빠서 확인을 미뤘습니다.', timeout: 'GenRank.com API 응답이 늦어 확인을 미뤘습니다.', unavailable: 'GenRank.com API가 응답하지 않았습니다.' }[e.kind] ?? '새 측정 자료를 확인하지 못했습니다.')
   console.error(`동기화 실패(${e.kind ?? e.name}): ${e.message}\n이전에 공개한 판은 그대로 둡니다.`)
   process.exitCode = 1
 }

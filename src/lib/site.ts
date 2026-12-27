@@ -2,6 +2,7 @@ const raw = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PROD
 export const SITE = raw.replace(/\/+$/, '')
 export const NAME = '말바꿈'
 export const TAGLINE = '같은 책인데, 누구에게 한 말일까요?'
+export const WHAT = '발표 모임 전날 밤, 같은 책을 두 사람에게 다르게 소개해 보는 1분 말하기 연습'
 export const CATEGORY = 'content-books'
 
 const G = 'https://www.genrank.com/ko-kr'

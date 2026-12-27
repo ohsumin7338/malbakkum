@@ -1,13 +1,18 @@
 'use client'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { Edition, Pair } from '@/core/edition.mjs'
+import Link from 'next/link'
 import { contextByKey } from '@/core/contexts.mjs'
 import { openerOf } from '@/core/select.mjs'
+import { findingOf } from '@/core/finding.mjs'
 import { fold, type Segment } from '@/core/text.mjs'
 import { drawSheet } from '@/lib/sheet'
 import { parse, snapshot, store } from '@/lib/saved'
-import { genrank, playPath, TAGLINE } from '@/lib/site'
+import { markToday } from '@/lib/days'
+import { bookPath, genrank, playPath, WHAT } from '@/lib/site'
 import { Source } from './bits'
+import { Origin, Seats, Strip } from './Finding'
+import Fresh from './Fresh'
 import HandOver, { type Verdict } from './HandOver'
 import css from './Practice.module.css'
 
@@ -17,7 +22,11 @@ const SAMPLE: Two<string> = ['이 책은 재미있고 유익해서 꼭 추천합
 const put = <T,>(t: Two<T>, i: number, v: T): Two<T> => (i ? [t[0], v] : [v, t[1]])
 export const Seat = ({ i, turn = false }: { i: number; turn?: boolean }) => <span className={`${css.seat} ${i ? css.seatB : ''} ${turn ? css.turn : ''}`} aria-hidden="true">{'가나'[i]}</span>
 
-export default function Practice({ edition, pair, site, home = false }: { edition: Edition; pair: Pair; site: string; home?: boolean }) {
+export type Next = { book: string; path: string } | null
+const STEPS = ['고르기', '쓰기', '접기', '고치기', '확인받기']
+
+export default function Practice({ edition, pair, site, next = null, home = false }: { edition: Edition; pair: Pair; site: string; next?: Next; home?: boolean }) {
+  const finding = useMemo(() => findingOf(pair), [pair])
   const opener = useMemo(() => openerOf(pair), [pair])
   const sides = [pair.a, pair.b], near = [pair.neighborA, pair.neighborB]
   const [guess, setGuess] = useState<'a' | 'b' | 'both' | null>(null)
@@ -29,28 +38,31 @@ export default function Practice({ edition, pair, site, home = false }: { editio
   const [sample, setSample] = useState(false)
   const [handing, setHanding] = useState(false)
   const [verdict, setVerdict] = useState<Verdict | null>(null)
+  const [folded, setFolded] = useState(false), [kept, setKept] = useState(false)
   const start = useRef<HTMLHeadingElement>(null), write = useRef<HTMLHeadingElement>(null), result = useRef<HTMLHeadingElement>(null), reveal = useRef<HTMLParagraphElement>(null)
   const now: Two<string> = [revised[0] ?? first[0], revised[1] ?? first[1]]
   const ready = !!fold(first[0], first[1])
+  const step = verdict || kept ? 5 : folded ? (revised.some(r => r !== null) ? 4 : 3) : shown ? 2 : writing ? 1 : 0
   const go = (r: React.RefObject<HTMLElement | null>) => requestAnimationFrame(() => { r.current?.focus({ preventScroll: true }); r.current?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) })
-  const edit = (i: number, v: string) => { setFirst(t => put(t, i, v)); setShown(false); setRevised([null, null]); setVerdict(null); if (sample) setSample(false) }
-  const restart = () => { setGuess(null); setWriting(!opener); setCompare(false); setFirst(['', '']); setRevised([null, null]); setShown(false); setSample(false); setVerdict(null); go(start) }
+  const edit = (i: number, v: string) => { setFirst(t => put(t, i, v)); setShown(false); setRevised([null, null]); setVerdict(null); setFolded(false); setKept(false); if (sample) setSample(false) }
+  const restart = () => { setGuess(null); setWriting(!opener); setCompare(false); setFirst(['', '']); setRevised([null, null]); setShown(false); setSample(false); setVerdict(null); setFolded(false); setKept(false); go(start) }
 
   return (
     <div className={css.play} data-practice>
       <section className={css.scene} aria-labelledby="book">
+        <p className={css.what}>{WHAT}</p>
         <div className={css.cover}>
           <h1 id="book" ref={start} tabIndex={-1} className={css.title}>{pair.book.name}</h1>
         </div>
         <div className={css.stage}>
-          <p className={css.tagline}>{TAGLINE}</p>
+          <p className={css.finding} data-finding={finding.kind}>{finding.lead}</p>
           {opener ? (
             <>
               <blockquote className={css.line}>“{opener.line}”</blockquote>
               <p className={css.ask}>이 첫마디는 어느 독자를 위해 썼을까요?</p>
               <div className={css.choices} role="group" aria-label="독자 고르기">
                 {sides.map((s, i) => { const k = i ? 'b' : 'a'; return (
-                  <button key={k} className={css.choice} aria-pressed={guess === k} onClick={() => { setGuess(k); go(reveal) }} data-choice={k}><Seat i={i} turn={guess !== null} /><span>{s.text}</span></button>
+                  <button key={k} className={css.choice} aria-pressed={guess === k} onClick={() => { setGuess(k); go(reveal) }} data-choice={k}><Seat i={i} turn={guess !== null} /><span>{s.text}<Strip side={s} /></span></button>
                 ) })}
                 <button className={`text ${css.both}`} aria-pressed={guess === 'both'} onClick={() => { setGuess('both'); go(reveal) }}>두 쪽 다 가능해요</button>
               </div>
@@ -58,7 +70,7 @@ export default function Practice({ edition, pair, site, home = false }: { editio
           ) : (
             <ul className={css.choices}>{sides.map((s, i) => <li key={s.slug} className={css.plain}><Seat i={i} /><span>{s.text}</span></li>)}</ul>
           )}
-          {guess === null && <Source edition={edition} compact />}
+          <div className={css.origin}><p className="note">네 자리가 AI 한 곳입니다. 네 번 물어 이 책이 나온 만큼 자리가 찼습니다.</p><Origin edition={edition} pair={pair} /><Source edition={edition} compact /><Fresh edition={edition.edition} /></div>
         </div>
       </section>
 
@@ -67,6 +79,16 @@ export default function Practice({ edition, pair, site, home = false }: { editio
           {guess === opener.side ? '쓴 사람의 의도와 같습니다. ' : guess === 'both' ? '두 쪽 모두에게 통할 수 있습니다. ' : '쓴 사람의 의도와는 다릅니다. 그렇게 들렸다면 그것도 단서입니다. '}
           {contextByKey(pair[opener.side].context).label}를 떠올리며 쓴 연습용 예문이고, 책 내용이나 AI의 답변이 아닙니다.
         </p>
+      )}
+
+      {(guess || shown) && <ol className={css.steps} aria-label="연습 순서">{STEPS.map((s, i) => <li key={s} aria-current={i === Math.min(step, 4) ? 'step' : undefined} data-past={i < step ? '' : undefined}>{s}</li>)}</ol>}
+
+      {(guess || writing) && (
+        <section className={css.block} aria-labelledby="why">
+          <h2 id="why">{finding.kind === 'rare' ? '이 책이 나온 자리' : 'AI들의 답은 이렇게 갈렸습니다'}</h2>
+          <p className={css.intro}>{finding.detail}</p>
+          <Seats pair={pair} synthetic={edition.synthetic} />
+        </section>
       )}
 
       {(guess || writing) && (
@@ -102,14 +124,15 @@ export default function Practice({ edition, pair, site, home = false }: { editio
           <Editors pair={pair} first={first} edit={edit} compare={compare} near={near} />
           <div className="row">
             <button className="btn" disabled={!ready} onClick={() => { setShown(true); go(result) }}>두 문장 나란히 보기</button>
-            <button className="text" onClick={() => { setFirst(SAMPLE); setRevised([null, null]); setVerdict(null); setSample(true); setShown(true); go(result) }}>연습 예문으로 먼저 보기</button>
+            <button className="text" onClick={() => { setFirst(SAMPLE); setRevised([null, null]); setVerdict(null); setSample(true); setFolded(false); setKept(false); setShown(true); go(result) }}>연습 예문으로 먼저 보기</button>
             {!ready && <span className="note">두 문장을 모두 쓰면 열립니다.</span>}
           </div>
         </section>
       )}
 
       {shown && ready && (
-        <Result key={first.join('\n')} headRef={result} pair={pair} edition={edition} first={first} revised={revised} now={now} sample={sample} site={site} verdict={verdict}
+        <Result key={first.join('\n')} headRef={result} pair={pair} edition={edition} first={first} revised={revised} now={now} sample={sample} site={site} verdict={verdict} next={next} folded={folded} kept={kept}
+          onFold={v => { setFolded(v); if (v) markToday(pair.id) }} onKeep={() => setKept(true)}
           onRevise={(i, v) => { setRevised(t => put(t, i, v)); setVerdict(null) }} onHand={() => setHanding(true)} />
       )}
       {handing && <HandOver sentences={now} questions={[pair.a.text, pair.b.text]} onDone={v => { setHanding(false); if (v) setVerdict(v) }} />}
@@ -146,7 +169,7 @@ function Timer({ who, onEnd }: { who: string; onEnd: () => void }) {
   const fresh = left === null || left === 0
   return (
     <div className={css.timer}>
-      <button className="text" onClick={() => { if (fresh) setLeft(20); setOn(!on) }} aria-label={`${who}에게 ${on ? '말하기 일시정지' : fresh ? '20초 말하기 시작' : '이어서 말하기'}`}>{on ? '일시정지' : fresh ? '20초 말하기 시작' : '이어서 말하기'}</button>
+      <button className="text" onClick={() => { if (fresh) setLeft(20); setOn(!on) }} aria-label={`${who} 독자에게 ${on ? '말하기 일시정지' : fresh ? '20초 말하기 시작' : '이어서 말하기'}`}>{on ? '일시정지' : fresh ? '20초 말하기 시작' : '이어서 말하기'}</button>
       {left !== null && <><span className={css.bar} aria-hidden="true"><i style={{ transform: `scaleX(${left / 20})` }} /></span><span role="timer" aria-live="off">{left}초</span></>}
       {left !== null && left > 0 && <button className="text" onClick={() => { setOn(false); setLeft(null) }}>그만 재기</button>}
       <span className="hidden" role="status">{left === 0 ? '20초가 지났습니다. 말한 핵심을 한 문장으로 적어 보세요.' : ''}</span>
@@ -158,11 +181,11 @@ function Words({ parts, folded }: { parts: Segment[]; folded: boolean }) {
   return <>{parts.map((s, i) => (s.shared ? <span key={i} className={css.shared} data-folded={folded}>{s.text}</span> : <span key={i}>{s.text}</span>))}</>
 }
 
-function Result({ headRef, pair, edition, first, revised, now, sample, site, verdict, onRevise, onHand }: {
+function Result({ headRef, pair, edition, first, revised, now, sample, site, verdict, next, folded, kept, onFold: setFolded, onKeep, onRevise, onHand }: {
   headRef: React.RefObject<HTMLHeadingElement | null>; pair: Pair; edition: Edition; first: Two<string>; revised: Two<string | null>; now: Two<string>; sample: boolean; site: string; verdict: Verdict | null
-  onRevise: (i: number, v: string) => void; onHand: () => void
+  next: Next; folded: boolean; kept: boolean; onFold: (v: boolean) => void; onKeep: () => void; onRevise: (i: number, v: string) => void; onHand: () => void
 }) {
-  const [folded, setFolded] = useState(false), [skipTitle, setSkipTitle] = useState(true)
+  const [skipTitle, setSkipTitle] = useState(true)
   const [open, setOpen] = useState<number | null>(null), [draft, setDraft] = useState('')
   const [said, setSaid] = useState('')
   const drag = useRef<{ y: number; done: boolean } | null>(null)
@@ -172,6 +195,14 @@ function Result({ headRef, pair, edition, first, revised, now, sample, site, ver
   const none = !f.onlyA.length && !f.onlyB.length
   const touched = revised.some((r, i) => r !== null && r !== first[i])
   const copy = async (text: string, done: string) => { try { await navigator.clipboard.writeText(text); setSaid(done) } catch { setSaid('복사 권한이 없어 복사하지 못했습니다. 문장을 길게 눌러 복사해 주세요.') } }
+  const jump = (id: string) => { const el = document.getElementById(id); el?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
+  const fix = (i: number) => { setDraft(now[i]); setOpen(i); jump('result') }
+  /** 결과를 보고 지금 할 일 하나 */
+  const todo = !folded ? null
+    : none ? { say: '두 사람에게 똑같이 말했습니다. 둘째 문장부터 바꿔 보세요.', act: '둘째 문장 고치기', run: () => fix(1) }
+    : !touched && f.same.length > Math.min(f.onlyA.length, f.onlyB.length) ? { say: '겹친 말이 더 많습니다. 한 문장만 고쳐서 차이를 키워 보세요.', act: f.onlyA.length <= f.onlyB.length ? '첫 문장 고치기' : '둘째 문장 고치기', run: () => fix(f.onlyA.length <= f.onlyB.length ? 0 : 1) }
+    : !verdict && !kept ? { say: '두 문장이 갈라졌습니다. 듣는 사람도 그렇게 느끼는지 확인해 보세요.', act: '옆 사람에게 확인받기', run: onHand }
+    : !kept ? { say: '확인까지 마쳤습니다. 내일 모임에서 볼 수 있게 한 장으로 남기세요.', act: '연습지 만들러 가기', run: () => jump('keep') } : null
   const line = (i: number) => (
     <div className={css.spoken}>
       <Seat i={i} />
@@ -206,8 +237,9 @@ function Result({ headRef, pair, edition, first, revised, now, sample, site, ver
         <div role="status" className={css.count}>
           {folded && (none
             ? <p><b>접고 나니 남는 말이 없습니다.</b> 두 질문에서 다른 부분을 한 문장에만 넣어 보세요. 가: {hints[0].join(', ') || '없음'} / 나: {hints[1].join(', ') || '없음'}</p>
-            : <p>겹친 말 {f.same.length}개{f.same.length > 0 && `(${f.same.join(', ')})`}, 가에게만 {f.onlyA.length}개, 나에게만 {f.onlyB.length}개<span className="hidden">. 가에게만 한 말: {f.onlyA.join(', ')}. 나에게만 한 말: {f.onlyB.join(', ')}</span></p>)}
+            : <p>겹친 말 {f.same.length}개{f.same.length > 0 && `(${f.same.join(', ')})`}, 첫 문장에만 {f.onlyA.length}개, 둘째 문장에만 {f.onlyB.length}개<span className="hidden">. 첫 문장에만 있는 말: {f.onlyA.join(', ')}. 둘째 문장에만 있는 말: {f.onlyB.join(', ')}</span></p>)}
         </div>
+        {todo && <div className={css.todo} data-todo><p><b>지금 할 일</b> {todo.say}</p><div className="row"><button className="btn" onClick={todo.run}>{todo.act}</button>{!none && !kept && <button className="text" onClick={() => jump('keep')}>혼자 연습 중이면 바로 연습지로</button>}</div></div>}
         <label className={css.toggle}><input type="checkbox" checked={skipTitle} onChange={e => setSkipTitle(e.target.checked)} /> 책 제목은 비교에서 빼기</label>
         <p className="note">띄어쓰기로 나눈 단순 비교라 조사만 달라도 다른 말로 셉니다. 겹치는 말이 있다고 나쁜 소개는 아니고, 설득력을 잰 값도 아닙니다.</p>
         {touched && (
@@ -232,13 +264,23 @@ function Result({ headRef, pair, edition, first, revised, now, sample, site, ver
         <button className="btn" onClick={onHand}>{verdict ? '다시 건네기' : '상대에게 건네기'}</button>
       </section>
 
-      <Keep pair={pair} edition={edition} first={first} revised={revised} sample={sample} site={site} clue={verdict?.clue ?? null} say={setSaid} copy={copy} />
+      <Keep pair={pair} edition={edition} first={first} revised={revised} sample={sample} site={site} clue={verdict?.clue ?? null} say={setSaid} copy={copy} onKeep={onKeep} />
       <p className={css.said} role="status">{said}</p>
+      {kept && (
+        <section className={css.block} aria-labelledby="after" data-after>
+          <h2 id="after">이어서 하기</h2>
+          <div className="row">
+            {next && <Link className="btn" href={next.path}>다음 책 『{next.book}』 연습하기</Link>}
+            <Link className="btn line" href={`/rounds?with=${pair.id}`}>이 문제로 모임 진행표 만들기</Link>
+            <Link className="btn line" href={bookPath(pair.book.slug)}>같은 책, 다른 독자 찾기</Link>
+          </div>
+        </section>
+      )}
     </>
   )
 }
 
-function Keep({ pair, edition, first, revised, sample, site, clue, say, copy }: { pair: Pair; edition: Edition; first: Two<string>; revised: Two<string | null>; sample: boolean; site: string; clue: string | null; say: (s: string) => void; copy: (t: string, d: string) => void }) {
+function Keep({ pair, edition, first, revised, sample, site, clue, say, copy, onKeep }: { pair: Pair; edition: Edition; first: Two<string>; revised: Two<string | null>; sample: boolean; site: string; clue: string | null; say: (s: string) => void; copy: (t: string, d: string) => void; onKeep: () => void }) {
   const [made, setMade] = useState<{ url: string; blob: Blob; of: string } | null>(null), [busy, setBusy] = useState(false)
   const of = JSON.stringify([first, revised, clue, sample])
   useEffect(() => () => { if (made) URL.revokeObjectURL(made.url) }, [made])
@@ -246,7 +288,7 @@ function Keep({ pair, edition, first, revised, sample, site, clue, say, copy }: 
     setBusy(true)
     try {
       const blob = await drawSheet({ book: pair.book.name, questions: [pair.a.text, pair.b.text], first, revised, clue, sample, edition: edition.edition, from: edition.from, to: edition.to, synthetic: edition.synthetic })
-      setMade({ url: URL.createObjectURL(blob), blob, of }); say('')
+      setMade({ url: URL.createObjectURL(blob), blob, of }); say(''); onKeep()
     } catch { say('이 브라우저에서는 이미지를 만들지 못했습니다. 전후 문장 복사를 이용해 주세요.') }
     setBusy(false)
   }
@@ -260,6 +302,7 @@ function Keep({ pair, edition, first, revised, sample, site, clue, say, copy }: 
   }
   const save = () => {
     const ok = store([{ id: `${Date.now()}`, edition: edition.edition, pairId: pair.id, book: pair.book.name, questions: [pair.a.text, pair.b.text], first, revised, savedAt: new Date().toISOString() }, ...parse(snapshot())])
+    if (ok) onKeep()
     say(ok ? '이 브라우저에 저장했습니다. 첫 화면에서 다시 볼 수 있습니다.' : '이 브라우저는 저장을 막고 있습니다. 연습지 PNG로 남겨 주세요.')
   }
   return (

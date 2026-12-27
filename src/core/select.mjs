@@ -1,13 +1,14 @@
 // @ts-check
 import { rounds } from './engine.mjs'
 import { contextOf, contextByKey, looksLikeBook, titleOf } from './contexts.mjs'
+import { findingOf } from './finding.mjs'
 import { words } from './text.mjs'
 
 /**
  * @typedef {import('./normalize.mjs').Result} Result
  * @typedef {import('./normalize.mjs').Entity} Entity
  * @typedef {{ hits: number, n: number, models: string[] }} Tally
- * @typedef {{ slug: string, text: string, context: string, hits: number, n: number, models: number, books: number }} Side
+ * @typedef {{ slug: string, text: string, context: string, hits: number, n: number, models: number, books: number, seen: number, byModel: { model: string, hits: number, n: number }[] }} Side
  * @typedef {{ book: Entity, hits: number, n: number, other: { hits: number, n: number } | null }} Neighbor
  * @typedef {{ id: string, book: Entity, a: Side, b: Side, common: number, union: number, complete: boolean, neighborA: Neighbor | null, neighborB: Neighbor | null }} Pair
  */
@@ -127,7 +128,8 @@ export function selectPairs(results, { min = MIN_HITS, reject = new Set(), limit
     const models = new Set([...ma, ...mb])
     const setA = bookSet(A), setB = bookSet(B)
     /** @param {Result} r @param {Tally} t @param {Set<string>} books @returns {Side} */
-    const side = (r, t, books) => ({ slug: r.question.slug, text: r.question.text, context: contextOf(r.question.text).key, hits: t.hits, n: t.n, models: t.models.length, books: books.size })
+    const side = (r, t, books) => ({ slug: r.question.slug, text: r.question.text, context: contextOf(r.question.text).key, hits: t.hits, n: t.n, models: t.models.length, books: books.size, seen: tallies(r === A ? rawA : rawB).size,
+      byModel: r.cells_4w.cells.filter(x => x.entity_id === c.id && x.trials > 0).map(x => ({ model: x.model_id, hits: x.mentions, n: x.trials })).sort((x, y) => byText(x.model, y.model)) })
     all.push({
       id: shortId([c.id, sa, sb].join('|')), book: { ...book, name: titleOf(book.name) }, a: side(A, ta, setA), b: side(B, tb, setB), common: c.common, union: c.union,
       complete: ma.size === mb.size && ta.models.length === models.size && tb.models.length === models.size,
@@ -157,6 +159,7 @@ function weight(p) {
     Number(p.complete),
     Number(!!p.neighborA && !!p.neighborB),
     Number(contextByKey(p.a.context).opener !== null) + Number(contextByKey(p.b.context).opener !== null),
+    Number(findingOf(p).kind !== 'rare'),
     Number(!!contextByKey(p.a.context).situation) + Number(!!contextByKey(p.b.context).situation),
     Number(/[가-힣]/.test(p.book.name)) + Number(p.book.name.length <= 16) + Number(p.a.text.length <= 45) + Number(p.b.text.length <= 45),
     Math.min(p.a.hits, p.b.hits, 3),
@@ -201,4 +204,23 @@ export function pickRounds(pairs, random) {
     if (out.length > best.length) best = out
   }
   return best
+}
+
+/**
+ * 판 전체에서 AI들이 얼마나 갈렸는지 센다. 책 이름은 공개하지 않고 수만 남긴다.
+ * @param {Result[]} results @returns {{ books: number, oneQuestion: number, questions: { slug: string, text: string, books: number, all: number, single: number }[] }}
+ */
+export function summarize(results) {
+  /** @type {Map<string, number>} */
+  const where = new Map()
+  const questions = results.map(r => {
+    const models = new Set(r.cells_4w.cells.map(c => c.model_id)).size
+    /** @type {Map<string, number>} */
+    const by = new Map()
+    for (const c of r.cells_4w.cells) if (c.mentions > 0) by.set(c.entity_id, (by.get(c.entity_id) ?? 0) + 1)
+    for (const id of by.keys()) where.set(id, (where.get(id) ?? 0) + 1)
+    const n = [...by.values()]
+    return { slug: r.question.slug, text: r.question.text, books: n.length, all: n.filter(x => x === models).length, single: n.filter(x => x === 1).length }
+  }).sort((a, b) => b.books - a.books || byText(a.slug, b.slug))
+  return { books: where.size, oneQuestion: [...where.values()].filter(n => n === 1).length, questions }
 }

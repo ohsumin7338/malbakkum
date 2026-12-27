@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (!all.length || all[0].synthetic) return []
   const lastModified = all[0].syncedAt
   return [
-    ...['/', `/category/${CATEGORY}`, '/rounds', ...bookSlugs().map(bookPath), ...questionSlugs().map(questionPath)].map(p => ({ url: SITE + p, lastModified })),
+    ...['/', '/findings', `/category/${CATEGORY}`, '/rounds', ...bookSlugs().map(bookPath), ...questionSlugs().map(questionPath)].map(p => ({ url: SITE + p, lastModified })),
     ...all.flatMap(e => e.pairs.map(p => ({ url: SITE + playPath(e.edition, p.id), lastModified: e.syncedAt }))),
   ]
 }

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Origin } from './Finding'
 import type { Edition, Pair } from '@/core/edition.mjs'
 import { bookPath, day, genrank, playPath, questionPath, shortDay } from '@/lib/site'
 
@@ -19,8 +20,9 @@ export function PairList({ items, fresh }: { items: { edition: Edition; pair: Pa
         <li key={edition.edition + p.id}>
           <h3><Link href={bookPath(p.book.slug)}>{p.book.name}</Link>{fresh?.(edition, p) && <span className="tag">새 문제</span>}</h3>
           <div className="qs">
-            <span><b>가</b> <Link href={questionPath(p.a.slug)}>{p.a.text}</Link></span>
-            <span><b>나</b> <Link href={questionPath(p.b.slug)}>{p.b.text}</Link></span>
+            <span><b>가</b> <Link href={questionPath(p.a.slug)}>{p.a.text}</Link> <b className="n">{p.a.hits}/{p.a.n}</b></span>
+            <span><b>나</b> <Link href={questionPath(p.b.slug)}>{p.b.text}</Link> <b className="n">{p.b.hits}/{p.b.n}</b></span>
+            <Origin edition={edition} pair={p} />
           </div>
           <Link className="btn line go" href={playPath(edition.edition, p.id)} aria-label={`${p.book.name} 연습하기`}>연습하기</Link>
         </li>
@@ -37,6 +39,7 @@ export function Method({ edition: e, pair }: { edition: Edition; pair?: Pair }) 
         <div>
           <p>GenRank.com API에서 도서 질문 {e.questionsRead}개의 같은 기간 집계를 읽었습니다. 질문마다 {e.rule.minHits}회 이상 언급되고 유효 시행이 {e.rule.minTrials}회 이상인 책만 남긴 뒤, 두 질문에 모두 남은 책을 골랐습니다.</p>
           {pair && <p>두 질문에서 관측된 총 {pair.union}권 중 양쪽에 등장한 건 {pair.common}권입니다. 오늘은 그중 한 권을 소개합니다.</p>}
+          <p>AI별 기록은 같은 질문을 AI마다 네 번 안팎 물은 결과입니다. 표본이 작아 다음 주에는 달라질 수 있습니다.</p>
           {e.mode === 'explore' && <p>이번 판은 2회 기준을 만족한 짝이 없어 1회 언급까지 낮춘 탐색 문제입니다. 양쪽 모두 1회뿐인 짝은 뺐습니다.</p>}
           {e.mode === 'focus' && <p>이번 판은 기준을 만족한 짝이 {e.pairs.length}개뿐이라 한 문제에 집중합니다.</p>}
         </div>

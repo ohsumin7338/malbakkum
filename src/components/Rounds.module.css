@@ -10,5 +10,5 @@
 @media print {
   :global(body) { background: #FFF; } :global(body) > header, :global(body) > footer, .screen { display: none !important; }
   :global(html) { background: #FFF; }
-  .sheet { border: 0; padding: 0; gap: 10px; } .sheet ol { gap: 14px; } .sheet ol > li { padding-bottom: 12px; } .sheet * { print-color-adjust: exact; }
+  .sheet { border: 0; padding: 0; gap: 10px; } .sheet ol { gap: 14px; } .sheet ol > li { padding-bottom: 8px; gap: 5px; } .sheet header { padding-bottom: 8px; } .blank { min-height: 52px; } .qr { width: 92px; height: 92px; } .sheet * { print-color-adjust: exact; }
 }
