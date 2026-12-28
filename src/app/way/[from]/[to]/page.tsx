@@ -29,7 +29,7 @@ export default async function WayPage({ params }: P) {
   return (
     <main id="main" className="wrap">
       <Way edition={{ edition: f.e.edition, from: f.e.from, to: f.e.to, synthetic: f.e.synthetic, rule: f.e.rule }} atlas={f.e.atlas} from={f.a.slug} to={f.b.slug} site={SITE} plays={playsOf(f.e)} next={next ? { text: wayText(next), path: wayUrl(next) } : null} />
-      <div className="page" style={{ paddingTop: 64 }}><Stuck edition={f.e} limit={2} /><WayMethod edition={f.e} /></div>
+      <div className="page roomy" style={{ paddingTop: 96 }}><Stuck edition={f.e} brief /><WayMethod edition={f.e} /></div>
     </main>
   )
 }

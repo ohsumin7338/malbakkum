@@ -9,6 +9,7 @@ import { fold, type Segment } from '@/core/text.mjs'
 import { drawSheet } from '@/lib/sheet'
 import { parse, snapshot, store } from '@/lib/saved'
 import { markToday } from '@/lib/days'
+import { tintOf } from '@/lib/tint'
 import { bookPath, genrank, playPath, WHAT_ONE } from '@/lib/site'
 import { Source } from './bits'
 import { Origin, Seats, Strip } from './Finding'
@@ -48,7 +49,7 @@ export default function Practice({ edition, pair, site, next = null, home = fals
   const restart = () => { setGuess(null); setWriting(!opener); setCompare(false); setFirst(['', '']); setRevised([null, null]); setShown(false); setSample(false); setVerdict(null); setFolded(false); setKept(false); go(start) }
 
   return (
-    <div className={css.play} data-practice>
+    <div className={css.play} data-practice style={{ '--a': tintOf(pair.a.context), '--b': tintOf(pair.b.context) } as React.CSSProperties}>
       <section className={css.scene} aria-labelledby="book">
         <p className={css.what}>{WHAT_ONE}</p>
         <div className={css.cover}>
@@ -62,7 +63,7 @@ export default function Practice({ edition, pair, site, next = null, home = fals
               <p className={css.ask}>이 첫마디는 어느 독자를 위해 썼을까요?</p>
               <div className={css.choices} role="group" aria-label="독자 고르기">
                 {sides.map((s, i) => { const k = i ? 'b' : 'a'; return (
-                  <button key={k} className={css.choice} aria-pressed={guess === k} onClick={() => { setGuess(k); go(reveal) }} data-choice={k}><Seat i={i} turn={guess !== null} /><span>{s.text}<Strip side={s} /></span></button>
+                  <button key={k} className={css.choice} aria-pressed={guess === k} onClick={() => { setGuess(k); go(reveal) }} data-choice={k} style={{ '--tone': `var(--${k})` } as React.CSSProperties}><Seat i={i} turn={guess !== null} /><span>{s.text}<Strip side={s} /></span></button>
                 ) })}
                 <button className={`text ${css.both}`} aria-pressed={guess === 'both'} onClick={() => { setGuess('both'); go(reveal) }}>두 쪽 다 가능해요</button>
               </div>

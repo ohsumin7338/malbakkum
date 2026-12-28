@@ -17,7 +17,7 @@ export default function Findings() {
   if (!e) return <Empty />
   const f = factsOf(e.atlas), alone = e.atlas.readers.filter(r => !e.atlas.links.some(l => l.a === r.slug || l.b === r.slug))
   return (
-    <main id="main" className="wrap page">
+    <main id="main" className="wrap page roomy">
       <div>
         <h1>{f.joined ? `독자 ${f.joined}부류는 어느 둘을 골라도 책 ${kwon(f.within)} 안에 이어집니다` : '이번 판에는 독자를 잇는 책이 없습니다'}</h1>
         <p className="lead">두 사람씩 짝지은 {f.pairs}쌍 중 {f.apart}쌍은 바로 이어 줄 책이 없었습니다. {f.detour > 0 && `그중 ${f.detour}쌍은 가운데에 다른 독자를 세우자 길이 생겼습니다. `}{alone.length > 0 && `${alone.map(nameOf).join(', ')} 독자는 누구와도 이어지지 않았습니다.`}</p>

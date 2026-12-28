@@ -2,8 +2,8 @@ import { day } from './site'
 export type SheetData = { book: string; questions: [string, string]; first: [string, string]; revised: [string | null, string | null]; clue: string | null; edition: string; from: string; to: string; synthetic: boolean; sample: boolean }
 
 export const W = 1080, H = 1350, X = 84
-export const INK = '#192B26', SOFT = '#55635D', RED = '#B13621'
-export const serif = (px: number, w = 800) => `${w} ${px}px "Nanum Myeongjo", serif`
+export const INK = '#1D2128', SOFT = '#555C65', RED = '#B4233C'
+export const serif = (px: number, w = 600) => `${w} ${px}px "Hahmlet", serif`
 export const sans = (px: number, w = 400) => `${w} ${px}px "IBM Plex Sans KR", sans-serif`
 
 function wrap(c: CanvasRenderingContext2D, text: string, width: number): string[] {
@@ -32,10 +32,10 @@ export async function drawSheet(d: SheetData): Promise<Blob> {
   await Promise.all([serif(40), serif(40, 400), sans(28), sans(28, 600)].map(f => document.fonts.load(f, all))).catch(() => undefined)
   const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H }), c = canvas.getContext('2d')
   if (!c) throw new Error('canvas')
-  c.fillStyle = '#F8F5EC'; c.fillRect(0, 0, W, H)
+  c.fillStyle = '#F5F7F7'; c.fillRect(0, 0, W, H)
   c.fillStyle = INK
   c.save(); c.translate(X, 68); c.scale(1.9, 1.9)
-  c.fill(new Path2D('M1 3h13v6H1zM8 13h13v6H8z')); c.fillStyle = RED; c.fill(new Path2D('M8 13 14 9V3l-6 4z')); c.restore()
+  for (const [d2, f] of [['M1 4 8 7v12l-7-3z', '#F7A8B8'], ['M8 7l6-3v12l-6 3z', INK], ['M14 4l7 3v12l-7-3z', '#93BDF0']]) { c.fillStyle = f; c.fill(new Path2D(d2)) }; c.restore()
   c.fillStyle = INK; c.font = serif(32); c.fillText('말바꿈 연습지', X + 58, 100)
   if (d.sample) { c.font = sans(26, 600); c.fillStyle = RED; c.textAlign = 'right'; c.fillText('연습 예문', W - X, 98); c.textAlign = 'left'; c.fillStyle = INK }
   block(c, d.book, X, 132, W - X * 2, serif, 68, 2, 1.25)
@@ -44,7 +44,7 @@ export async function drawSheet(d: SheetData): Promise<Blob> {
     c.fillStyle = INK; c.fillRect(X, top, W - X * 2, 3)
     c.strokeStyle = INK; c.lineWidth = 3
     if (i === 0) c.fillRect(X, top + 30, 60, 60); else c.strokeRect(X + 1.5, top + 31.5, 57, 57)
-    c.fillStyle = i === 0 ? '#F8F5EC' : INK; c.font = serif(34); c.textAlign = 'center'; c.fillText('가나'[i], X + 30, top + 72); c.textAlign = 'left'
+    c.fillStyle = i === 0 ? '#F5F7F7' : INK; c.font = serif(34); c.textAlign = 'center'; c.fillText('가나'[i], X + 30, top + 72); c.textAlign = 'left'
     const tx = X + 92, tw = W - X - tx
     c.fillStyle = SOFT; const qEnd = block(c, d.questions[i], tx, top + 24, tw, px => sans(px), 28, 2, 1.4)
     const now = d.revised[i] ?? d.first[i], changed = d.revised[i] !== null && d.revised[i] !== d.first[i]

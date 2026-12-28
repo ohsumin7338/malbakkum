@@ -9,6 +9,7 @@ import Week from '@/components/Week'
 import { nameOf } from '@/core/way.mjs'
 import { endsOf, latest, playsOf, wayText, wayUrl, week } from '@/lib/data'
 import { SITE } from '@/lib/site'
+import { tintOf } from '@/lib/tint'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 /** 한 시간마다 다시 그려 자정이 지나면 오늘의 길이 바뀐다. */
@@ -21,12 +22,12 @@ export default function Home() {
   return (
     <main id="main" className="wrap">
       <Way edition={{ edition: e.edition, from: e.from, to: e.to, synthetic: e.synthetic, rule: e.rule }} atlas={e.atlas} from={from.slug} to={to.slug} site={SITE} plays={playsOf(e)} next={next ? { text: wayText(next), path: wayUrl(next) } : null} />
-      <div className="page" style={{ paddingTop: 64 }}>
-        <Stuck edition={e} limit={3} />
+      <div className="page roomy" style={{ paddingTop: 96 }}>
+        <Stuck edition={e} brief />
         <section aria-labelledby="days">
           <h2 id="days" style={{ marginBottom: 6 }}>날마다 다른 두 사람</h2>
           <p style={{ marginBottom: 16 }}>자정이 지나면 오늘의 두 사람이 바뀝니다. 매주 새로 측정하면 놓을 수 있는 책도 바뀝니다.</p>
-          <Week slots={days.map(d => { const x = endsOf(d.way); return { date: d.date, label: d.label, from: nameOf(x.from), to: nameOf(x.to), path: wayUrl(d.way) } })} />
+          <Week slots={days.map(d => { const x = endsOf(d.way); return { date: d.date, label: d.label, from: nameOf(x.from), to: nameOf(x.to), tints: [tintOf(x.from.context), tintOf(x.to.context)], path: wayUrl(d.way) } })} />
           <div style={{ marginTop: 16 }}><Remind site={SITE} path="/" title="말바꿈 1분 연습" day={4} time="22:00" /></div>
         </section>
         <Saved />

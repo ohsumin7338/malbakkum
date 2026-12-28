@@ -33,7 +33,7 @@
 
 - **AI 사용:** 기획 정리, 코드, 테스트, 문서 작성에 Claude(Anthropic)를 사용했습니다. 앱은 실행 중에 AI를 부르지 않습니다.
 - **데이터:** GenRank.com API v2. 다른 사이트의 데이터는 쓰지 않았습니다.
-- **오픈소스:** Next.js, React, node-qrcode(MIT). 나눔명조, IBM Plex Sans KR(SIL OFL 1.1).
+- **오픈소스:** Next.js, React, node-qrcode(MIT). Hahmlet, IBM Plex Sans KR(SIL OFL 1.1).
 - **협찬, 의뢰:** 제출자가 확인해 적습니다.
 
 ## 영상

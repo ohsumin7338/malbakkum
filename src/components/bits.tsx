@@ -3,9 +3,9 @@ import { Origin } from './Finding'
 import type { Edition, Pair } from '@/core/edition.mjs'
 import { bookPath, day, genrank, playPath, questionPath, shortDay } from '@/lib/site'
 
-/** 두 어절이 접혀 겹치는 띠. 로고이자 접기의 표식. */
-export const Mark = ({ size = 22 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 22 22" aria-hidden="true"><path d="M1 3h13v6H1zM8 13h13v6H8z" fill="#192B26" /><path d="M8 13 14 9V3l-6 4z" fill="#B13621" /></svg>
+/** 색지 두 장 사이에 책 한 권이 꽂힌 병풍. 로고. */
+export const Mark = ({ size = 28 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 22 22" aria-hidden="true"><path d="M1 4 8 7v12l-7-3z" fill="#F7A8B8" /><path d="M8 7l6-3v12l-6 3z" fill="#1D2128" /><path d="M14 4l7 3v12l-7-3z" fill="#93BDF0" /></svg>
 )
 
 export function Source({ edition, compact = false }: { edition: Pick<Edition, 'edition' | 'from' | 'to' | 'synthetic'>; compact?: boolean }) {

@@ -18,7 +18,7 @@ fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive:
 const app = await serve(), browser = await chromium.launch()
 const context = await browser.newContext({ baseURL: app.url, viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5, locale: 'ko-KR', permissions: ['clipboard-read', 'clipboard-write'], ...(ffmpeg ? {} : { recordVideo: { dir: tmp, size: { width: 1280, height: 720 } } }) })
 const page = await context.newPage()
-await page.addInitScript(() => addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '#cap{position:fixed;inset:auto 0 0;z-index:9;pointer-events:none;margin:0;border:0;width:100%;max-width:none;box-sizing:border-box;padding:16px 40px;background:#192B26;color:#F8F5EC;font:600 24px/1.5 "IBM Plex Sans KR",sans-serif;text-align:center}#cap:empty{display:none}html{scrollbar-width:none;scroll-padding-top:12px}body{padding-bottom:120px}#cur{position:fixed;inset:auto;left:0;top:0;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none;width:30px;height:38px;transition:transform .38s cubic-bezier(.3,.7,.3,1)}#cur i{position:absolute;left:-19px;top:-19px;width:42px;height:42px;border:4px solid #B13621;border-radius:50%;opacity:0}#cur.on i{animation:tap .45s ease-out}@keyframes tap{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.3)}}'; document.head.append(s) }))
+await page.addInitScript(() => addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '#cap{position:fixed;inset:auto 0 0;z-index:9;pointer-events:none;margin:0;border:0;width:100%;max-width:none;box-sizing:border-box;padding:16px 40px;background:#1D2128;color:#F5F7F7;font:600 24px/1.5 "IBM Plex Sans KR",sans-serif;text-align:center}#cap:empty{display:none}html{scrollbar-width:none;scroll-padding-top:12px}body{padding-bottom:120px}#cur{position:fixed;inset:auto;left:0;top:0;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none;width:30px;height:38px;transition:transform .38s cubic-bezier(.3,.7,.3,1)}#cur i{position:absolute;left:-19px;top:-19px;width:42px;height:42px;border:4px solid #B4233C;border-radius:50%;opacity:0}#cur.on i{animation:tap .45s ease-out}@keyframes tap{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.3)}}'; document.head.append(s) }))
 
 const frames = []; let live = false, base = 0, total = 0
 let timer = null, busy = false
@@ -67,7 +67,7 @@ try {
   const take = async (i, word) => { const b = page.locator(`[data-person="${i}"] [data-take]`, { hasText: word }).first(); await tap(b) }
   await take(1, '답장을'); await box(1).pressSequentially('미룬 사람에게 오늘은 먼저 말을 걸어 보세요.', { delay: 60 })
   if (way.readers.length > 2) { await take(2, '먼저'); await box(2).pressSequentially('묻는 사람이 조용한 회의를 바꿉니다.', { delay: 60 }) }
-  await say('이어받은 말은 책 위에 붉은 띠로 남습니다'); await page.waitForTimeout(2600)
+  await say('이어받은 말은 책등에 꽂힙니다'); await page.waitForTimeout(2600)
   // 접기
   await say('가운데를 접으면, 첫마디와 끝마디가 마주 봅니다'); await tap(btn(/가운데를 접어/)); await page.waitForTimeout(3600)
   await say('결과에 맞는 지금 할 일을 하나만 알려 줍니다'); await page.locator('[data-todo]').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'smooth' })); await page.waitForTimeout(1800)

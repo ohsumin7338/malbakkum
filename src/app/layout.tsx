@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
-import '@fontsource/nanum-myeongjo/800.css'
-import '@fontsource/nanum-myeongjo/400.css'
+import '@fontsource/hahmlet/600.css'
+import '@fontsource/hahmlet/400.css'
 import '@fontsource/ibm-plex-sans-kr/400.css'
 import '@fontsource/ibm-plex-sans-kr/600.css'
 import './globals.css'
@@ -18,7 +18,7 @@ export function generateMetadata(): Metadata {
     robots: !e || e.synthetic ? { index: false, follow: false } : { index: true, follow: true },
   }
 }
-export const viewport: Viewport = { themeColor: '#F8F5EC', width: 'device-width', initialScale: 1 }
+export const viewport: Viewport = { themeColor: '#F5F7F7', width: 'device-width', initialScale: 1 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const e = latest()
