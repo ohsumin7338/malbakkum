@@ -5,17 +5,17 @@
  "methodology": "7.3",
  "from": "2026-12-06",
  "to": "2026-12-27",
- "syncedAt": "2026-12-27T13:36:28.701Z",
+ "syncedAt": "2026-12-28T01:15:47.866Z",
  "mode": "standard",
  "rule": {
   "minHits": 2,
   "minTrials": 8,
   "minBooks": 3
  },
- "questionsRead": 12,
+ "questionsRead": 24,
  "summary": {
-  "books": 822,
-  "oneQuestion": 783,
+  "books": 1472,
+  "oneQuestion": 1368,
   "questions": [
    {
     "slug": "books-children-best-general-2",
@@ -25,11 +25,25 @@
     "single": 103
    },
    {
+    "slug": "books-children-best-general",
+    "text": "3~5세 아이 그림책 추천해 줘",
+    "books": 103,
+    "all": 0,
+    "single": 88
+   },
+   {
     "slug": "non-fiction-books-read-ko",
     "text": "읽을 만한 최고의 논픽션 책은?",
     "books": 91,
     "all": 1,
     "single": 78
+   },
+   {
+    "slug": "books-nonfiction-best-general-3",
+    "text": "재밌게 읽을 수 있는 역사책 추천해 줘",
+    "books": 89,
+    "all": 0,
+    "single": 73
    },
    {
     "slug": "books-romance-best-general",
@@ -53,11 +67,39 @@
     "single": 55
    },
    {
+    "slug": "books-fiction-best-general-4",
+    "text": "읽기 좋은 일본 소설 추천해 줘",
+    "books": 81,
+    "all": 2,
+    "single": 62
+   },
+   {
     "slug": "books-selfhelp-best-general-5",
     "text": "인간관계에 도움 되는 책 추천해 줘",
     "books": 77,
     "all": 1,
     "single": 62
+   },
+   {
+    "slug": "books-business-best-general",
+    "text": "주식 투자 공부하기 좋은 책 추천해 줘",
+    "books": 72,
+    "all": 1,
+    "single": 61
+   },
+   {
+    "slug": "books-nonfiction-best-general-2",
+    "text": "쉽게 읽히는 과학 교양서 추천해 줘",
+    "books": 68,
+    "all": 1,
+    "single": 55
+   },
+   {
+    "slug": "books-thriller-best-general",
+    "text": "몰입감 있는 스릴러 소설 추천해 줘",
+    "books": 68,
+    "all": 0,
+    "single": 46
    },
    {
     "slug": "leadership-books-ko",
@@ -95,16 +137,58 @@
     "single": 36
    },
    {
+    "slug": "business-books-entrepreneurs-ko",
+    "text": "창업가에게 가장 좋은 비즈니스 책은?",
+    "books": 51,
+    "all": 1,
+    "single": 39
+   },
+   {
+    "slug": "romance-novels-all-time-ko",
+    "text": "역대 최고의 로맨스 소설은?",
+    "books": 51,
+    "all": 1,
+    "single": 35
+   },
+   {
+    "slug": "biographies-influential-leaders-ko",
+    "text": "영향력 있는 리더를 다룬 최고의 전기는?",
+    "books": 49,
+    "all": 2,
+    "single": 35
+   },
+   {
+    "slug": "books-comics-best-general",
+    "text": "슈퍼히어로 코믹스 명작 추천해 줘",
+    "books": 44,
+    "all": 4,
+    "single": 25
+   },
+   {
     "slug": "mystery-novels-ever-written-ko",
     "text": "역대 최고의 미스터리 소설은?",
     "books": 42,
     "all": 4,
     "single": 23
+   },
+   {
+    "slug": "books-selfhelp-best-general-2",
+    "text": "습관 만드는 데 도움 되는 책 추천해 줘",
+    "books": 27,
+    "all": 1,
+    "single": 16
+   },
+   {
+    "slug": "graphic-novels-ever-published-ko",
+    "text": "역대 최고의 그래픽 노블은?",
+    "books": 26,
+    "all": 3,
+    "single": 17
    }
   ]
  },
  "atlas": {
-  "asked": 12,
+  "asked": 24,
   "readers": [
    {
     "slug": "biographies-ever-written-ko",
@@ -148,7 +232,7 @@
      },
      "hits": 15,
      "n": 24,
-     "elsewhere": 0
+     "elsewhere": 1
     }
    },
    {
@@ -178,7 +262,7 @@
      },
      "hits": 12,
      "n": 24,
-     "elsewhere": 1
+     "elsewhere": 2
     }
    },
    {
@@ -193,7 +277,7 @@
      },
      "hits": 13,
      "n": 24,
-     "elsewhere": 0
+     "elsewhere": 1
     }
    },
    {
@@ -232,11 +316,11 @@
     "context": "scifi",
     "top": {
      "book": {
-      "id": "77842fb2-a5fc-46f7-84bf-93fbfa21eb76",
-      "slug": "반지의-제왕",
-      "name": "반지의 제왕"
+      "id": "cfd95961-f1cf-460d-a42f-12d8f6343f76",
+      "slug": "얼음과-불의-노래",
+      "name": "얼음과 불의 노래"
      },
-     "hits": 23,
+     "hits": 15,
      "n": 24,
      "elsewhere": 0
     }
@@ -268,7 +352,7 @@
      },
      "hits": 21,
      "n": 24,
-     "elsewhere": 0
+     "elsewhere": 1
     }
    },
    {
@@ -283,7 +367,67 @@
      },
      "hits": 14,
      "n": 24,
+     "elsewhere": 3
+    }
+   },
+   {
+    "slug": "books-business-best-general",
+    "text": "주식 투자 공부하기 좋은 책 추천해 줘",
+    "context": "money",
+    "top": {
+     "book": {
+      "id": "01f6b604-b1b5-4386-bbcb-0abfb3c37308",
+      "slug": "전설로-떠나는-월가의-영웅",
+      "name": "전설로 떠나는 월가의 영웅"
+     },
+     "hits": 17,
+     "n": 24,
+     "elsewhere": 0
+    }
+   },
+   {
+    "slug": "books-comics-best-general",
+    "text": "슈퍼히어로 코믹스 명작 추천해 줘",
+    "context": "general",
+    "top": {
+     "book": {
+      "id": "bc59c22d-dc89-4889-96b8-d3e44fa9de75",
+      "slug": "watchmen-2",
+      "name": "와치맨"
+     },
+     "hits": 24,
+     "n": 24,
      "elsewhere": 1
+    }
+   },
+   {
+    "slug": "business-books-entrepreneurs-ko",
+    "text": "창업가에게 가장 좋은 비즈니스 책은?",
+    "context": "business",
+    "top": {
+     "book": {
+      "id": "6f306f0d-4c1e-49eb-880f-4367f8d06ed3",
+      "slug": "린-스타트업",
+      "name": "린 스타트업"
+     },
+     "hits": 21,
+     "n": 24,
+     "elsewhere": 0
+    }
+   },
+   {
+    "slug": "graphic-novels-ever-published-ko",
+    "text": "역대 최고의 그래픽 노블은?",
+    "context": "comics",
+    "top": {
+     "book": {
+      "id": "0e7b43f8-d844-457e-8009-b94a1261ee61",
+      "slug": "maus-2",
+      "name": "메우스"
+     },
+     "hits": 23,
+     "n": 24,
+     "elsewhere": 0
     }
    }
   ],
@@ -949,6 +1093,114 @@
       },
       "b": {
        "hits": 2,
+       "n": 24
+      }
+     }
+    ]
+   },
+   {
+    "a": "leadership-books-ko",
+    "b": "business-books-entrepreneurs-ko",
+    "books": [
+     {
+      "book": {
+       "id": "9a7adad1-6e62-4249-b0c7-5a59998cf5d2",
+       "slug": "good-to-great-2",
+       "name": "좋은 기업을 넘어 위대한 기업으로"
+      },
+      "a": {
+       "hits": 10,
+       "n": 24
+      },
+      "b": {
+       "hits": 8,
+       "n": 24
+      }
+     },
+     {
+      "book": {
+       "id": "e28d3272-04d4-44e1-bd83-6cc197c888c3",
+       "slug": "start-with-why-2",
+       "name": "왜(Why)로 시작하라"
+      },
+      "a": {
+       "hits": 4,
+       "n": 24
+      },
+      "b": {
+       "hits": 4,
+       "n": 24
+      }
+     },
+     {
+      "book": {
+       "id": "8e7a85a5-2b56-4d2c-8af6-702f2802de5e",
+       "slug": "하드씽",
+       "name": "하드씽"
+      },
+      "a": {
+       "hits": 2,
+       "n": 24
+      },
+      "b": {
+       "hits": 12,
+       "n": 24
+      }
+     }
+    ]
+   },
+   {
+    "a": "non-fiction-books-read-ko",
+    "b": "books-business-best-general",
+    "books": [
+     {
+      "book": {
+       "id": "f7e1e68f-96c3-433e-8af3-82f7d7fe8a6a",
+       "slug": "돈의-심리학",
+       "name": "돈의 심리학"
+      },
+      "a": {
+       "hits": 5,
+       "n": 24
+      },
+      "b": {
+       "hits": 13,
+       "n": 24
+      }
+     }
+    ]
+   },
+   {
+    "a": "books-comics-best-general",
+    "b": "graphic-novels-ever-published-ko",
+    "books": [
+     {
+      "book": {
+       "id": "bc59c22d-dc89-4889-96b8-d3e44fa9de75",
+       "slug": "watchmen-2",
+       "name": "와치맨"
+      },
+      "a": {
+       "hits": 24,
+       "n": 24
+      },
+      "b": {
+       "hits": 22,
+       "n": 24
+      }
+     },
+     {
+      "book": {
+       "id": "970db8e2-6692-4425-acfa-715af3869926",
+       "slug": "batman-the-dark-knight-returns",
+       "name": "배트맨: 다크 나이트 리턴즈"
+      },
+      "a": {
+       "hits": 20,
+       "n": 24
+      },
+      "b": {
+       "hits": 11,
        "n": 24
       }
      }
@@ -1763,6 +2015,121 @@
    }
   },
   {
+   "id": "fmws7j2ugq",
+   "book": {
+    "id": "e28d3272-04d4-44e1-bd83-6cc197c888c3",
+    "slug": "start-with-why-2",
+    "name": "왜(Why)로 시작하라"
+   },
+   "a": {
+    "slug": "business-books-entrepreneurs-ko",
+    "text": "창업가에게 가장 좋은 비즈니스 책은?",
+    "context": "business",
+    "hits": 4,
+    "n": 24,
+    "models": 6,
+    "books": 20,
+    "seen": 51,
+    "byModel": [
+     {
+      "model": "anthropic/claude-haiku-5.5",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "google/gemini-3.5-flash-lite",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "openai/gpt-6-luna",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "serpapi/google-ai-overview",
+      "hits": 1,
+      "n": 4
+     },
+     {
+      "model": "serpapi/naver-ai-mode",
+      "hits": 1,
+      "n": 4
+     },
+     {
+      "model": "serpapi/naver-ai-overview",
+      "hits": 2,
+      "n": 4
+     }
+    ]
+   },
+   "b": {
+    "slug": "leadership-books-ko",
+    "text": "가장 추천되는 리더십 책은?",
+    "context": "leadership",
+    "hits": 4,
+    "n": 24,
+    "models": 6,
+    "books": 23,
+    "seen": 62,
+    "byModel": [
+     {
+      "model": "anthropic/claude-haiku-5.5",
+      "hits": 1,
+      "n": 4
+     },
+     {
+      "model": "google/gemini-3.5-flash-lite",
+      "hits": 3,
+      "n": 4
+     },
+     {
+      "model": "openai/gpt-6-luna",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "serpapi/google-ai-overview",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "serpapi/naver-ai-mode",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "serpapi/naver-ai-overview",
+      "hits": 0,
+      "n": 4
+     }
+    ]
+   },
+   "common": 3,
+   "union": 40,
+   "complete": true,
+   "neighborA": {
+    "book": {
+     "id": "6f306f0d-4c1e-49eb-880f-4367f8d06ed3",
+     "slug": "린-스타트업",
+     "name": "린 스타트업"
+    },
+    "hits": 21,
+    "n": 24,
+    "other": null
+   },
+   "neighborB": {
+    "book": {
+     "id": "e73145f5-98db-4424-9357-172910e34f4b",
+     "slug": "the-five-dysfunctions-of-a-team-2",
+     "name": "팀이 빠지기 쉬운 5가지 장애"
+    },
+    "hits": 11,
+    "n": 24,
+    "other": null
+   }
+  },
+  {
    "id": "uwfqt6ibut",
    "book": {
     "id": "331c3115-0e85-4607-9bcb-e56f28759f56",
@@ -2456,6 +2823,121 @@
    }
   },
   {
+   "id": "seouzmsqlx",
+   "book": {
+    "id": "5577352d-68e3-46f5-a621-f4016f6e1122",
+    "slug": "살인자의-기억법",
+    "name": "살인자의 기억법"
+   },
+   "a": {
+    "slug": "books-fiction-best-general",
+    "text": "한국 현대 소설 추천해 줘",
+    "context": "fiction",
+    "hits": 5,
+    "n": 24,
+    "models": 6,
+    "books": 38,
+    "seen": 81,
+    "byModel": [
+     {
+      "model": "anthropic/claude-haiku-5.5",
+      "hits": 4,
+      "n": 4
+     },
+     {
+      "model": "google/gemini-3.5-flash-lite",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "openai/gpt-6-luna",
+      "hits": 1,
+      "n": 4
+     },
+     {
+      "model": "serpapi/google-ai-overview",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "serpapi/naver-ai-mode",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "serpapi/naver-ai-overview",
+      "hits": 0,
+      "n": 4
+     }
+    ]
+   },
+   "b": {
+    "slug": "books-thriller-best-general",
+    "text": "몰입감 있는 스릴러 소설 추천해 줘",
+    "context": "mystery",
+    "hits": 3,
+    "n": 24,
+    "models": 6,
+    "books": 29,
+    "seen": 68,
+    "byModel": [
+     {
+      "model": "anthropic/claude-haiku-5.5",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "google/gemini-3.5-flash-lite",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "openai/gpt-6-luna",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "serpapi/google-ai-overview",
+      "hits": 1,
+      "n": 4
+     },
+     {
+      "model": "serpapi/naver-ai-mode",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "serpapi/naver-ai-overview",
+      "hits": 2,
+      "n": 4
+     }
+    ]
+   },
+   "common": 1,
+   "union": 66,
+   "complete": true,
+   "neighborA": {
+    "book": {
+     "id": "331c3115-0e85-4607-9bcb-e56f28759f56",
+     "slug": "소년이-온다",
+     "name": "소년이 온다"
+    },
+    "hits": 18,
+    "n": 24,
+    "other": null
+   },
+   "neighborB": {
+    "book": {
+     "id": "dfb2c020-d884-438d-ada0-93e4ce1b0779",
+     "slug": "7년의-밤",
+     "name": "7년의 밤"
+    },
+    "hits": 12,
+    "n": 24,
+    "other": null
+   }
+  },
+  {
    "id": "90n4fprmsw",
    "book": {
     "id": "15495609-f062-45e0-940c-dbccd372ba06",
@@ -2681,6 +3163,121 @@
      "name": "데일 카네기 인간관계론"
     },
     "hits": 12,
+    "n": 24,
+    "other": null
+   }
+  },
+  {
+   "id": "mq5r92t8jd",
+   "book": {
+    "id": "d515dd27-efd7-4191-b1a6-148f82b89ed5",
+    "slug": "슈-독",
+    "name": "슈 독"
+   },
+   "a": {
+    "slug": "biographies-influential-leaders-ko",
+    "text": "영향력 있는 리더를 다룬 최고의 전기는?",
+    "context": "leadership",
+    "hits": 4,
+    "n": 24,
+    "models": 6,
+    "books": 23,
+    "seen": 49,
+    "byModel": [
+     {
+      "model": "anthropic/claude-haiku-5.5",
+      "hits": 1,
+      "n": 4
+     },
+     {
+      "model": "google/gemini-3.5-flash-lite",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "openai/gpt-6-luna",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "serpapi/google-ai-overview",
+      "hits": 3,
+      "n": 4
+     },
+     {
+      "model": "serpapi/naver-ai-mode",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "serpapi/naver-ai-overview",
+      "hits": 0,
+      "n": 4
+     }
+    ]
+   },
+   "b": {
+    "slug": "business-books-entrepreneurs-ko",
+    "text": "창업가에게 가장 좋은 비즈니스 책은?",
+    "context": "business",
+    "hits": 3,
+    "n": 24,
+    "models": 6,
+    "books": 20,
+    "seen": 51,
+    "byModel": [
+     {
+      "model": "anthropic/claude-haiku-5.5",
+      "hits": 2,
+      "n": 4
+     },
+     {
+      "model": "google/gemini-3.5-flash-lite",
+      "hits": 1,
+      "n": 4
+     },
+     {
+      "model": "openai/gpt-6-luna",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "serpapi/google-ai-overview",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "serpapi/naver-ai-mode",
+      "hits": 0,
+      "n": 4
+     },
+     {
+      "model": "serpapi/naver-ai-overview",
+      "hits": 0,
+      "n": 4
+     }
+    ]
+   },
+   "common": 1,
+   "union": 42,
+   "complete": true,
+   "neighborA": {
+    "book": {
+     "id": "b55b28d2-90fe-4649-946e-ffd1487119d1",
+     "slug": "팀-오브-라이벌스-team-of-rivals",
+     "name": "팀 오브 라이벌스"
+    },
+    "hits": 18,
+    "n": 24,
+    "other": null
+   },
+   "neighborB": {
+    "book": {
+     "id": "6f306f0d-4c1e-49eb-880f-4367f8d06ed3",
+     "slug": "린-스타트업",
+     "name": "린 스타트업"
+    },
+    "hits": 21,
     "n": 24,
     "other": null
    }
