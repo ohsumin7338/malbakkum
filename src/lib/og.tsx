@@ -44,7 +44,7 @@ export async function wayCard(title: string, way: Way | null, foot: string) {
       <div style={{ display: 'flex', fontFamily: 'serif', fontSize: 60, lineHeight: 1.28, wordBreak: 'keep-all' }}>{cut(plain(title), 48)}</div>
       <div style={{ display: 'flex', position: 'relative', height: 270, marginTop: 'auto', marginLeft: -64, width: 1200, flexShrink: 0 }}>
         <svg width="1200" height="270" viewBox="0 0 1200 270" style={{ position: 'absolute', left: 0, top: 0 }}>{cells.map((c, i) => <path key={i} d={c.book ? `M${i * w} 22L${(i + 1) * w} 0V270L${i * w} 248Z` : `M${i * w} 0L${(i + 1) * w} 22V248L${i * w} 270Z`} fill={c.fill} />)}</svg>
-        {cells.map((c, i) => <div key={i} style={{ display: 'flex', flexShrink: 0, width: w, height: 270, alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 18px', fontFamily: 'serif', fontSize: 34, lineHeight: 1.35, color: c.book ? '#F5F7F7' : '#1D2128', wordBreak: 'keep-all' }}>{cut(plain(c.t), 18)}</div>)}
+        {cells.map((c, i) => <div key={i} style={{ display: 'flex', flexShrink: 0, width: w, height: 270, alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: cells.length > 5 ? '0 12px' : '0 18px', fontFamily: 'serif', fontSize: cells.length > 5 ? 26 : 34, lineHeight: 1.35, color: c.book ? '#F5F7F7' : '#1D2128', wordBreak: 'keep-all' }}>{cut(plain(c.t), 18)}</div>)}
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 'auto', fontSize: 25, color: '#555C65' }}><span>말바꿈</span><span>{plain(foot)}</span></div>
     </div>,

@@ -67,6 +67,16 @@ test('이어 말하기: 말 이어받기, 접기, 끊긴 곳 고치기, 한 장�
   const small = await page.locator('main button:visible, .btn:visible').evaluateAll(e => e.filter(x => x.getBoundingClientRect().height < 44).map(x => x.textContent)); expect(small).toEqual([])
 })
 
+test('가장 긴 길도 칸이 무너지지 않고 그림에 다 담긴다', async ({ page }, info) => {
+  const w = allWays(atlas).flatMap(x => (x.way ? [x.way] : [])).sort((x, y) => y.stones.length - x.stones.length)[0]; await page.goto(wayUrl(...ends(w))); await fits(page); await expect(page.locator('[data-person]')).toHaveCount(w.readers.length)
+  // 세로로 선 책 제목은 획이 줄 폭을 조금 넘으므로 칸 밖으로 나갔는지만 본다
+  const out = () => page.locator('[data-person] a, [data-person] textarea, [data-stone] a, [data-stone] span, main button').evaluateAll(e => e.filter(x => { const r = x.getBoundingClientRect(), p = (x.closest('li') ?? document.body).getBoundingClientRect(); return r.left < p.left - 1 || r.right > p.right + 1 || (x.tagName === 'BUTTON' && r.height > r.width * 2) }).map(x => x.textContent))
+  if (!info.project.use.hasTouch) for (const width of [768, 1024, 1100, 1440]) { await page.setViewportSize({ width, height: 900 }); expect(await out(), String(width)).toEqual([]); await fits(page) } else expect(await out()).toEqual([])
+  await axe(page); await shot(page, info, '2-longest')
+  await page.getByRole('button', { name: '예문으로 먼저 해 보기' }).click(); await page.getByRole('button', { name: /가운데를 접어/ }).click(); await expect(page.locator('[data-todo]')).toContainText('모든 문장이 이어졌습니다'); await page.getByRole('button', { name: '한 장으로 남기기' }).click()
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'PNG 저장' }).click()]); if (info.project.name === '1440x900') fs.copyFileSync(await dl.path(), path.join(shots, 'way-card-long.png'))
+})
+
 test('첫마디 빌리기와 모임에 가져가기: 알림이 든 일정, 도서관, 원본 링크', async ({ page }) => {
   await page.goto(wayUrl(...ends(far))); await page.locator('[data-borrow]').click(); expect((await people(page).nth(0).inputValue()).length).toBeGreaterThan(5)
   await fill(page, chain.slice(0, far.readers.length)); await page.getByRole('button', { name: /가운데를 접어/ }).click(); const b = page.locator('[data-bring]'); await axe(page)
@@ -79,7 +89,7 @@ test('첫마디 빌리기와 모임에 가져가기: 알림이 든 일정, 도�
 test('접은 뒤 창 크기를 바꿔도 두 칸이 화면을 채운다', async ({ page }, info) => {
   test.skip(info.project.use.hasTouch); await page.emulateMedia({ reducedMotion: 'no-preference' }); await page.goto(wayUrl(...ends(far))); await fill(page, chain.slice(0, far.readers.length)); await page.getByRole('button', { name: /가운데를 접어/ }).click(); await page.waitForTimeout(900)
   const wide = () => page.locator('[data-person]:not([data-inner])').evaluateAll(e => e.reduce((n, x) => n + x.getBoundingClientRect().width, 0))
-  for (const width of [1440, 700, 1100, 1300]) { await page.setViewportSize({ width, height: 900 }); const got = await wide(); expect(got).toBeGreaterThan(width >= 800 ? width - 2 : width * 2 - 2) }
+  for (const width of [1440, 700, 1100, 1300]) { await page.setViewportSize({ width, height: 900 }); const got = await wide(); expect(got).toBeGreaterThan(width >= 1100 ? width - 2 : width * 2 - 2) }
 })
 
 test('폴더블을 접으면 병풍도 접히고, 두 손가락으로 오므려도 접힌다', async ({ page, context }, info) => {

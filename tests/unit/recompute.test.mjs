@@ -36,5 +36,10 @@ const cache = latest && path.join(root, '.cache/genrank', latest)
 test('실측 판: 받아 둔 응답에서 다시 계산해도 같다', { skip: !(cache && fs.existsSync(cache)) && '실측 자료가 이 컴퓨터에 없음' }, () => {
   const rows = fs.readdirSync(cache).filter(f => f.endsWith('.json')).map(f => JSON.parse(fs.readFileSync(path.join(cache, f), 'utf8')))
   // 실측은 동명, 비도서 제외가 더해지므로 집합 크기는 판 검사(validate)가 확인한다.
-  recheck(JSON.parse(fs.readFileSync(path.join(root, `data/editions/${latest}.json`), 'utf8')), new Map(rows.map(r => [r.question.slug, r])), false)
+  const e = JSON.parse(fs.readFileSync(path.join(root, `data/editions/${latest}.json`), 'utf8')), raw = new Map(rows.map(r => [r.question.slug, r])), both = (a, b) => raw.has(a) && raw.has(b)
+  // 이 컴퓨터에 원자료가 있는 질문만 센다. 동기화를 실행한 곳에는 모두 있다.
+  const pairs = e.pairs.filter(p => both(p.a.slug, p.b.slug)), links = e.atlas.links.filter(l => both(l.a, l.b)); assert.ok(pairs.length && links.length)
+  recheck({ ...e, pairs }, raw, false)
+  for (const l of links) for (const s of l.books) for (const [c, slug] of [[s.a, l.a], [s.b, l.b]]) assert.deepEqual([c.hits, c.n], [sum(raw.get(slug), s.book.id, 'mentions'), sum(raw.get(slug), s.book.id, 'trials')])
+  for (const r of e.atlas.readers) if (r.top && raw.has(r.slug)) assert.equal(r.top.hits, sum(raw.get(r.slug), r.top.book.id, 'mentions'))
 })

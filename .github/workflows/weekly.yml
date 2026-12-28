@@ -16,6 +16,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      # 이미 받은 응답과 책 종류, 하루 요청 수를 이어서 써서 같은 자료를 두 번 부르지 않는다.
+      - uses: actions/cache@v4
+        with: { path: .cache/genrank, key: 'genrank-${{ github.run_id }}', restore-keys: genrank- }
       - run: npm run sync
         env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
       - run: npm run validate && npm test && npm run build

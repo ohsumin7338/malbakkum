@@ -52,7 +52,7 @@ details > div { padding: 0 0 20px; max-width: 68ch; display: grid; gap: 10px; }
   .pairs > li { grid-template-columns: 15rem 1fr auto; align-items: center; }
 }
 @media (max-width: 480px) { .wrap { width: calc(100% - 40px); } .top nav { gap: 14px; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation-duration: .01ms !important; } }
 select, input[type='time'], input[type='date'] { min-height: 48px; padding: 8px 12px; border: 1.5px solid var(--ink); border-radius: 0; background: var(--sheet); font: 400 1rem var(--sans); max-width: 100%; }
 .field { display: inline-flex; align-items: center; gap: 10px; }
 .picks { display: grid; gap: 14px; } .pick { display: grid; gap: 6px; min-width: 0; font-weight: 600; } .pick select { width: 100%; }

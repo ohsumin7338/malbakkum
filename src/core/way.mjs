@@ -27,8 +27,8 @@ export const labelOf = r => contextByKey(r.context).label
 /** @param {Result[]} results @param {{ min: number, reject?: Set<string>, keep?: string[] }} o keep은 지난 판의 독자. 공유한 주소가 이어지도록 같은 부류에서 먼저 쓴다 @returns {Atlas} */
 export function atlasOf(results, { min, reject, keep = [] }) {
   const seen = new Set()
-  // 같은 부류의 독자는 한 질문만 쓴다. 비슷한 질문끼리 이으면 길이 짧아 보이기 때문이다.
-  const used = [...eligible(results, { min, reject })].sort((x, y) => Number(keep.includes(y.question.slug)) - Number(keep.includes(x.question.slug)) || byText(x.question.slug, y.question.slug)).filter(r => { const k = contextOf(r.question.text).key; return !seen.has(k) && seen.add(k) })
+  // 같은 부류의 독자는 한 질문만 쓴다. 지난 판의 질문, 짧고 넓게 물은 질문 순으로 고른다. 비슷한 질문끼리 이으면 길이 짧아 보이기 때문이다.
+  const used = [...eligible(results, { min, reject })].sort((x, y) => Number(keep.includes(y.question.slug)) - Number(keep.includes(x.question.slug)) || x.question.text.length - y.question.text.length || byText(x.question.slug, y.question.slug)).filter(r => { const k = contextOf(r.question.text).key; return !seen.has(k) && seen.add(k) })
   const all = results.map(r => ({ slug: r.question.slug, t: tallies(r) }))
   const nodes = used.map(r => {
     const t = tallies(r)
@@ -104,12 +104,15 @@ export function dailyWays(atlas) {
 /** @typedef {{ readers: number, joined: number, within: number, apart: number, detour: number, pairs: number, stuck: Reader[], keys: { book: Entity, longer: number }[] }} Facts */
 /** @param {Atlas} atlas @returns {Facts} */
 export function factsOf(atlas) {
-  const ways = allWays(atlas), linked = ways.filter(w => w.way), on = new Set(atlas.links.flatMap(l => [l.a, l.b]))
+  const ways = allWays(atlas), linked = ways.filter(w => w.way)
+  // 독자가 여러 무리로 나뉠 수 있다. '어느 둘을 골라도'는 가장 큰 무리 안에서만 맞는 말이다.
+  const groups = atlas.readers.map(r => [r.slug, ...linked.flatMap(w => (w.from === r.slug ? [w.to] : w.to === r.slug ? [w.from] : []))]).sort((x, y) => y.length - x.length)
+  const main = new Set(groups[0] && groups[0].length > 1 ? groups[0] : [])
   const books = new Map(atlas.links.flatMap(l => l.books.map(s => /** @type {const} */ ([s.book.id, s.book]))))
   const length = new Map(linked.map(w => [`${w.from}|${w.to}`, w.way?.stones.length ?? 0]))
   const keys = [...books.values()].map(book => ({ book, longer: allWays(atlas, book.id).filter(w => length.has(`${w.from}|${w.to}`) && (w.way?.stones.length ?? Infinity) > (length.get(`${w.from}|${w.to}`) ?? 0)).length }))
   return {
-    readers: atlas.readers.length, joined: on.size, within: Math.max(0, ...length.values()), apart: ways.length - atlas.links.length, detour: linked.length - atlas.links.length, pairs: ways.length,
+    readers: atlas.readers.length, joined: main.size, within: Math.max(0, ...linked.filter(w => main.has(w.from) && main.has(w.to)).map(w => w.way?.stones.length ?? 0)), apart: ways.length - atlas.links.length, detour: linked.length - atlas.links.length, pairs: ways.length,
     stuck: atlas.readers.filter(r => r.top && r.top.elsewhere === 0).sort((x, y) => (y.top?.hits ?? 0) - (x.top?.hits ?? 0)),
     keys: keys.filter(k => k.longer > 0).sort((x, y) => y.longer - x.longer || byText(x.book.id, y.book.id)),
   }

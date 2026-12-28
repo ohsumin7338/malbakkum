@@ -20,7 +20,7 @@ export async function drawWay(d: WayData): Promise<Blob> {
   d.readers.forEach((r, i) => {
     panel(manH, true, tintOf(d.contexts[i]), i === n - 1)
     c.fillStyle = INK; c.font = sans(28, 600); c.fillText(`${r}에게`, L + 70, y + 52)
-    c.fillStyle = INK; block(c, d.lines[i], L + 70, y + 66, R - L - 140, serif, n > 2 ? 42 : 52, n > 2 ? 3 : 5, 1.42)
+    c.fillStyle = INK; block(c, d.lines[i], L + 70, y + 66, R - L - 140, serif, n > 3 ? 36 : n > 2 ? 42 : 52, n > 3 ? 2 : n > 2 ? 3 : 5, 1.36)
     y += manH
     if (i < n - 1) { panel(bookH, false, INK); c.fillStyle = '#FFFFFF'; block(c, d.books[i], L + 70, y + 26, R - L - 140, serif, 40, 1); y += bookH }
   })

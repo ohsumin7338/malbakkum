@@ -19,7 +19,7 @@ import css from './Way.module.css'
 type Posture = EventTarget & { type: 'folded' | 'continuous' }
 const MAX = 90
 /** 직접 쓴 연습 예문. 책 내용이나 AI의 답변이 아니다. */
-const sample = (names: string[]) => names.map((n, i) => (i === 0 ? `${n}만 찾는 분이라면, 오늘은 첫 장면부터 같이 펴 볼까요?` : i === 1 ? `장면 하나에 멈춘 적 있다면, ${n} 코너로 이어서 가 보겠습니다.` : `이어서 건넬 책은, ${n} 코너에 처음 온 분도 내일 아침 펼 수 있습니다.`))
+const sample = (names: string[]) => names.map((n, i) => (i === 0 ? `${n}만 찾는 분이라면, 오늘은 첫 장면부터 같이 펴 볼까요?` : i === 1 ? `장면 하나에 멈춘 적 있다면, ${n} 코너로 이어서 가 보겠습니다.` : i === 3 ? `내일 아침에는 ${n} 코너에서 첫 장면을 다시 펴 보겠습니다.` : `이어서 건넬 책은, ${n} 코너에 처음 온 분도 내일 아침 펼 수 있습니다.`))
 const calm = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')
 
 export default function Way({ edition: e, atlas, from, to, site, plays, next = null, heading = 'h1' }: {

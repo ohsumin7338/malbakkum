@@ -19,9 +19,12 @@ export const CONTEXTS = [
   { key: 'scifi', short: '판타지', label: '낯선 세계를 찾는 독자', match: /SF|공상\s?과학|과학\s?소설|판타지/i, opener: '내일 아침 세상의 규칙 하나가 바뀐다면, 무엇부터 확인하시겠어요?' },
   { key: 'romance', short: '로맨스 소설', label: '연애 이야기를 찾는 독자', match: /로맨스|연애/, opener: '답장을 썼다 지운 적이 있다면, 오늘은 당신 쪽 자리입니다.' },
   { key: 'biography', short: '전기', label: '다른 인생이 궁금한 독자', match: /전기(?!차|\s?자동차)|자서전|회고록|평전|위인/, opener: '이력서에 못 쓴 1년이 있다면, 남의 인생부터 펼쳐 봅시다.' },
-  { key: 'comics', short: '만화책', label: '그림으로 읽는 독자', match: /만화|그래픽\s?노블|웹툰/, opener: '글자만 보면 졸린 분, 오늘은 그림부터 따라가셔도 됩니다.' },
+  { key: 'comics', short: '만화책', label: '그림으로 읽는 독자', match: /만화|코믹스|그래픽\s?노블|웹툰/, opener: '글자만 보면 졸린 분, 오늘은 그림부터 따라가셔도 됩니다.' },
+  { key: 'history', short: '역사책', label: '옛일이 궁금한 독자', match: /역사/, opener: '교과서에서 한 줄로 지나간 사람, 이름이 기억나시나요?' },
+  { key: 'science', short: '과학책', label: '세상의 이치가 궁금한 독자', match: /과학/, opener: '하늘이 왜 파란지 아이가 물으면, 뭐라고 답하시겠어요?' },
   { key: 'beginner', short: '술술 읽히는 책', label: '이제 막 읽기 시작한 독자', match: /입문|처음\s?(읽|시작|접)|초보|독서를\s?시작|책과\s?친해|안\s?읽(는|던)|술술|읽기\s?쉬운|쉽게\s?읽/, opener: '끝까지 읽겠다는 약속은 빼고, 오늘은 딱 한 장만 같이 펴볼까요?', situation: true },
-  { key: 'nonfiction', short: '논픽션', label: '배우려고 읽는 독자', match: /논픽션|비소설|교양|인문|역사|과학/, opener: '아는 척하다 들킬 뻔한 주제, 하나씩 있으시죠?' },
+  { key: 'japanese', short: '일본 소설', label: '일본 소설을 찾는 독자', match: /일본\s?(소설|문학)/, opener: '막차가 끊긴 역 앞에서, 혼자 어디로 걸어가 보셨나요?' },
+  { key: 'nonfiction', short: '논픽션', label: '배우려고 읽는 독자', match: /논픽션|비소설|교양|인문/, opener: '아는 척하다 들킬 뻔한 주제, 하나씩 있으시죠?' },
   { key: 'fiction', short: '소설', label: '이야기를 찾는 독자', match: /소설|문학/, opener: '줄거리는 아껴 둘게요. 첫 문장만 소리 내어 읽어 봅시다.' },
 ]
 

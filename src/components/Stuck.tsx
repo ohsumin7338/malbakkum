@@ -13,8 +13,8 @@ export default function Stuck({ edition: e, brief = false }: { edition: Edition;
   return (
     <section aria-labelledby="stuck">
       <h2 id="stuck">가장 많이 나왔는데 못 건너간 책</h2>
-      <p className={css.lead}>질문 {e.atlas.asked}개 중 {stuck.length}개는, 가장 많이 나온 책이 나머지 질문 {e.atlas.asked - 1}개에 한 번도 나오지 않았습니다. 책의 키는 AI의 답에 나온 횟수입니다.</p>
-      <ol className={css.shelf}>{stuck.map(r => { const t = r.top!; return (
+      <p className={css.lead}>독자 {e.atlas.readers.length}부류 중 {stuck.length}부류는, 가장 많이 나온 책이 나머지 질문 {e.atlas.asked - 1}개에 한 번도 나오지 않았습니다. 책의 키는 AI의 답에 나온 횟수입니다.</p>
+      <ol className={css.shelf}>{stuck.slice(0, 7).map(r => { const t = r.top!; return (
         <li key={r.slug} data-spine style={{ '--h': t.hits / t.n, '--c': tintOf(r.context) } as React.CSSProperties}>
           <span className={css.n}><b>{t.hits}</b><span className="hidden">번 나옴. </span></span>
           <span className={css.spine} data-long={t.book.name.length > 13 ? 'very' : t.book.name.length > 9 ? '' : undefined}>{out(genrank.book(t.book.slug), t.book.name)}</span>

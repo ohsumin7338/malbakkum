@@ -4,7 +4,7 @@ import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { chromium } from '@playwright/test'
 import { serve } from './lib/app.mjs'
-import { dailyWays, factsOf, nameOf, wayBetween } from '../src/core/way.mjs'
+import { allWays, dailyWays, factsOf, nameOf, wayBetween } from '../src/core/way.mjs'
 import { at, readJson, target } from './lib/util.mjs'
 
 const t = target(), index = readJson(path.join(t.dataDir, 'index.json')), edition = readJson(path.join(t.dataDir, 'editions', `${index.editions[0]}.json`))
@@ -57,11 +57,14 @@ try {
   const url = (x, y) => `/way/${encodeURIComponent(x)}/${encodeURIComponent(y)}`, stage = page.locator('ol[data-count]'), box = i => page.locator(`[data-person="${i}"] textarea`)
   const top = l => l.evaluate(e => scrollTo({ top: e.getBoundingClientRect().top + scrollY - 16, behavior: 'smooth' }))
   const mid = way.readers[1].slug, F = nameOf(way.readers[0]), T = nameOf(way.readers.at(-1))
-  // 0~6초: 마지막 사람을 바꾸면 길이 다시 놓인다
+  // 첫 장면: 가장 먼 두 독자
+  const long = allWays(atlas).flatMap(w => (w.way ? [w.way] : [])).sort((x, y) => y.stones.length - x.stones.length || Number(y.stones[0].book.name === '어린 왕자') - Number(x.stones[0].book.name === '어린 왕자'))[0], lead = long.stones.length > 2 ? 5 : 0
+  if (lead) { await page.goto(url(long.readers[0].slug, long.readers.at(-1).slug)); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(400); await say(`${nameOf(long.readers[0])}에서 ${nameOf(long.readers.at(-1))}까지, ${long.stones.map(s => `『${s.book.name}』`).join(' ')}`); await page.waitForTimeout(300); roll(); await until(lead); await cut() }
+  // 마지막 사람을 바꾸면 길이 다시 놓인다
   await page.goto(url(from, way.readers.length > 2 ? mid : to)); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(500); await say(`${F}만 읽는 사람에게, ${T}까지 권할 수 있을까요?`); await page.waitForTimeout(300)
-  roll(); await until(2); await tap(page.locator('[data-end="1"]')); await page.keyboard.press('Escape'); await page.locator('[data-end="1"]').selectOption(to); await until(5.5)
+  roll(); await until(lead + 2); await tap(page.locator('[data-end="1"]')); await page.keyboard.press('Escape'); await page.locator('[data-end="1"]').selectOption(to); await until(lead + 5.5)
   // 데이터
-  await say(`${credit}: 두 질문에 두 번 이상 함께 나온 책은 없지만, 한 사람을 거치면 이어집니다`); await top(stage); await until(11.5)
+  await say(`${credit}: 두 질문에 두 번 이상 함께 나온 책은 없지만, 한 사람을 거치면 이어집니다`); await top(stage); await until(lead + 11)
   // 쓰기
   await say('이제 앞 문장의 말 하나를 이어받으며 건너갑니다 (연습 예문)'); await tap(box(0)); await box(0).pressSequentially('답장을 썼다 지운 밤, 어디로 걸어가 봤나요?', { delay: 60 })
   const take = async (i, word) => { const b = page.locator(`[data-person="${i}"] [data-take]`, { hasText: word }).first(); await tap(b) }

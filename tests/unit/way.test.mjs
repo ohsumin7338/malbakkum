@@ -21,6 +21,9 @@ test('사실: 이어진 독자, 가장 먼 길, 못 건넌 책, 빼면 멀어지
   const f = factsOf(atlas); assert.deepEqual([f.readers, f.joined, f.within, f.pairs, f.apart, f.detour], [5, 4, 2, 10, 6, 2]); assert.deepEqual(f.stuck.map(r => r.slug), ['lone'])
   assert.ok(!f.keys.some(k => k.book.id === 'x'), '대신 놓을 책이 있으면 멀어지지 않는다'); assert.equal(f.keys.find(k => k.book.id === 'z').longer, 1)
 })
+test('사실: 무리가 둘로 나뉘면 가장 큰 무리만 이어졌다고 말한다', () => {
+  const f = factsOf({ ...atlas, readers: [...atlas.readers, reader('p'), reader('q')], links: [...atlas.links, { a: 'p', b: 'q', books: [stone('u', 9, 9)] }] }); assert.equal(f.joined, 4); assert.equal(f.within, 2)
+})
 test('이어받은 말: 조사만 달라도 잇고, 한 글자나 우연은 세지 않는다', () => {
   assert.deepEqual(carried('첫 장면부터 볼까요', '장면 하나가 첫 문장'), ['장면']); assert.deepEqual(carried('이 책은', '이 책을'), []); assert.deepEqual(carried('사람이 온다', '사회가 온다면'), ['온다면'])
 })

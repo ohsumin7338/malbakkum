@@ -386,21 +386,6 @@
     }
    },
    {
-    "slug": "books-comics-best-general",
-    "text": "슈퍼히어로 코믹스 명작 추천해 줘",
-    "context": "general",
-    "top": {
-     "book": {
-      "id": "bc59c22d-dc89-4889-96b8-d3e44fa9de75",
-      "slug": "watchmen-2",
-      "name": "와치맨"
-     },
-     "hits": 24,
-     "n": 24,
-     "elsewhere": 1
-    }
-   },
-   {
     "slug": "business-books-entrepreneurs-ko",
     "text": "창업가에게 가장 좋은 비즈니스 책은?",
     "context": "business",
@@ -1165,42 +1150,6 @@
       },
       "b": {
        "hits": 13,
-       "n": 24
-      }
-     }
-    ]
-   },
-   {
-    "a": "books-comics-best-general",
-    "b": "graphic-novels-ever-published-ko",
-    "books": [
-     {
-      "book": {
-       "id": "bc59c22d-dc89-4889-96b8-d3e44fa9de75",
-       "slug": "watchmen-2",
-       "name": "와치맨"
-      },
-      "a": {
-       "hits": 24,
-       "n": 24
-      },
-      "b": {
-       "hits": 22,
-       "n": 24
-      }
-     },
-     {
-      "book": {
-       "id": "970db8e2-6692-4425-acfa-715af3869926",
-       "slug": "batman-the-dark-knight-returns",
-       "name": "배트맨: 다크 나이트 리턴즈"
-      },
-      "a": {
-       "hits": 20,
-       "n": 24
-      },
-      "b": {
-       "hits": 11,
        "n": 24
       }
      }
