@@ -18,7 +18,7 @@ export default function Stuck({ edition: e, brief = false }: { edition: Edition;
         <li key={r.slug} data-spine style={{ '--h': t.hits / t.n, '--c': tintOf(r.context) } as React.CSSProperties}>
           <span className={css.n}><b>{t.hits}</b><span className="hidden">번 나옴. </span></span>
           <span className={css.spine} data-long={t.book.name.length > 13 ? 'very' : t.book.name.length > 9 ? '' : undefined}>{out(genrank.book(t.book.slug), t.book.name)}</span>
-          <span className={css.who}>{nameOf(r)}</span>
+          <span className={css.who}>{nameOf(r)}{!e.synthetic && <><br /><a href={genrank.question(r.slug)} aria-label={`${nameOf(r)} 질문 원본, GenRank.com`}>질문 원본</a></>}</span>
         </li>
       ) })}</ol>
       {brief ? <p><Link className="btn line" href="/findings">왜 못 건너갔는지 보기</Link></p> : (

@@ -29,7 +29,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         {e?.synthetic && <p className="rehearsal">내부 리허설: 책, 질문, 숫자가 모두 가상입니다</p>}
         <header className="wrap top">
           <Link className="logo" href="/"><Mark />{NAME}</Link>
-          <nav aria-label="주요 메뉴"><Link href="/findings">못 건넌 책</Link><Link href="/category/content-books">한 권 연습</Link><Link href="/rounds">모임 진행표</Link></nav>
+          <nav aria-label="주요 메뉴"><Link href="/findings">못 건넌 책</Link><Link href="/relay">접어 넘기기</Link><Link href="/rounds">모임 진행표</Link></nav>
         </header>
         {children}
         <footer className="wrap foot">

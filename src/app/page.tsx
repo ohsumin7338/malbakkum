@@ -4,6 +4,7 @@ import { Empty, WayMethod } from '@/components/bits'
 import Remind from '@/components/Remind'
 import Saved from '@/components/Saved'
 import Stuck from '@/components/Stuck'
+import relay from '@/components/Promo.module.css'
 import Way from '@/components/Way'
 import Week from '@/components/Week'
 import { nameOf } from '@/core/way.mjs'
@@ -23,6 +24,14 @@ export default function Home() {
     <main id="main" className="wrap">
       <Way edition={{ edition: e.edition, from: e.from, to: e.to, synthetic: e.synthetic, rule: e.rule }} atlas={e.atlas} from={from.slug} to={to.slug} site={SITE} plays={playsOf(e)} next={next ? { text: wayText(next), path: wayUrl(next) } : null} />
       <div className="page roomy" style={{ paddingTop: 96 }}>
+        <section aria-labelledby="pass" className={relay.promo}>
+          <div>
+            <h2 id="pass">접어서 넘기면, 다음 사람은 말 하나만 봅니다</h2>
+            <p>한 사람이 한 문장을 쓰고 종이를 접습니다. 다음 사람은 넘겨받은 말 하나만 보고 다른 독자에게 할 말을 잇습니다. 링크로 보내거나 폰을 돌리다가, 끝에서 다 같이 펼쳐 보세요.</p>
+            <Link className="btn" href="/relay">첫 문장 써서 넘기기</Link>
+          </div>
+          <ol aria-hidden="true">{days[0].way.readers.map((r, i) => <li key={r.slug} style={{ background: tintOf(r.context) }}>{i === 0 ? '접힌 문장' : i === 1 ? '이어받은 말 하나' : '아직 모르는 끝'}</li>)}</ol>
+        </section>
         <Stuck edition={e} brief />
         <section aria-labelledby="days">
           <h2 id="days" style={{ marginBottom: 6 }}>날마다 다른 두 사람</h2>

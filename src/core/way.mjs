@@ -24,11 +24,11 @@ export const nameOf = r => contextByKey(r.context).short
 /** @param {Reader} r */
 export const labelOf = r => contextByKey(r.context).label
 
-/** @param {Result[]} results @param {{ min: number, reject?: Set<string> }} o @returns {Atlas} */
-export function atlasOf(results, { min, reject }) {
+/** @param {Result[]} results @param {{ min: number, reject?: Set<string>, keep?: string[] }} o keep은 지난 판의 독자. 공유한 주소가 이어지도록 같은 부류에서 먼저 쓴다 @returns {Atlas} */
+export function atlasOf(results, { min, reject, keep = [] }) {
   const seen = new Set()
   // 같은 부류의 독자는 한 질문만 쓴다. 비슷한 질문끼리 이으면 길이 짧아 보이기 때문이다.
-  const used = [...eligible(results, { min, reject })].sort((x, y) => byText(x.question.slug, y.question.slug)).filter(r => { const k = contextOf(r.question.text).key; return !seen.has(k) && seen.add(k) })
+  const used = [...eligible(results, { min, reject })].sort((x, y) => Number(keep.includes(y.question.slug)) - Number(keep.includes(x.question.slug)) || byText(x.question.slug, y.question.slug)).filter(r => { const k = contextOf(r.question.text).key; return !seen.has(k) && seen.add(k) })
   const all = results.map(r => ({ slug: r.question.slug, t: tallies(r) }))
   const nodes = used.map(r => {
     const t = tallies(r)

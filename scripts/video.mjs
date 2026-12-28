@@ -1,4 +1,4 @@
-// 실제 앱을 조작하며 화면을 녹화한다. 무음, 자막, 약 1분. 실측 판이 없으면 '내부 리허설' 파일로 따로 만든다.
+// 실제 앱을 조작하며 화면을 녹화한다. 무음, 자막, 약 1분 10초. 실측 판이 없으면 '내부 리허설' 파일로 따로 만든다.
 import fs from 'node:fs'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -72,9 +72,17 @@ try {
   await say('가운데를 접으면, 첫마디와 끝마디가 마주 봅니다'); await tap(btn(/가운데를 접어/)); await page.waitForTimeout(3600)
   await say('결과에 맞는 지금 할 일을 하나만 알려 줍니다'); await page.locator('[data-todo]').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'smooth' })); await page.waitForTimeout(1800)
   await tap(btn('한 장으로 남기기')); await page.locator('[data-card] img').waitFor(); await say('내일 모임에서 볼 한 장. 그림과 대본으로 가져갑니다'); await page.locator('[data-card]').evaluate(e => e.scrollIntoView({ block: 'start', behavior: 'smooth' })); await page.waitForTimeout(3600); await cut()
+  // 접어서 넘기기
+  if (way.readers.length > 2) {
+    await page.goto(`/relay#from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`); await page.evaluate(() => document.fonts.ready); await say('여럿이면 접어서 넘깁니다. 다음 사람은 말 하나만 봅니다'); await page.waitForTimeout(400); roll()
+    const area = page.locator('textarea'); await tap(area); await area.pressSequentially('답장을 썼다 지운 밤, 어디로 걸어가 봤나요?', { delay: 35 }); await tap(page.locator('[data-word="답장을"]')); await tap(btn('접어서 옆 사람에게 폰 건네기')); await page.waitForTimeout(900)
+    await tap(btn('받았어요')); await say('앞 문장은 접혀 있고, 넘어온 말은 ‘답장을’ 하나뿐입니다 (기능 시연)'); await page.waitForTimeout(1500)
+    await tap(area); await area.pressSequentially('답장을 기다리는 사람에게 먼저 물어보세요.', { delay: 35 }); await tap(page.locator('[data-word="먼저"]')); await tap(btn('접어서 옆 사람에게 폰 건네기')); await page.waitForTimeout(500); await tap(btn('받았어요'))
+    await say('세 번째 사람에게는 ‘먼저’만 보입니다 (기능 시연)'); await tap(area); await area.pressSequentially('먼저 묻는 팀장이 회의를 바꿉니다.', { delay: 35 }); await tap(btn('다 썼어요, 펼치러 가기')); await say('끝까지 가서 다 같이 펼칩니다'); await page.waitForTimeout(500); await tap(btn('펼쳐 보기')); await page.waitForTimeout(3600); await cut()
+  }
   // 못 건넌 책
   const f = factsOf(atlas), lost = f.stuck[0]?.top
-  if (lost) { await page.goto('/findings'); await page.evaluate(() => document.fonts.ready); await say(`${lost.n}번 중 ${lost.hits}번 나온 『${lost.book.name}』, 나머지 질문 ${atlas.asked - 1}개에서는 0번`); await page.waitForTimeout(400); roll(); await page.waitForTimeout(2600); await top(page.locator('#stuck')); await page.waitForTimeout(3400); await cut() }
+  if (lost) { await page.goto('/findings'); await page.evaluate(() => document.fonts.ready); await say(`${lost.n}번 중 ${lost.hits}번 나온 『${lost.book.name}』, 나머지 질문 ${atlas.asked - 1}개에서는 0번`); await page.waitForTimeout(400); roll(); await page.waitForTimeout(1200); await top(page.locator('#stuck')); await page.waitForTimeout(3000); await cut() }
   await page.goto(url(from, to)); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(500); await say(`당신은 누구에게서 누구에게로 건너가 볼까요?  ${site}`); roll(); await page.waitForTimeout(4500); await cut()
 } finally { await context.close(); await browser.close(); app.stop() }
 

@@ -10,7 +10,8 @@ import { readJson, writeAtomic } from './util.mjs'
 
 export const CATEGORY = 'content-books'
 export const PROBE = ['books-best-general-2', 'books-selfhelp-best-general-5']
-const STEPS = [12, 24, 36, 52]
+/** 독자를 넓게 잡으려고 스물네 질문부터 읽는다. 하루 상한 80건 안에서 책 확인까지 끝난다. */
+const STEPS = [24, 36, 52]
 const EXPLORE_MIN = 1
 const HANGUL = /[가-힣]/
 
@@ -76,7 +77,7 @@ async function verifyBooks(client, cacheDir, results, choose, log) {
   const nameOf = new Map(results.flatMap(r => r.entities.map(e => [e.id, e.name])))
   // 한글 이름이 없는 책은 API가 주는 별칭에서 한글 제목을 찾는다. 없으면 원래 이름을 쓴다.
   const needs = id => !known[id] || (!known[id].reject && known[id].ko === undefined && !HANGUL.test(nameOf.get(id) ?? ''))
-  let budget = 45, chosen = choose(reject)
+  let budget = 40, chosen = choose(reject)
   for (let round = 0; round < 3; round++) {
     const ids = [...new Set(chosen.pairs.flatMap(p => [p.book.id, p.neighborA?.book.id, p.neighborB?.book.id]).concat(atlasBooks(chosen.atlas)).filter(id => id && needs(id)))]
     if (!ids.length || budget <= 0) break
@@ -116,10 +117,11 @@ function toEdition(results, chosen, min, now) {
 }
 
 /** 한 주만 본다. 다른 주와 섞지 않는다. */
-export async function buildWeek(client, cacheDir, ordered, week, log, { steps = STEPS, now = Date.now() } = {}) {
+export async function buildWeek(client, cacheDir, ordered, week, log, { steps = STEPS, now = Date.now(), keep = [] } = {}) {
   // 같은 판을 다시 만들 때 문제가 바뀌지 않도록, 이미 받은 질문을 먼저 쓴다.
   const has = q => fs.existsSync(cached(cacheDir, q.slug, week))
-  ordered = [...ordered.filter(has), ...ordered.filter(q => !has(q))]
+  const first = q => has(q) || keep.includes(q.slug)
+  ordered = [...ordered.filter(first), ...ordered.filter(q => !first(q))]
   const results = []
   let taken = 0, limited = false
   for (const step of steps) {
@@ -134,7 +136,7 @@ export async function buildWeek(client, cacheDir, ordered, week, log, { steps = 
     log(`${week} 판: 질문 ${kept.length}개에서 실측 짝 ${quick.pairs.length}개`)
     if (new Set(quick.pairs.map(p => p.book.id)).size >= 6 || limited || taken >= ordered.length || step === steps.at(-1)) {
       for (const min of [MIN_HITS, EXPLORE_MIN]) {
-        const choose = reject => ({ ...selectPairs(kept, { min, reject }), atlas: atlasOf(kept, { min, reject }) })
+        const choose = reject => ({ ...selectPairs(kept, { min, reject }), atlas: atlasOf(kept, { min, reject, keep }) })
         if (!choose(new Set()).pairs.length) continue
         const chosen = await verifyBooks(client, cacheDir, kept, choose, log)
         if (chosen.pairs.length) return { edition: toEdition(kept, chosen, min, now), results: kept, skipped: chosen.skipped }
@@ -145,7 +147,7 @@ export async function buildWeek(client, cacheDir, ordered, week, log, { steps = 
   return null
 }
 
-export async function run({ client, cacheDir, log, probe = false, now = Date.now() }) {
+export async function run({ client, cacheDir, log, probe = false, now = Date.now(), keep = [] }) {
   const { usable, excluded } = await listQuestions(client, log)
   writeAtomic(path.join(cacheDir, 'excluded.json'), JSON.stringify(excluded, null, 1))
   const ordered = orderQuestions(usable)
@@ -159,7 +161,7 @@ export async function run({ client, cacheDir, log, probe = false, now = Date.now
     return { probe: found, week: weeks[0] }
   }
   for (const week of weeks.slice(0, 4)) {
-    const built = await buildWeek(client, cacheDir, ordered, week, log, { now })
+    const built = await buildWeek(client, cacheDir, ordered, week, log, { now, keep })
     if (built) return { ...built, latestWeek: weeks[0] }
     log(`${week} 판에는 쓸 수 있는 짝이 없습니다. 더 이전 판을 따로 확인합니다.`)
   }

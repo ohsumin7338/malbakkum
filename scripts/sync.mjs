@@ -1,7 +1,7 @@
 import { createClient } from './lib/client.mjs'
 import { run, publish } from './lib/pipeline.mjs'
 import { tallies } from '../src/core/select.mjs'
-import { at, env, writeAtomic } from './lib/util.mjs'
+import { at, env, readJson, writeAtomic } from './lib/util.mjs'
 
 const probe = process.argv.includes('--probe')
 const log = m => console.log(`  ${m}`)
@@ -12,10 +12,12 @@ if (!key) {
 }
 /** 화면에서 '마지막 확인'을 알려 주기 위한 기록. 실패해도 이전 판은 그대로다. */
 const note = (state, message) => { if (!probe) writeAtomic(at('data/status.json'), JSON.stringify({ checkedAt: new Date().toISOString(), state, message }, null, 1) + '\n') }
+/** 지난 판에 있던 독자. 새 판에서도 먼저 읽어 공유한 주소를 지킨다. */
+const readers = () => { const w = readJson(at('data/index.json'))?.editions?.[0]; return (w && readJson(at(`data/editions/${w}.json`))?.atlas?.readers.map(r => r.slug)) || [] }
 const cacheDir = at('.cache/genrank')
 const client = createClient({ key, ledgerFile: at('.cache/genrank/ledger.json'), log })
 try {
-  const out = await run({ client, cacheDir, log, probe })
+  const out = await run({ client, cacheDir, log, probe, keep: readers() })
   if (probe) {
     for (const r of out.probe) {
       const models = new Set(r.cells_4w.cells.map(c => c.model_id)), t = tallies(r)
