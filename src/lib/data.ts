@@ -3,8 +3,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { cache } from 'react'
 import { kstDay } from '@/core/finding.mjs'
-import { dailyWays, kwon, nameOf, type Way } from '@/core/way.mjs'
-import { playPath, wayPath } from './site'
+import { allWays, dailyWays, kwon, nameOf, type Way } from '@/core/way.mjs'
+import { playPath, shortDay, wayPath } from './site'
+import { tintOf } from './tint'
 import { checkEdition, type Edition, type Pair } from '@/core/edition.mjs'
 
 const dir = path.resolve(/* turbopackIgnore: true */ process.cwd(), process.env.MALBAKKUM_DATA_DIR || 'data')
@@ -24,7 +25,7 @@ export const editions = cache((): Edition[] => {
   })
 })
 
-export const syncStatus = () => (read('status.json') ?? {}) as { checkedAt?: string; state?: string; message?: string }
+export const syncStatus = () => (read('status.json') ?? {}) as { checkedAt?: string; state?: string; message?: string; log?: { at: string; state: string; edition?: string; questions?: number; books?: number; changed?: boolean }[] }
 export type Placed = { edition: Edition; pair: Pair }
 export const latest = () => editions()[0] ?? null
 export const findPair = (edition: string, id: string): Placed | null => {
@@ -55,3 +56,12 @@ export function week(e: Edition) {
 }
 /** 돌 하나만 자세히 연습할 수 있는 문제의 주소 */
 export const playsOf = (e: Edition): Record<string, string> => Object.fromEntries(e.pairs.map(p => [`${[p.a.slug, p.b.slug].sort().join('|')}|${p.book.id}`, playPath(e.edition, p.id)]))
+export type Spine = { id: string; name: string; slug: string; tint: string; path: string }
+/** 길을 건너면 책장에 꽂히는 책. 어느 길에서든 한 번은 돌이 되는 책만 센다. */
+export function shelfOf(e: Edition): Spine[] {
+  const found = new Map<string, Spine>()
+  for (const w of allWays(e.atlas).flatMap(x => (x.way ? [x.way] : [])).sort((x, y) => x.stones.length - y.stones.length)) w.stones.forEach((s, i) => { if (!found.has(s.book.id)) found.set(s.book.id, { ...s.book, tint: tintOf(w.readers[i].context), path: wayUrl(w) }) })
+  return [...found.values()]
+}
+/** 마지막으로 확인한 날(한국 시간) */
+export const checkedOn = () => { const t = syncStatus().checkedAt; return t ? shortDay(new Date(Date.parse(t) + 9 * 3600e3).toISOString().slice(0, 10)) : '' }

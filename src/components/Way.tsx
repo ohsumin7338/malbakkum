@@ -1,12 +1,14 @@
 'use client'
 import Link from 'next/link'
+import { flushSync } from 'react-dom'
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
-import { contextByKey } from '@/core/contexts.mjs'
+import { echoOf, firstOf } from '@/core/contexts.mjs'
 import type { Edition } from '@/core/edition.mjs'
 import { fold } from '@/core/text.mjs'
 import { carried, kwon, labelOf, nameOf, wayBetween, type Atlas } from '@/core/way.mjs'
 import { drawWay } from '@/lib/waysheet'
-import { markToday } from '@/lib/days'
+import { markToday, today } from '@/lib/days'
+import { putOnShelf } from '@/lib/shelf'
 import { tintOf } from '@/lib/tint'
 import { genrank, WHAT, wayPath } from '@/lib/site'
 import { Source } from './bits'
@@ -18,16 +20,16 @@ import css from './Way.module.css'
 /** 폴더블 기기의 접힌 정도(Device Posture API). 없는 브라우저가 많다. */
 type Posture = EventTarget & { type: 'folded' | 'continuous' }
 const MAX = 90
-/** 직접 쓴 연습 예문. 책 내용이나 AI의 답변이 아니다. */
-const sample = (names: string[]) => names.map((n, i) => (i === 0 ? `${n}만 찾는 분이라면, 오늘은 첫 장면부터 같이 펴 볼까요?` : i === 1 ? `장면 하나에 멈춘 적 있다면, ${n} 코너로 이어서 가 보겠습니다.` : i === 3 ? `내일 아침에는 ${n} 코너에서 첫 장면을 다시 펴 보겠습니다.` : `이어서 건넬 책은, ${n} 코너에 처음 온 분도 내일 아침 펼 수 있습니다.`))
 const calm = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')
 
-export default function Way({ edition: e, atlas, from, to, site, plays, next = null, heading = 'h1' }: {
-  edition: Pick<Edition, 'edition' | 'from' | 'to' | 'synthetic' | 'rule'>; atlas: Atlas; from: string; to: string; site: string; plays: Record<string, string>; next?: { text: string; path: string } | null; heading?: 'h1' | 'h2'
+export default function Way({ edition: e, atlas, from, to, site, plays, next = null, heading = 'h1', when = '', checked = '', shelf = 0 }: {
+  edition: Pick<Edition, 'edition' | 'from' | 'to' | 'synthetic' | 'rule'>; atlas: Atlas; from: string; to: string; site: string; plays: Record<string, string>; next?: { text: string; path: string } | null; heading?: 'h1' | 'h2'; when?: string; checked?: string; shelf?: number
 }) {
   const [ends, setEnds] = useState<[string, string]>([from, to])
-  const [said, setSaid] = useState<string[]>([])
-  const [folded, turn] = useState(false), [moving, setMoving] = useState(false), settle = useRef<ReturnType<typeof setTimeout>>(undefined), [isSample, setIsSample] = useState(false), [card, setCard] = useState<string | null>(null), [note, setNote] = useState(''), [moved, setMoved] = useState(false)
+  /** 빌린 말로 시작한다. 낱말을 누르면 다음 사람에게 할 말로 이어지고, 고치면 내 말이 된다. */
+  const lend = (slug: string) => firstOf(atlas.readers.find(r => r.slug === slug)!.context)
+  const [said, setSaid] = useState<string[]>(() => [lend(from)]), [lent, setLent] = useState<boolean[]>([true]), [added, setAdded] = useState<string[]>([])
+  const [folded, turn] = useState(false), [moving, setMoving] = useState(false), settle = useRef<ReturnType<typeof setTimeout>>(undefined), [card, setCard] = useState<string | null>(null), [note, setNote] = useState(''), [moved, setMoved] = useState(false)
   const [takes, setTakes] = useState<(Take | null)[]>([]), [hearing, setHearing] = useState(false), quiet = useRef<() => void>(() => {}), pinch = useRef(0)
   const boxes = useRef<(HTMLTextAreaElement | null)[]>([]), result = useRef<HTMLDivElement>(null), screen = useRef<HTMLOListElement>(null)
   /** 접고 펴는 동안에만 움직인다. 창 크기가 바뀔 때는 움직이지 않는다. */
@@ -38,15 +40,28 @@ export default function Way({ edition: e, atlas, from, to, site, plays, next = n
   const lines = Array.from({ length: n }, (_, i) => said[i] ?? '')
   const wrote = lines.map(s => /[\p{L}\p{N}]/u.test(s)), voices = Array.from({ length: n }, (_, i) => takes[i] ?? null), spoken = voices.reduce((t, v) => t + (v?.secs ?? 0), 0)
   const ready = n > 0 && wrote.every((w, i) => w || voices[i]), typed = ready && wrote.every(Boolean)
+  const isSample = lines.some((s, i) => s && lent[i])
   const links = lines.map((s, i) => (i ? carried(lines[i - 1], s) : []))
   const broken = links.findIndex((l, i) => i > 0 && wrote[i] && wrote[i - 1] && !l.length)
   const met = folded && ready && wrote[0] && wrote[n - 1] ? fold(lines[0], lines[n - 1]) : null
   const clear = () => { setFolded(false); setCard(null); setNote('') }
-  const pick = (i: number, slug: string) => { setEnds(([a, b]) => (i ? (slug === a ? [b, a] : [a, slug]) : slug === b ? [b, a] : [slug, b])); setSaid(s => (isSample ? [] : s.slice(0, 1))); setTakes([]); setIsSample(false); setMoved(true); clear() }
-  const write = (i: number, v: string) => { setSaid(Array.from({ length: n }, (_, k) => (k === i ? v : lines[k]))); setIsSample(false); clear() }
-  const take = (i: number, word: string) => { write(i, `${lines[i].trim()}${lines[i].trim() ? ' ' : ''}${word} `.slice(0, MAX)); const b = boxes.current[i]; requestAnimationFrame(() => { b?.focus(); b?.setSelectionRange(b.value.length, b.value.length) }) }
-  const focusOn = (i: number) => { setFolded(false); setTimeout(() => { boxes.current[i]?.focus({ preventScroll: true }); boxes.current[i]?.scrollIntoView({ block: 'center', behavior: calm() }) }, 60) }
-  const close = () => { setFolded(true); markToday(`${ends[0]}|${ends[1]}`); requestAnimationFrame(() => { result.current?.focus({ preventScroll: true }); screen.current?.scrollIntoView({ block: 'start', behavior: calm() }) }) }
+  const start = (a: string) => { setSaid(s => (lent[0] || !s[0] ? [lend(a)] : s.slice(0, 1))); setLent(l => (lent[0] || !said[0] ? [true] : l.slice(0, 1))); setTakes([]); setMoved(true); clear() }
+  const pick = (i: number, slug: string) => { const [a, b] = ends, to = i ? (slug === a ? [b, a] : [a, slug]) : slug === b ? [b, a] : [slug, b]; setEnds(to as [string, string]); start(to[0]) }
+  const put = (i: number, v: string, borrowed: boolean, rest = false) => {
+    // 빌린 말을 바꾸면 그 뒤에 빌린 말도 다시 고르게 비운다
+    const keep = (k: number) => k < i || !rest || !lent[k]
+    setSaid(Array.from({ length: n }, (_, k) => (k === i ? v : keep(k) ? lines[k] : ''))); setLent(Array.from({ length: n }, (_, k) => (k === i ? borrowed : keep(k) && !!lent[k]))); clear()
+  }
+  const write = (i: number, v: string) => put(i, v, false)
+/** 누른 그 자리에서 커서를 놓는다. 늦추면 그사이 다른 칸을 누른 사람의 커서를 뺏고, 아이폰은 자판을 띄우지 않는다. */
+  const caret = (i: number, change: () => void) => { flushSync(change); const b = boxes.current[i]; b?.focus({ preventScroll: true }); b?.setSelectionRange(b.value.length, b.value.length); b?.scrollIntoView({ block: 'nearest', behavior: calm() }) }
+  const take = (i: number, word: string) => {
+    if (lines[i].trim() && !lent[i]) { caret(i, () => write(i, `${lines[i].trim()} ${word} `.slice(0, MAX))); return }
+    put(i, echoOf(way!.readers[i].context, word), true, true)
+    setTimeout(() => screen.current?.querySelector(`[data-person="${i}"]`)?.scrollIntoView({ block: 'nearest', behavior: calm() }), 60)
+  }
+  const edit = (i: number) => caret(i, () => { setFolded(false); setLent(Array.from({ length: n }, (_, k) => k !== i && !!lent[k])) })
+  const close = () => { setFolded(true); navigator.vibrate?.(14); markToday(`${ends[0]}|${ends[1]}`); setAdded(putOnShelf(way!.stones.map(s => s.book.id), today())); requestAnimationFrame(() => { result.current?.focus({ preventScroll: true }); screen.current?.scrollIntoView({ block: 'start', behavior: calm() }) }) }
   const hear = () => { if (hearing) { quiet.current(); return } setHearing(true); quiet.current = playAll([voices[0], voices[n - 1]].flatMap(v => (v ? [v.url] : [])), () => setHearing(false)) }
   /** 폴더블 폰을 접으면 병풍도 접히고, 펴면 펼쳐진다 */
   const bend = useEffectEvent((type: string) => { if (type === 'folded' && ready && !folded) close(); if (type === 'continuous' && folded) setFolded(false) })
@@ -77,20 +92,14 @@ export default function Way({ edition: e, atlas, from, to, site, plays, next = n
 
   return (
     <section className={css.way} aria-labelledby="way" data-way={way ? way.stones.length : 0}>
-      <p className={css.what}>{WHAT}</p>
+      <p className={css.what}>{when && <b>{when}</b>} {WHAT}</p>
       <H id="way" className={css.title} aria-label={headline}>
         <span className={css.part}>{end(0)}에서</span> <span className={css.part}>{end(1)}까지{way ? ',' : '는'}</span> <span className={css.part}>{way ? `책 ${kwon(way.stones.length)}이면` : '건너갈 책이'}</span> <span className={css.part}>{way ? '건너갑니다' : '없습니다'}</span>
       </H>
-      <div className={css.guide}>
-
-        <p className={css.why} aria-live="polite">{!way ? '이번 판에서는 두 사람 사이에 놓을 책을 찾지 못했습니다. 굵은 말을 눌러 다른 사람을 골라 보세요.' : way.stones.length > 1 ? `두 질문의 답에 모두 ${e.rule.minHits}번 이상 나온 책은 없습니다. 그래도 ${way.readers.slice(1, -1).map(labelOf).join(', ')}를 거치면 길이 생깁니다.` : `‘${way.stones[0].book.name}’\u2060이 두 질문의 답에 모두 나왔습니다. 이 책 한 권으로 바로 건너갑니다.`}</p>
-        {way && <p className={css.how}><b>앞 문장의 말 하나를 이어받아</b> 다음 사람에게 할 첫마디로 바꿔 보세요.</p>}
-        <button className="text" onClick={() => pick(0, ends[1])}>방향 바꾸기</button>
-      </div>
 
       {way ? (
         <>
-          <ol ref={screen} key={ends.join()} className={css.screen} data-moved={moved ? '' : undefined} data-live={moving ? '' : undefined} data-folded={folded} data-count={n} onTouchStart={x => { pinch.current = x.touches.length === 2 ? gap(x.touches) : 0 }} onTouchMove={x => squeeze(x.touches)}>
+          <ol ref={screen} key={ends.join()} className={`${css.screen} ${n < 5 ? css.wide : ''}`} data-moved={moved ? '' : undefined} data-live={moving ? '' : undefined} data-folded={folded} data-count={n} onTouchStart={x => { pinch.current = x.touches.length === 2 ? gap(x.touches) : 0 }} onTouchMove={x => squeeze(x.touches)}>
             {way.readers.flatMap((r, i) => {
               const s = way.stones[i], inner = i > 0 && i < n - 1, before = i ? lines[i - 1] : ''
               const words = before ? [...new Set(before.match(/[\p{L}\p{N}]{2,}/gu) ?? [])].slice(0, 6) : []
@@ -103,10 +112,14 @@ export default function Way({ edition: e, atlas, from, to, site, plays, next = n
                       <p className={css.met}>{(i ? met.b : met.a).map((w, k) => <span key={k} data-shared={w.shared ? '' : undefined}>{w.text}</span>)}</p>
                     ) : (
                       <>
-                        <textarea ref={x => { boxes.current[i] = x }} rows={2} maxLength={MAX} value={lines[i]} onChange={x => write(i, x.target.value)} aria-label={`${labelOf(r)}에게 할 말`} placeholder={i ? '이어받은 말로 시작해 보세요' : '이 사람이 고개를 들 첫마디'} />
-                        {i === 0 && !wrote[0] && !voices[0] && contextByKey(r.context).opener && <div className={css.words}><button onClick={() => write(0, contextByKey(r.context).opener!)} data-borrow>첫마디 빌리기</button></div>}
-                        {words.length > 0 && !links[i].length && <div className={css.words} role="group" aria-label="앞 문장에서 이어받을 말">{words.map(w => <button key={w} onClick={() => take(i, w)} data-take>{w}</button>)}</div>}
-                        <Voice who={labelOf(r)} take={voices[i]} onTake={t => { setTakes(Array.from({ length: n }, (_, k) => (k === i ? t : voices[k]))); clear() }} />
+                        {lent[i] && lines[i] ? (
+                          <p className={css.lent} data-lent>{lines[i].split(/([\p{L}\p{N}]{2,})/u).map((w, k) => (k % 2 && i < n - 1 ? <button key={k} onClick={() => take(i + 1, w)} aria-pressed={links[i + 1].some(x => x.startsWith(w.slice(0, 2)) && w.startsWith(x.slice(0, 2)))} aria-label={`${w}, 다음 사람에게 이어 주기`} data-take={w}>{w}</button> : <span key={k}>{w}</span>))}</p>
+                        ) : (
+                          <textarea ref={x => { boxes.current[i] = x }} rows={2} maxLength={MAX} value={lines[i]} onChange={x => write(i, x.target.value)} aria-label={`${labelOf(r)}에게 할 말`} placeholder={!i ? '이 사람이 고개를 들 첫마디' : lines[i - 1] ? '앞 문장의 낱말을 눌러 보세요' : ' '} />
+                        )}
+                        {words.length > 0 && !lent[i - 1] && !links[i].length && <div className={css.words} role="group" aria-label="앞 문장에서 이어받을 말">{words.map(w => <button key={w} onClick={() => take(i, w)} data-take={w}>{w}</button>)}</div>}
+                        <div className={css.own}>{lent[i] && lines[i] && <button onClick={() => edit(i)} data-edit aria-label={`${labelOf(r)}에게 할 말을 내 말로 고치기`}>내 말로 고치기</button>}
+                        <Voice who={labelOf(r)} take={voices[i]} onTake={t => { setTakes(Array.from({ length: n }, (_, k) => (k === i ? t : voices[k]))); clear() }} /></div>
                       </>
                     )}
                   </div>
@@ -125,11 +138,9 @@ export default function Way({ edition: e, atlas, from, to, site, plays, next = n
               )]
             })}
           </ol>
-          {ready && !folded && <p className={css.tip}>접는 방법: 아래 단추를 누르거나, 휴대전화에서는 두 손가락으로 오므리세요. 폴더블 폰은 폰을 접으면 함께 접힙니다.</p>}
-          {isSample && <p className={css.sample}>연습 예문입니다. 칸을 눌러 내 말로 바꿔 보세요.</p>}
           <div className={css.act}>
-            {folded ? <button className="btn line" onClick={() => setFolded(false)}>다시 펼치기</button> : <button className="btn" disabled={!ready} onClick={close}>가운데를 접어 첫마디와 끝마디 맞대기</button>}
-            {!ready && <button className="text" onClick={() => { setSaid(sample(way.readers.map(nameOf))); setIsSample(true); clear() }}>예문으로 먼저 해 보기</button>}
+            {folded ? <button className="btn line" onClick={() => setFolded(false)}>다시 펼치기</button> : <button className="btn" disabled={!ready} onClick={close}>가운데를 접어 맞대 보기</button>}
+            {!folded && <p className={css.tip}>{ready ? '두 손가락으로 오므려도 접힙니다. 폴더블 폰은 폰을 접으면 함께 접힙니다.' : '색지마다 한마디씩 이으면 접을 수 있습니다.'}</p>}
           </div>
           <div ref={result} tabIndex={-1} className={css.result} role="status">
             {folded && ready && (
@@ -137,9 +148,10 @@ export default function Way({ edition: e, atlas, from, to, site, plays, next = n
                 {spoken > 0 && <p>목소리로 {spoken}초를 말했습니다. {spoken > 60 ? '1분을 넘겼으니 한 문장을 줄여 보세요.' : `1분까지 ${60 - spoken}초 남았습니다.`}</p>}
                 {met && <p>책 {kwon(way.stones.length)}을 건너는 동안 첫마디의 말 {met.onlyA.length + met.same.length}개 {met.same.length ? <>중 ‘{met.same.join('’, ‘')}’만 끝까지 남고 {met.onlyA.length}개가</> : '모두가'} 바뀌었습니다.</p>}
                 {broken > 0
-                  ? <><p><b>지금 할 일</b> {labelOf(way.readers[broken])}에게 할 말이 앞 문장과 끊겼습니다. 말 하나만 이어받아 보세요.</p><button className="btn" onClick={() => focusOn(broken)}>끊긴 문장 고치기</button></>
+                  ? <><p><b>지금 할 일</b> {labelOf(way.readers[broken])}에게 할 말이 앞 문장과 끊겼습니다. 말 하나만 이어받아 보세요.</p><button className="btn" onClick={() => edit(broken)}>끊긴 문장 고치기</button></>
                   : !typed ? <p><b>지금 할 일</b> {voices[0] && voices[n - 1] ? '첫마디와 끝마디를 이어 들어 보세요. 같은 사람의 말인데 듣는 사람이 바뀐 것이 들리나요?' : '들은 말을 글로도 옮겨 적으면 한 장으로 남길 수 있습니다.'}</p>
-                  : <><p><b>지금 할 일</b> 모든 문장이 이어졌습니다. 소리 내어 한 번 읽고, 내일 볼 한 장으로 남기세요.</p><button className="btn" onClick={make}>한 장으로 남기기</button></>}
+                  : <><p><b>지금 할 일</b> 모든 문장이 이어졌습니다. {isSample ? '빌린 말을 내 말로 고치거나, 이대로 소리 내어 읽고 한 장으로 남기세요.' : '소리 내어 한 번 읽고, 내일 볼 한 장으로 남기세요.'}</p><button className="btn" onClick={make}>한 장으로 남기기</button></>}
+                {shelf > 0 && <p data-added>{added.length ? `${way.stones.filter(s => added.includes(s.book.id)).map(s => `『${s.book.name}』`).join(', ')} ${added.length}권을 책장에 새로 꽂았습니다.` : '이 길의 책은 이미 책장에 있습니다.'} <Link href="/#shelf">내 책장 보기</Link>{next && <> 내일은 다른 두 사람이 옵니다.</>}</p>}
                 {voices[0] && voices[n - 1] && <button className="btn line" onClick={hear} data-hear>{hearing ? '멈추기' : '첫마디와 끝마디 이어 듣기'}</button>}
               </div>
             )}
@@ -156,20 +168,23 @@ export default function Way({ edition: e, atlas, from, to, site, plays, next = n
             </figure>
           )}
           {folded && ready && <Bring title={headline} url={url} script={script} first={lines[0] || labelOf(A)} books={way.stones.map(s => s.book)} synthetic={e.synthetic} />}
+          <p className={css.why} aria-live="polite">{way.stones.length > 1 ? `두 질문의 답에 모두 ${e.rule.minHits}번 이상 나온 책은 없습니다. 그래도 ${way.readers.slice(1, -1).map(labelOf).join(', ')}를 거치면 길이 생깁니다.` : `‘${way.stones[0].book.name}’\u2060이 두 질문의 답에 모두 나왔습니다. 이 책 한 권으로 바로 건너갑니다.`}</p>
           <div className={css.tools}>
             <Link className="btn line" href={`/relay#from=${encodeURIComponent(ends[0])}&to=${encodeURIComponent(ends[1])}`} data-relay-start>여럿이 접어서 넘기기</Link>
+            <button className="btn line" onClick={() => pick(0, ends[1])}>방향 바꾸기</button>
             <button className="btn line" onClick={share}>이 길 공유하기</button>
             {way.stones.map((s, i) => { const p = plays[[way.readers[i].slug, way.readers[i + 1].slug].sort().join('|') + '|' + s.book.id]; return p && <Link key={s.book.id} className="btn line" href={p}>『{s.book.name}』 한 권만 자세히 연습</Link> })}
           </div>
         </>
       ) : (
         <div className={css.none} data-none>
+          <p>이번 판에서는 두 사람 사이에 놓을 책을 찾지 못했습니다.</p>
           {lone?.top && <p>{labelOf(lone)}에게 가장 많이 나온 책은 {out(genrank.book(lone.top.book.slug), lone.top.book.name)}입니다. {lone.top.n}번 중 {lone.top.hits}번 나왔지만, {lone.top.elsewhere ? `나머지 질문 ${atlas.asked - 1}개 중 ${lone.top.elsewhere}개에서만 드물게 보였습니다.` : `나머지 질문 ${atlas.asked - 1}개에는 한 번도 나오지 않았습니다.`}</p>}
-          <button className="btn" onClick={() => { setEnds([from, to]); clear() }}>이어지는 두 사람 보기</button>
+          <button className="btn" onClick={() => { setEnds([from, to]); start(from) }}>이어지는 두 사람 보기</button>
         </div>
       )}
       <p className={css.said} role="status">{note}</p>
-      <div className={css.src}><Source edition={e} /><Fresh edition={e.edition} /></div>
+      <div className={css.src}><Source edition={e} /><Fresh edition={e.edition} checked={checked} /></div>
     </section>
   )
 }

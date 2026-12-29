@@ -2,7 +2,7 @@ const raw = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PROD
 export const SITE = raw.replace(/\/+$/, '')
 export const NAME = '말바꿈'
 export const TAGLINE = '취향이 다른 두 사람, 책 몇 권이면 이어질까요?'
-export const WHAT = '발표 모임 전날 밤, 취향이 다른 두 사람 사이에 책을 놓고 말을 이어받아 건너가 보는 1분 말하기 연습'
+export const WHAT = '발표 모임 전날 밤, 취향이 다른 두 사람에게 말을 이어 가는 1분 말하기 연습'
 export const WHAT_ONE = '같은 책 한 권을 두 사람에게 다르게 소개해 보는 1분 말하기 연습'
 export const CATEGORY = 'content-books'
 

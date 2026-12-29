@@ -52,6 +52,9 @@ details > div { padding: 0 0 20px; max-width: 68ch; display: grid; gap: 10px; }
   .pairs > li { grid-template-columns: 15rem 1fr auto; align-items: center; }
 }
 @media (max-width: 480px) { .wrap { width: calc(100% - 40px); } .top nav { gap: 14px; } }
+table.plain { width: 100%; border-collapse: collapse; } table.plain th, table.plain td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; } table.plain th { font-weight: 600; border-color: var(--ink); }
+.states { display: grid; gap: 4px; max-width: 64ch; } .states dt { font-weight: 600; margin-top: 12px; } .states dd { margin: 0; color: var(--soft); }
+.read li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 20px; padding: 10px 0; border-bottom: 1px solid var(--rule); } .read a { display: inline-block; padding: 3px 0; } .read span { color: var(--soft); font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation-duration: .01ms !important; } }
 select, input[type='time'], input[type='date'] { min-height: 48px; padding: 8px 12px; border: 1.5px solid var(--ink); border-radius: 0; background: var(--sheet); font: 400 1rem var(--sans); max-width: 100%; }
 .field { display: inline-flex; align-items: center; gap: 10px; }

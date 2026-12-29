@@ -58,7 +58,7 @@ try {
   const top = l => l.evaluate(e => scrollTo({ top: e.getBoundingClientRect().top + scrollY - 16, behavior: 'smooth' }))
   const mid = way.readers[1].slug, F = nameOf(way.readers[0]), T = nameOf(way.readers.at(-1))
   // 첫 장면: 가장 먼 두 독자
-  const long = allWays(atlas).flatMap(w => (w.way ? [w.way] : [])).sort((x, y) => y.stones.length - x.stones.length || Number(y.stones[0].book.name === '어린 왕자') - Number(x.stones[0].book.name === '어린 왕자'))[0], lead = long.stones.length > 2 ? 5 : 0
+  const long = allWays(atlas).flatMap(w => (w.way && w.way.stones.length < 4 ? [w.way] : [])).sort((x, y) => y.stones.length - x.stones.length || Number(y.stones[0].book.name === '어린 왕자') - Number(x.stones[0].book.name === '어린 왕자'))[0], lead = long.stones.length > 2 ? 5 : 0
   if (lead) { await page.goto(url(long.readers[0].slug, long.readers.at(-1).slug)); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(400); await say(`${nameOf(long.readers[0])}에서 ${nameOf(long.readers.at(-1))}까지, ${long.stones.map(s => `『${s.book.name}』`).join(' ')}`); await page.waitForTimeout(300); roll(); await until(lead); await cut() }
   // 마지막 사람을 바꾸면 길이 다시 놓인다
   await page.goto(url(from, way.readers.length > 2 ? mid : to)); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(500); await say(`${F}만 읽는 사람에게, ${T}까지 권할 수 있을까요?`); await page.waitForTimeout(300)
@@ -66,10 +66,10 @@ try {
   // 데이터
   await say(`${credit}: 두 질문에 두 번 이상 함께 나온 책은 없지만, 한 사람을 거치면 이어집니다`); await top(stage); await until(lead + 11)
   // 쓰기
-  await say('이제 앞 문장의 말 하나를 이어받으며 건너갑니다 (연습 예문)'); await tap(box(0)); await box(0).pressSequentially('답장을 썼다 지운 밤, 어디로 걸어가 봤나요?', { delay: 60 })
-  const take = async (i, word) => { const b = page.locator(`[data-person="${i}"] [data-take]`, { hasText: word }).first(); await tap(b) }
-  await take(1, '답장을'); await box(1).pressSequentially('미룬 사람에게 오늘은 먼저 말을 걸어 보세요.', { delay: 60 })
-  if (way.readers.length > 2) { await take(2, '먼저'); await box(2).pressSequentially('묻는 사람이 조용한 회의를 바꿉니다.', { delay: 60 }) }
+  await say('첫마디는 빌려 드립니다. 낱말 하나를 누르면 다음 사람에게 할 말이 됩니다'); await page.waitForTimeout(1600)
+  const word = i => page.locator(`[data-person="${i}"] [data-take]`); let last = ''
+  for (let i = 0; i < way.readers.length - 1; i++) { const w = word(i).nth(i ? 1 : 0); last = await w.getAttribute('data-take'); await tap(w); await page.waitForTimeout(1900) }
+  await say('마지막 한마디는 내 말로 고쳐 봅니다'); const end = way.readers.length - 1; await tap(page.locator(`[data-person="${end}"] [data-edit]`)); await box(end).fill(''); await box(end).pressSequentially(`‘${last}’라는 말, 회의에서 먼저 꺼내 보세요.`, { delay: 60 })
   await say('이어받은 말은 책등에 꽂힙니다'); await page.waitForTimeout(2600)
   // 접기
   await say('가운데를 접으면, 첫마디와 끝마디가 마주 봅니다'); await tap(btn(/가운데를 접어/)); await page.waitForTimeout(3600)
@@ -86,6 +86,8 @@ try {
   // 못 건넌 책
   const f = factsOf(atlas), lost = f.stuck[0]?.top
   if (lost) { await page.goto('/findings'); await page.evaluate(() => document.fonts.ready); await say(`${lost.n}번 중 ${lost.hits}번 나온 『${lost.book.name}』, 나머지 질문 ${atlas.asked - 1}개에서는 0번`); await page.waitForTimeout(400); roll(); await page.waitForTimeout(1200); await top(page.locator('#stuck')); await page.waitForTimeout(3000); await cut() }
+  // 다시 올 이유
+  await page.goto('/'); await page.evaluate(() => document.fonts.ready); await page.evaluate(() => document.getElementById('shelf').scrollIntoView({ behavior: 'instant' })); await say('건넌 책은 내 책장에 꽂히고, 자정마다 새로운 두 사람이 옵니다'); await page.waitForTimeout(900); roll(); await page.waitForTimeout(3800); await cut()
   await page.goto(url(from, to)); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(500); await say(`당신은 누구에게서 누구에게로 건너가 볼까요?  ${site}`); roll(); await page.waitForTimeout(4500); await cut()
 } finally { await context.close(); await browser.close(); app.stop() }
 

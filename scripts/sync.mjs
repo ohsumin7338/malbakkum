@@ -11,7 +11,11 @@ if (!key) {
   process.exit(3)
 }
 /** 화면에서 '마지막 확인'을 알려 주기 위한 기록. 실패해도 이전 판은 그대로다. */
-const note = (state, message) => { if (!probe) writeAtomic(at('data/status.json'), JSON.stringify({ checkedAt: new Date().toISOString(), state, message }, null, 1) + '\n') }
+const note = (state, message, found = {}) => {
+  if (probe) return
+  const checkedAt = new Date().toISOString(), log = readJson(at('data/status.json'))?.log ?? []
+  writeAtomic(at('data/status.json'), JSON.stringify({ checkedAt, state, message, log: [{ at: checkedAt, state, ...found }, ...log].slice(0, 12) }, null, 1) + '\n')
+}
 /** 지난 판에 있던 독자. 새 판에서도 먼저 읽어 공유한 주소를 지킨다. */
 const readers = () => { const w = readJson(at('data/index.json'))?.editions?.[0]; return (w && readJson(at(`data/editions/${w}.json`))?.atlas?.readers.map(r => r.slug)) || [] }
 const cacheDir = at('.cache/genrank')
@@ -32,7 +36,7 @@ try {
     process.exitCode = 2
   } else {
     const { changed } = publish(out.edition, at('data'))
-    note('ok', '')
+    note('ok', '', { edition: out.edition.edition, questions: out.edition.atlas.asked, books: out.edition.summary.books, changed })
     log(`건너뛴 후보: ${JSON.stringify(out.skipped)}`)
     if (out.edition.edition !== out.latestWeek) log(`가장 최근 판 ${out.latestWeek}이 아니라 ${out.edition.edition} 판을 씁니다.`)
     console.log(`${changed ? '저장' : '변경 없음'}: ${out.edition.edition} 판, 문제 ${out.edition.pairs.length}개 (${out.edition.mode})`)

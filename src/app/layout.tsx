@@ -34,7 +34,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         {children}
         <footer className="wrap foot">
           {e?.synthetic ? <p>가상 테스트 자료로 동작 중입니다.</p> : <p>데이터 출처: <a href={genrank.category}>GenRank.com</a> API. AI가 언급한 기록이며 품질이나 판매 순위가 아닙니다.</p>}
-          <p>쓴 문장은 서버로 보내지 않습니다. 저장을 눌러야만 이 브라우저에 남습니다. 연습한 날짜와 문제 번호는 자동으로 이 브라우저에만 남습니다.</p>
+          <p><Link href="/data">자료 상태와 갱신 기록</Link></p>
+<p>쓴 문장은 서버로 보내지 않습니다. 저장을 눌러야만 이 브라우저에 남습니다. 연습한 날짜와 문제 번호는 자동으로 이 브라우저에만 남습니다.</p>
         </footer>
       </body>
     </html>

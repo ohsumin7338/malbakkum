@@ -3,13 +3,14 @@ import Link from 'next/link'
 import { Empty, WayMethod } from '@/components/bits'
 import Remind from '@/components/Remind'
 import Saved from '@/components/Saved'
+import Shelf from '@/components/Shelf'
 import Stuck from '@/components/Stuck'
 import relay from '@/components/Promo.module.css'
 import Way from '@/components/Way'
 import Week from '@/components/Week'
 import { nameOf } from '@/core/way.mjs'
-import { endsOf, latest, playsOf, wayText, wayUrl, week } from '@/lib/data'
-import { SITE } from '@/lib/site'
+import { checkedOn, endsOf, latest, shelfOf, playsOf, wayText, wayUrl, week } from '@/lib/data'
+import { shortDay, SITE } from '@/lib/site'
 import { tintOf } from '@/lib/tint'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
@@ -19,11 +20,12 @@ export const revalidate = 3600
 export default function Home() {
   const e = latest(), days = e ? week(e) : []
   if (!e || !days.length) return <Empty />
-  const { from, to } = endsOf(days[0].way), next = days[1]?.way
+  const { from, to } = endsOf(days[0].way), next = days[1]?.way, books = shelfOf(e)
   return (
     <main id="main" className="wrap">
-      <Way edition={{ edition: e.edition, from: e.from, to: e.to, synthetic: e.synthetic, rule: e.rule }} atlas={e.atlas} from={from.slug} to={to.slug} site={SITE} plays={playsOf(e)} next={next ? { text: wayText(next), path: wayUrl(next) } : null} />
+      <Way edition={{ edition: e.edition, from: e.from, to: e.to, synthetic: e.synthetic, rule: e.rule }} atlas={e.atlas} from={from.slug} to={to.slug} site={SITE} plays={playsOf(e)} next={next ? { text: wayText(next), path: wayUrl(next) } : null} when={`${shortDay(days[0].date)} 오늘의 두 사람.`} checked={checkedOn()} shelf={books.length} />
       <div className="page roomy" style={{ paddingTop: 96 }}>
+        <Shelf books={books} />
         <section aria-labelledby="pass" className={relay.promo}>
           <div>
             <h2 id="pass">접어서 넘기면, 다음 사람은 말 하나만 봅니다</h2>

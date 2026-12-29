@@ -1,5 +1,23 @@
 {
  "checkedAt": "2026-12-28T08:14:15.706Z",
  "state": "ok",
- "message": ""
+ "message": "",
+ "log": [
+  {
+   "at": "2026-12-28T08:14:15.706Z",
+   "state": "ok",
+   "edition": "2026-12-27",
+   "questions": 24,
+   "books": 1518,
+   "changed": true
+  },
+  {
+   "at": "2026-12-28T01:23:52.898Z",
+   "state": "ok",
+   "edition": "2026-12-27",
+   "questions": 24,
+   "books": 1472,
+   "changed": true
+  }
+ ]
 }

@@ -4,7 +4,7 @@ import { WayMethod } from '@/components/bits'
 import Stuck from '@/components/Stuck'
 import Way from '@/components/Way'
 import { dailyWays, labelOf, wayBetween } from '@/core/way.mjs'
-import { decode, latest, playsOf, wayText, wayUrl } from '@/lib/data'
+import { checkedOn, decode, latest, shelfOf, playsOf, wayText, wayUrl } from '@/lib/data'
 import { wayTitle } from '@/lib/ways'
 import { day, SITE, wayPath } from '@/lib/site'
 
@@ -28,7 +28,7 @@ export default async function WayPage({ params }: P) {
   const pool = dailyWays(f.e.atlas), next = pool.find(w => !w.readers.some(r => r.slug === f.a.slug || r.slug === f.b.slug)) ?? pool[0]
   return (
     <main id="main" className="wrap">
-      <Way edition={{ edition: f.e.edition, from: f.e.from, to: f.e.to, synthetic: f.e.synthetic, rule: f.e.rule }} atlas={f.e.atlas} from={f.a.slug} to={f.b.slug} site={SITE} plays={playsOf(f.e)} next={next ? { text: wayText(next), path: wayUrl(next) } : null} />
+      <Way edition={{ edition: f.e.edition, from: f.e.from, to: f.e.to, synthetic: f.e.synthetic, rule: f.e.rule }} atlas={f.e.atlas} from={f.a.slug} to={f.b.slug} site={SITE} plays={playsOf(f.e)} next={next ? { text: wayText(next), path: wayUrl(next) } : null} checked={checkedOn()} shelf={shelfOf(f.e).length} />
       <div className="page roomy" style={{ paddingTop: 96 }}><Stuck edition={f.e} brief /><WayMethod edition={f.e} /></div>
     </main>
   )

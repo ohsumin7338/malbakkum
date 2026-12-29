@@ -24,13 +24,16 @@ const type = async (page, a, b) => { const t = page.locator('section[aria-labell
 const openWrite = async page => { if (opener) { await page.locator('[data-choice=a]').click(); await page.getByRole('button', { name: '이번엔 내가 두 사람에게 말하기' }).click() } }
 const axe = async page => { const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze(); expect(r.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target).join(' ')}`)).toEqual([]) }
 
-const people = page => page.locator('[data-person] textarea')
-const fill = async (page, list) => { for (const [i, v] of list.entries()) await people(page).nth(i).fill(v) }
+const person = (page, i) => page.locator(`[data-person="${i}"]`), box = (page, i) => person(page, i).locator('textarea'), lent = (page, i) => person(page, i).locator('[data-lent]')
+/** 빌린 말이면 내 말로 고치기를 누르고 쓴다 */
+const fill = async (page, list) => { for (const [i, v] of list.entries()) { if (await lent(page, i).count()) await person(page, i).locator('[data-edit]').click(); await box(page, i).fill(v) } }
+/** 낱말만 눌러 끝까지 건넌다 */
+const cross = async (page, n) => { for (let i = 1; i < n; i++) { const w = person(page, i - 1).locator('[data-take]'), k = await w.nth(1).getAttribute('data-take'); await w.nth(1).click(); await expect(lent(page, i)).toContainText(k); await expect(page.locator(`[data-stone="${i - 1}"] [data-carried]`)).toContainText(k) } }
 const chain = ['퇴근길 불 켜진 곳에 들른 적 있나요?', '퇴근길에 전화를 걸 사람을 떠올려 보세요.', '전화를 먼저 거는 사람이 회의도 먼저 엽니다.']
 
 test('첫 화면: 설명, 두 사람, 길, 첫 책이 스크롤 없이 보인다', async ({ page }, info) => {
   await page.goto('/'); await page.evaluate(() => document.fonts.ready)
-  for (const l of [page.getByText('1분 말하기 연습').first(), page.getByRole('heading', { level: 1 }), page.locator('[data-end="0"]'), page.locator('[data-end="1"]'), people(page).first()]) await expect(l).toBeInViewport({ ratio: 1 })
+  for (const l of [page.getByText('1분 말하기 연습').first(), page.getByRole('heading', { level: 1 }), page.locator('[data-end="0"]'), page.locator('[data-end="1"]'), lent(page, 0), page.locator('[data-take]').first()]) await expect(l).toBeInViewport({ ratio: 1 })
   if (info.project.name !== '360x800') await expect(page.locator('[data-stone="0"]')).toBeInViewport({ ratio: .5 })
   const [a, b] = [await page.locator('[data-end="0"]').inputValue(), await page.locator('[data-end="1"]').inputValue()], w = wayBetween(atlas, a, b)
   for (const [i, s] of w.stones.entries()) { await expect(page.locator(`[data-stone="${i}"]`)).toContainText(s.book.name); await expect(page.locator(`[data-stone="${i}"]`)).toContainText(`${s.a.n}번 중 ${s.a.hits}번`); if (real) await expect(page.locator(`[data-stone="${i}"] a`).first()).toHaveAttribute('href', `https://www.genrank.com/ko-kr/e/${encodeURIComponent(s.book.slug)}`) }
@@ -52,10 +55,10 @@ test('두 사람을 바꾸면 길이 달라지고, 모든 짝이 계산과 같�
 
 test('이어 말하기: 말 이어받기, 접기, 끊긴 곳 고치기, 한 장으로 남기기', async ({ page }, info) => {
   await page.goto(wayUrl(...ends(far))); const n = far.readers.length, close = page.getByRole('button', { name: /가운데를 접어/ })
-  await expect(close).toBeDisabled(); await people(page).nth(0).fill(chain[0])
-  await page.locator('[data-person="1"] [data-take]').first().click(); await expect(people(page).nth(1)).toHaveValue('퇴근길 '); await expect(page.locator('[data-stone="0"] [data-carried]')).toContainText('퇴근길')
+  await expect(close).toBeDisabled(); await fill(page, [chain[0]])
+  await page.locator('[data-person="1"] [data-take]').first().click(); await expect(lent(page, 1)).toContainText('퇴근길'); await expect(page.locator('[data-stone="0"] [data-carried]')).toContainText('퇴근길')
   await fill(page, [chain[0], '전혀 다른 말입니다', chain[2]].slice(0, n)); await close.click()
-  const todo = page.locator('[data-todo]'); await expect(todo).toContainText('끊겼습니다'); await todo.getByRole('button', { name: '끊긴 문장 고치기' }).click(); await expect(people(page).nth(1)).toBeFocused()
+  const todo = page.locator('[data-todo]'); await expect(todo).toContainText('끊겼습니다'); await todo.getByRole('button', { name: '끊긴 문장 고치기' }).click(); await expect(box(page, 1)).toBeFocused()
   await fill(page, chain.slice(0, n)); await fits(page); await axe(page); await shot(page, info, '2-way')
   await close.click(); await expect(todo).toContainText('모든 문장이 이어졌습니다'); if (n > 2) await expect(page.locator('[data-person="1"]')).toHaveAttribute('inert', '')
   await page.waitForTimeout(200); await fits(page); await axe(page); await shot(page, info, '3-folded', false)
@@ -67,18 +70,33 @@ test('이어 말하기: 말 이어받기, 접기, 끊긴 곳 고치기, 한 장�
   const small = await page.locator('main button:visible, .btn:visible').evaluateAll(e => e.filter(x => x.getBoundingClientRect().height < 44).map(x => x.textContent)); expect(small).toEqual([])
 })
 
+test('첫 화면에서 낱말만 눌러 건너고, 건넌 책이 책장에 남는다', async ({ page }, info) => {
+  await page.goto('/'); const n = Number(await page.locator('ol[data-count]').getAttribute('data-count')), shelf = page.locator('[data-shelf]'); await expect(shelf).toHaveAttribute('data-shelf', '0')
+  await cross(page, n); await axe(page); await fits(page); await shot(page, info, '2-tap')
+  // 앞 낱말을 바꾸면 뒤에 빌린 말도 다시 고르게 빈다
+  if (n > 2) { await person(page, 0).locator('[data-take]').first().click(); await expect(lent(page, 2)).toHaveCount(0); await cross(page, n) }
+  await page.getByRole('button', { name: /가운데를 접어/ }).click(); await expect(page.locator('[data-added]')).toContainText('새로 꽂았습니다'); await expect(shelf).toHaveAttribute('data-shelf', String(n - 1)); await axe(page)
+  await page.reload(); await expect(shelf).toHaveAttribute('data-shelf', String(n - 1)); await shelf.screenshot({ path: path.join(shots, `${info.project.name}-shelf.png`) })
+  await shelf.getByRole('link').last().click(); await expect(page).toHaveURL(/\/way\//)
+})
+
+test('자료 상태 화면: 갱신 기록, 오류 때 안내, 질문 원본 링크', async ({ page }, info) => {
+  await page.goto('/data'); await expect(page.getByRole('heading', { level: 1 })).toContainText('측정 판을 쓰고 있습니다'); await expect(page.locator('main')).toContainText('응답이 느릴 때'); await axe(page); await fits(page); await shot(page, info, 'data')
+  if (real) { await expect(page.locator('table tbody tr').first()).toContainText('질문'); await expect(page.locator('a[href^="https://www.genrank.com/ko-kr/q/"]').first()).toBeVisible() }
+})
+
 test('가장 긴 길도 칸이 무너지지 않고 그림에 다 담긴다', async ({ page }, info) => {
   const w = allWays(atlas).flatMap(x => (x.way ? [x.way] : [])).sort((x, y) => y.stones.length - x.stones.length)[0]; await page.goto(wayUrl(...ends(w))); await fits(page); await expect(page.locator('[data-person]')).toHaveCount(w.readers.length)
   // 세로로 선 책 제목은 획이 줄 폭을 조금 넘으므로 칸 밖으로 나갔는지만 본다
   const out = () => page.locator('[data-person] a, [data-person] textarea, [data-stone] a, [data-stone] span, main button').evaluateAll(e => e.filter(x => { const r = x.getBoundingClientRect(), p = (x.closest('li') ?? document.body).getBoundingClientRect(); return r.left < p.left - 1 || r.right > p.right + 1 || (x.tagName === 'BUTTON' && r.height > r.width * 2) }).map(x => x.textContent))
   if (!info.project.use.hasTouch) for (const width of [768, 1024, 1100, 1440]) { await page.setViewportSize({ width, height: 900 }); expect(await out(), String(width)).toEqual([]); await fits(page) } else expect(await out()).toEqual([])
   await axe(page); await shot(page, info, '2-longest')
-  await page.getByRole('button', { name: '예문으로 먼저 해 보기' }).click(); await page.getByRole('button', { name: /가운데를 접어/ }).click(); await expect(page.locator('[data-todo]')).toContainText('모든 문장이 이어졌습니다'); await page.getByRole('button', { name: '한 장으로 남기기' }).click()
+  await cross(page, w.readers.length); await page.getByRole('button', { name: /가운데를 접어/ }).click(); await expect(page.locator('[data-todo]')).toContainText('모든 문장이 이어졌습니다'); await page.getByRole('button', { name: '한 장으로 남기기' }).click()
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'PNG 저장' }).click()]); if (info.project.name === '1440x900') fs.copyFileSync(await dl.path(), path.join(shots, 'way-card-long.png'))
 })
 
 test('첫마디 빌리기와 모임에 가져가기: 알림이 든 일정, 도서관, 원본 링크', async ({ page }) => {
-  await page.goto(wayUrl(...ends(far))); await page.locator('[data-borrow]').click(); expect((await people(page).nth(0).inputValue()).length).toBeGreaterThan(5)
+  await page.goto(wayUrl(...ends(far))); expect((await lent(page, 0).textContent()).length).toBeGreaterThan(5)
   await fill(page, chain.slice(0, far.readers.length)); await page.getByRole('button', { name: /가운데를 접어/ }).click(); const b = page.locator('[data-bring]'); await axe(page)
   await b.getByLabel('모임 날짜').fill('2027-01-05'); await b.getByLabel('모임 시각').fill('18:30'); const [dl] = await Promise.all([page.waitForEvent('download'), b.getByRole('button', { name: '대본을 일정에 넣기' }).click()])
   const ics = fs.readFileSync(await dl.path(), 'utf8').replaceAll('\r\n ', ''); expect(ics).toContain('20270105T183000'); expect(ics).toContain(`첫마디: ${chain[0]}`); expect(ics).toContain('TRIGGER:-PT10M')
@@ -160,7 +178,7 @@ test('지금 할 일: 결과에 맞는 한 가지를 권하고 화면에서 이�
 })
 
 test('다시 올 이유: 날마다 다른 두 사람, 연습한 날 표시, 캘린더', async ({ page }) => {
-  await page.goto('/'); const days = page.locator('ol li a', { has: page.locator('span') }), names = await days.allInnerTexts(); expect(names.length).toBeGreaterThanOrEqual(3); expect(names[0]).toContain('오늘'); expect(new Set(names).size).toBe(names.length)
+  await page.goto('/'); const days = page.locator('[data-week] a'), names = await days.allInnerTexts(); expect(names.length).toBeGreaterThanOrEqual(3); expect(names[0]).toContain('오늘'); expect(new Set(names).size).toBe(names.length)
   await page.goto(play(first)); await openWrite(page); await page.getByRole('button', { name: '연습 예문으로 먼저 보기' }).click(); await page.getByRole('button', { name: '같은 말 접기' }).click()
   await page.goto('/'); await expect(page.getByText('1일 연습했습니다.')).toBeVisible()
   await page.getByLabel('요일').first().selectOption('5'); const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: '내 캘린더에 넣기' }).first().click()])
