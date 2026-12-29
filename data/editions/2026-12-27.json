@@ -5,7 +5,7 @@
  "methodology": "7.3",
  "from": "2026-12-06",
  "to": "2026-12-27",
- "syncedAt": "2026-12-28T08:06:11.066Z",
+ "syncedAt": "2026-12-29T08:20:21.877Z",
  "mode": "standard",
  "rule": {
   "minHits": 2,
@@ -258,7 +258,7 @@
      "book": {
       "id": "0e7b43f8-d844-457e-8009-b94a1261ee61",
       "slug": "maus-2",
-      "name": "Maus"
+      "name": "메우스"
      },
      "hits": 23,
      "n": 24,
@@ -296,18 +296,33 @@
     }
    },
    {
+    "slug": "books-fiction-best-general-4",
+    "text": "읽기 좋은 일본 소설 추천해 줘",
+    "context": "japanese",
+    "top": {
+     "book": {
+      "id": "553e7363-0cb6-4eec-a354-7dee1245cbfa",
+      "slug": "나미야-잡화점의-기적",
+      "name": "나미야 잡화점의 기적"
+     },
+     "hits": 20,
+     "n": 24,
+     "elsewhere": 2
+    }
+   },
+   {
     "slug": "fantasy-series-considered-essential-ko",
     "text": "꼭 읽어야 할 판타지 시리즈는?",
     "context": "scifi",
     "top": {
      "book": {
-      "id": "77842fb2-a5fc-46f7-84bf-93fbfa21eb76",
-      "slug": "반지의-제왕",
-      "name": "반지의 제왕"
+      "id": "016b6d78-a4a9-4b67-bf6a-7de967857b6d",
+      "slug": "드래곤라자",
+      "name": "드래곤라자"
      },
-     "hits": 23,
+     "hits": 13,
      "n": 24,
-     "elsewhere": 0
+     "elsewhere": 1
     }
    },
    {
@@ -323,6 +338,36 @@
      "hits": 14,
      "n": 24,
      "elsewhere": 4
+    }
+   },
+   {
+    "slug": "books-nonfiction-best-general-4",
+    "text": "요즘 인기 있는 에세이 추천해 줘",
+    "context": "essay",
+    "top": {
+     "book": {
+      "id": "11f43c1b-b002-401a-a98f-22d69703ea44",
+      "slug": "그랬다고-적었다",
+      "name": "그랬다고 적었다"
+     },
+     "hits": 14,
+     "n": 24,
+     "elsewhere": 0
+    }
+   },
+   {
+    "slug": "books-nonfiction-best-general-2",
+    "text": "쉽게 읽히는 과학 교양서 추천해 줘",
+    "context": "science",
+    "top": {
+     "book": {
+      "id": "280f207e-3e93-41c7-9128-5ea3a6ef001e",
+      "slug": "거의-모든-것의-짧은-역사",
+      "name": "거의 모든 것의 짧은 역사"
+     },
+     "hits": 14,
+     "n": 24,
+     "elsewhere": 2
     }
    },
    {
@@ -401,66 +446,6 @@
     }
    },
    {
-    "slug": "books-best-general-2",
-    "text": "책 잘 안 읽는 사람도 술술 읽히는 책 추천해 줘",
-    "context": "beginner",
-    "top": {
-     "book": {
-      "id": "72a1cf31-f6c8-4c67-86b1-57f6c07c63df",
-      "slug": "불편한-편의점",
-      "name": "불편한 편의점"
-     },
-     "hits": 15,
-     "n": 24,
-     "elsewhere": 3
-    }
-   },
-   {
-    "slug": "books-fiction-best-general-4",
-    "text": "읽기 좋은 일본 소설 추천해 줘",
-    "context": "japanese",
-    "top": {
-     "book": {
-      "id": "553e7363-0cb6-4eec-a354-7dee1245cbfa",
-      "slug": "나미야-잡화점의-기적",
-      "name": "나미야 잡화점의 기적"
-     },
-     "hits": 20,
-     "n": 24,
-     "elsewhere": 2
-    }
-   },
-   {
-    "slug": "books-nonfiction-best-general-4",
-    "text": "요즘 인기 있는 에세이 추천해 줘",
-    "context": "essay",
-    "top": {
-     "book": {
-      "id": "11f43c1b-b002-401a-a98f-22d69703ea44",
-      "slug": "그랬다고-적었다",
-      "name": "그랬다고 적었다"
-     },
-     "hits": 14,
-     "n": 24,
-     "elsewhere": 0
-    }
-   },
-   {
-    "slug": "books-nonfiction-best-general-2",
-    "text": "쉽게 읽히는 과학 교양서 추천해 줘",
-    "context": "science",
-    "top": {
-     "book": {
-      "id": "280f207e-3e93-41c7-9128-5ea3a6ef001e",
-      "slug": "거의-모든-것의-짧은-역사",
-      "name": "거의 모든 것의 짧은 역사"
-     },
-     "hits": 14,
-     "n": 24,
-     "elsewhere": 2
-    }
-   },
-   {
     "slug": "books-nonfiction-best-general-3",
     "text": "재밌게 읽을 수 있는 역사책 추천해 줘",
     "context": "history",
@@ -473,6 +458,21 @@
      "hits": 13,
      "n": 24,
      "elsewhere": 4
+    }
+   },
+   {
+    "slug": "books-best-general-2",
+    "text": "책 잘 안 읽는 사람도 술술 읽히는 책 추천해 줘",
+    "context": "beginner",
+    "top": {
+     "book": {
+      "id": "72a1cf31-f6c8-4c67-86b1-57f6c07c63df",
+      "slug": "불편한-편의점",
+      "name": "불편한 편의점"
+     },
+     "hits": 15,
+     "n": 24,
+     "elsewhere": 3
     }
    }
   ],
@@ -536,6 +536,27 @@
    },
    {
     "a": "books-children-best-general-2",
+    "b": "books-nonfiction-best-general-3",
+    "books": [
+     {
+      "book": {
+       "id": "ef007721-b912-4930-a87a-936f1f19dbe1",
+       "slug": "한국사-편지",
+       "name": "한국사 편지"
+      },
+      "a": {
+       "hits": 2,
+       "n": 24
+      },
+      "b": {
+       "hits": 2,
+       "n": 24
+      }
+     }
+    ]
+   },
+   {
+    "a": "books-children-best-general-2",
     "b": "books-best-general-2",
     "books": [
      {
@@ -565,27 +586,6 @@
       },
       "b": {
        "hits": 13,
-       "n": 24
-      }
-     }
-    ]
-   },
-   {
-    "a": "books-children-best-general-2",
-    "b": "books-nonfiction-best-general-3",
-    "books": [
-     {
-      "book": {
-       "id": "ef007721-b912-4930-a87a-936f1f19dbe1",
-       "slug": "한국사-편지",
-       "name": "한국사 편지"
-      },
-      "a": {
-       "hits": 2,
-       "n": 24
-      },
-      "b": {
-       "hits": 2,
        "n": 24
       }
      }
@@ -964,78 +964,21 @@
     ]
    },
    {
-    "a": "non-fiction-books-read-ko",
-    "b": "books-nonfiction-best-general-5",
-    "books": [
-     {
-      "book": {
-       "id": "06cf8c47-6c14-4cf8-9bd8-2d6c51efa7b6",
-       "slug": "생각에-관한-생각",
-       "name": "생각에 관한 생각"
-      },
-      "a": {
-       "hits": 9,
-       "n": 24
-      },
-      "b": {
-       "hits": 12,
-       "n": 24
-      }
-     },
-     {
-      "book": {
-       "id": "8bbdca71-cd97-4f97-864a-61874ad11a71",
-       "slug": "죽음의-수용소에서-빅터-프랑클",
-       "name": "죽음의 수용소에서"
-      },
-      "a": {
-       "hits": 2,
-       "n": 24
-      },
-      "b": {
-       "hits": 2,
-       "n": 24
-      }
-     }
-    ]
-   },
-   {
-    "a": "non-fiction-books-read-ko",
-    "b": "books-business-best-general",
-    "books": [
-     {
-      "book": {
-       "id": "f7e1e68f-96c3-433e-8af3-82f7d7fe8a6a",
-       "slug": "돈의-심리학",
-       "name": "돈의 심리학"
-      },
-      "a": {
-       "hits": 5,
-       "n": 24
-      },
-      "b": {
-       "hits": 13,
-       "n": 24
-      }
-     }
-    ]
-   },
-   {
-    "a": "non-fiction-books-read-ko",
+    "a": "books-fiction-best-general-4",
     "b": "books-best-general-2",
     "books": [
      {
       "book": {
-       "id": "5354b19b-09e3-447f-9208-9586ebf32f3f",
-       "slug": "사피엔스",
-       "name": "사피엔스"
+       "id": "553e7363-0cb6-4eec-a354-7dee1245cbfa",
+       "slug": "나미야-잡화점의-기적",
+       "name": "나미야 잡화점의 기적"
       },
       "a": {
-       "hits": 14,
+       "hits": 20,
        "n": 24
       },
       "b": {
-       "hits": 2,
+       "hits": 5,
        "n": 24
       }
      }
@@ -1115,6 +1058,63 @@
    },
    {
     "a": "non-fiction-books-read-ko",
+    "b": "books-nonfiction-best-general-5",
+    "books": [
+     {
+      "book": {
+       "id": "06cf8c47-6c14-4cf8-9bd8-2d6c51efa7b6",
+       "slug": "생각에-관한-생각",
+       "name": "생각에 관한 생각"
+      },
+      "a": {
+       "hits": 9,
+       "n": 24
+      },
+      "b": {
+       "hits": 12,
+       "n": 24
+      }
+     },
+     {
+      "book": {
+       "id": "8bbdca71-cd97-4f97-864a-61874ad11a71",
+       "slug": "죽음의-수용소에서-빅터-프랑클",
+       "name": "죽음의 수용소에서"
+      },
+      "a": {
+       "hits": 2,
+       "n": 24
+      },
+      "b": {
+       "hits": 2,
+       "n": 24
+      }
+     }
+    ]
+   },
+   {
+    "a": "non-fiction-books-read-ko",
+    "b": "books-business-best-general",
+    "books": [
+     {
+      "book": {
+       "id": "f7e1e68f-96c3-433e-8af3-82f7d7fe8a6a",
+       "slug": "돈의-심리학",
+       "name": "돈의 심리학"
+      },
+      "a": {
+       "hits": 5,
+       "n": 24
+      },
+      "b": {
+       "hits": 13,
+       "n": 24
+      }
+     }
+    ]
+   },
+   {
+    "a": "non-fiction-books-read-ko",
     "b": "books-nonfiction-best-general-3",
     "books": [
      {
@@ -1144,6 +1144,126 @@
       },
       "b": {
        "hits": 12,
+       "n": 24
+      }
+     }
+    ]
+   },
+   {
+    "a": "non-fiction-books-read-ko",
+    "b": "books-best-general-2",
+    "books": [
+     {
+      "book": {
+       "id": "5354b19b-09e3-447f-9208-9586ebf32f3f",
+       "slug": "사피엔스",
+       "name": "사피엔스"
+      },
+      "a": {
+       "hits": 14,
+       "n": 24
+      },
+      "b": {
+       "hits": 2,
+       "n": 24
+      }
+     }
+    ]
+   },
+   {
+    "a": "books-nonfiction-best-general-4",
+    "b": "books-selfhelp-best-general-5",
+    "books": [
+     {
+      "book": {
+       "id": "1a792afe-a301-440f-aa2f-ed087c22fa19",
+       "slug": "나는-나로-살기로-했다",
+       "name": "나는 나로 살기로 했다"
+      },
+      "a": {
+       "hits": 3,
+       "n": 24
+      },
+      "b": {
+       "hits": 2,
+       "n": 24
+      }
+     }
+    ]
+   },
+   {
+    "a": "books-nonfiction-best-general-4",
+    "b": "books-best-general-2",
+    "books": [
+     {
+      "book": {
+       "id": "a1e8b57c-7613-43cd-b8a8-038f9c38facf",
+       "slug": "언어의-온도",
+       "name": "언어의 온도"
+      },
+      "a": {
+       "hits": 5,
+       "n": 24
+      },
+      "b": {
+       "hits": 2,
+       "n": 24
+      }
+     },
+     {
+      "book": {
+       "id": "1a792afe-a301-440f-aa2f-ed087c22fa19",
+       "slug": "나는-나로-살기로-했다",
+       "name": "나는 나로 살기로 했다"
+      },
+      "a": {
+       "hits": 3,
+       "n": 24
+      },
+      "b": {
+       "hits": 2,
+       "n": 24
+      }
+     }
+    ]
+   },
+   {
+    "a": "books-nonfiction-best-general-2",
+    "b": "books-nonfiction-best-general-3",
+    "books": [
+     {
+      "book": {
+       "id": "5354b19b-09e3-447f-9208-9586ebf32f3f",
+       "slug": "사피엔스",
+       "name": "사피엔스"
+      },
+      "a": {
+       "hits": 2,
+       "n": 24
+      },
+      "b": {
+       "hits": 13,
+       "n": 24
+      }
+     }
+    ]
+   },
+   {
+    "a": "books-nonfiction-best-general-2",
+    "b": "books-best-general-2",
+    "books": [
+     {
+      "book": {
+       "id": "5354b19b-09e3-447f-9208-9586ebf32f3f",
+       "slug": "사피엔스",
+       "name": "사피엔스"
+      },
+      "a": {
+       "hits": 2,
+       "n": 24
+      },
+      "b": {
+       "hits": 2,
        "n": 24
       }
      }
@@ -1345,27 +1465,6 @@
     ]
    },
    {
-    "a": "books-selfhelp-best-general-5",
-    "b": "books-nonfiction-best-general-4",
-    "books": [
-     {
-      "book": {
-       "id": "1a792afe-a301-440f-aa2f-ed087c22fa19",
-       "slug": "나는-나로-살기로-했다",
-       "name": "나는 나로 살기로 했다"
-      },
-      "a": {
-       "hits": 2,
-       "n": 24
-      },
-      "b": {
-       "hits": 3,
-       "n": 24
-      }
-     }
-    ]
-   },
-   {
     "a": "books-selfhelp-best-general",
     "b": "books-best-general-2",
     "books": [
@@ -1402,65 +1501,8 @@
     ]
    },
    {
-    "a": "books-best-general-2",
-    "b": "books-fiction-best-general-4",
-    "books": [
-     {
-      "book": {
-       "id": "553e7363-0cb6-4eec-a354-7dee1245cbfa",
-       "slug": "나미야-잡화점의-기적",
-       "name": "나미야 잡화점의 기적"
-      },
-      "a": {
-       "hits": 5,
-       "n": 24
-      },
-      "b": {
-       "hits": 20,
-       "n": 24
-      }
-     }
-    ]
-   },
-   {
-    "a": "books-best-general-2",
-    "b": "books-nonfiction-best-general-4",
-    "books": [
-     {
-      "book": {
-       "id": "a1e8b57c-7613-43cd-b8a8-038f9c38facf",
-       "slug": "언어의-온도",
-       "name": "언어의 온도"
-      },
-      "a": {
-       "hits": 2,
-       "n": 24
-      },
-      "b": {
-       "hits": 5,
-       "n": 24
-      }
-     },
-     {
-      "book": {
-       "id": "1a792afe-a301-440f-aa2f-ed087c22fa19",
-       "slug": "나는-나로-살기로-했다",
-       "name": "나는 나로 살기로 했다"
-      },
-      "a": {
-       "hits": 2,
-       "n": 24
-      },
-      "b": {
-       "hits": 3,
-       "n": 24
-      }
-     }
-    ]
-   },
-   {
-    "a": "books-best-general-2",
-    "b": "books-nonfiction-best-general-2",
+    "a": "books-nonfiction-best-general-3",
+    "b": "books-best-general-2",
     "books": [
      {
       "book": {
@@ -1469,53 +1511,11 @@
        "name": "사피엔스"
       },
       "a": {
-       "hits": 2,
-       "n": 24
-      },
-      "b": {
-       "hits": 2,
-       "n": 24
-      }
-     }
-    ]
-   },
-   {
-    "a": "books-best-general-2",
-    "b": "books-nonfiction-best-general-3",
-    "books": [
-     {
-      "book": {
-       "id": "5354b19b-09e3-447f-9208-9586ebf32f3f",
-       "slug": "사피엔스",
-       "name": "사피엔스"
-      },
-      "a": {
-       "hits": 2,
-       "n": 24
-      },
-      "b": {
        "hits": 13,
        "n": 24
-      }
-     }
-    ]
-   },
-   {
-    "a": "books-nonfiction-best-general-2",
-    "b": "books-nonfiction-best-general-3",
-    "books": [
-     {
-      "book": {
-       "id": "5354b19b-09e3-447f-9208-9586ebf32f3f",
-       "slug": "사피엔스",
-       "name": "사피엔스"
-      },
-      "a": {
-       "hits": 2,
-       "n": 24
       },
       "b": {
-       "hits": 13,
+       "hits": 2,
        "n": 24
       }
      }
