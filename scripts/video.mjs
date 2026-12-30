@@ -1,24 +1,21 @@
-// 실제 앱을 조작하며 화면을 녹화한다. 무음, 자막, 약 1분 10초. 실측 판이 없으면 '내부 리허설' 파일로 따로 만든다.
+// 실제 앱을 조작하며 화면을 녹화한다. 자막과 효과음, 약 1분. 효과음은 앱의 코 고는 소리와 같은 식으로 만든다.
 import fs from 'node:fs'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { chromium } from '@playwright/test'
 import { serve } from './lib/app.mjs'
-import { allWays, dailyWays, factsOf, nameOf, wayBetween } from '../src/core/way.mjs'
-import { at, readJson, target } from './lib/util.mjs'
+import { at, readJson } from './lib/util.mjs'
 
-const t = target(), index = readJson(path.join(t.dataDir, 'index.json')), edition = readJson(path.join(t.dataDir, 'editions', `${index.editions[0]}.json`))
-const atlas = edition.atlas, has = s => atlas.readers.some(r => r.slug === s)
-const A = 'books-romance-best-general', B = 'leadership-books-ko', known = has(A) && has(B) ? wayBetween(atlas, A, B) : null
-const way = known?.stones.length === 2 ? known : dailyWays(atlas).find(w => w.stones.length === 2) ?? dailyWays(atlas)[0], from = way.readers[0].slug, to = way.readers.at(-1).slug
+const edition = readJson(at(`data/editions/${readJson(at('data/index.json')).editions[0]}.json`)), book = edition.books.find(b => b.name === '사피엔스') ?? edition.books[0], url = `/book/${encodeURIComponent(book.slug)}`
 const ffmpeg = [process.env.FFMPEG_PATH, 'ffmpeg'].find(f => f && spawnSync(f, ['-version']).status === 0)
-const out = at('demo'), tmp = at('.cache/video'), name = t.real ? 'malbakkum-demo' : 'rehearsal-not-for-submission'
+if (!ffmpeg) { console.log('영상을 만들려면 ffmpeg가 필요합니다.'); process.exit(3) }
+const out = at('demo'), tmp = at('.cache/video'), name = 'malbakkum-demo', num = n => n.toLocaleString('ko-KR')
 fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true }); fs.mkdirSync(out, { recursive: true })
 
 const app = await serve(), browser = await chromium.launch()
-const context = await browser.newContext({ baseURL: app.url, viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5, locale: 'ko-KR', permissions: ['clipboard-read', 'clipboard-write'], ...(ffmpeg ? {} : { recordVideo: { dir: tmp, size: { width: 1280, height: 720 } } }) })
+const context = await browser.newContext({ baseURL: app.url, viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5, locale: 'ko-KR', permissions: ['clipboard-read', 'clipboard-write'] })
 const page = await context.newPage()
-await page.addInitScript(() => addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '#cap{position:fixed;inset:auto 0 0;z-index:9;pointer-events:none;margin:0;border:0;width:100%;max-width:none;box-sizing:border-box;padding:16px 40px;background:#1D2128;color:#F5F7F7;font:600 24px/1.5 "IBM Plex Sans KR",sans-serif;text-align:center}#cap:empty{display:none}html{scrollbar-width:none;scroll-padding-top:12px}body{padding-bottom:120px}#cur{position:fixed;inset:auto;left:0;top:0;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none;width:30px;height:38px;transition:transform .38s cubic-bezier(.3,.7,.3,1)}#cur i{position:absolute;left:-19px;top:-19px;width:42px;height:42px;border:4px solid #B4233C;border-radius:50%;opacity:0}#cur.on i{animation:tap .45s ease-out}@keyframes tap{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.3)}}'; document.head.append(s) }))
+await page.addInitScript(() => addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = '#cap{position:fixed;inset:auto 0 0;z-index:9;pointer-events:none;margin:0;border:0;width:100%;max-width:none;box-sizing:border-box;padding:16px 40px;background:#FFD35C;color:#17151F;font:600 24px/1.5 "IBM Plex Sans KR",sans-serif;text-align:center}#cap:empty{display:none}html{scrollbar-width:none;scroll-padding-top:12px}body{padding-bottom:120px}[data-stage] h1{font-size:44px!important}#cur{position:fixed;inset:auto;left:0;top:0;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none;width:30px;height:38px;transition:transform .38s cubic-bezier(.3,.7,.3,1)}#cur i{position:absolute;left:-19px;top:-19px;width:42px;height:42px;border:4px solid #FF6A3D;border-radius:50%;opacity:0}#cur.on i{animation:tap .45s ease-out}@keyframes tap{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(1.3)}}'; document.head.append(s) }))
 
 const frames = []; let live = false, base = 0, total = 0
 let timer = null, busy = false
@@ -27,7 +24,6 @@ const roll = () => { live = true; base = Date.now(); timer = setInterval(async (
 /** 찍던 화면이 끝난 뒤에 자른다. 안 그러면 페이지를 옮길 때 녹화가 멈춘다. */
 const cut = async () => { live = false; clearInterval(timer); total += (Date.now() - base) / 1000; while (busy) await page.waitForTimeout(20) }
 const clock = () => total + (live ? (Date.now() - base) / 1000 : 0)
-const until = async s => { const left = s - clock(); if (left > 0) await page.waitForTimeout(left * 1000) }
 /** 자막은 팝오버로 띄워 전체 화면 대화상자 위에도 보인다. */
 const say = text => page.evaluate(v => { document.getElementById('cap')?.remove(); const c = Object.assign(document.createElement('div'), { id: 'cap', textContent: v }); c.popover = 'manual'; c.setAttribute('aria-hidden', 'true'); (document.querySelector('dialog[open]') ?? document.body).append(c); if (v) c.showPopover() }, text)
 /** 화면에 커서를 그린다. 실제로 누르는 위치를 따라가고, 누를 때 원이 퍼진다. */
@@ -49,59 +45,31 @@ const tap = async l => {
   await page.evaluate(() => { const c = document.getElementById('cur'); c.classList.remove('on'); void c.offsetWidth; c.classList.add('on') })
   await page.waitForTimeout(140); await l.click(); await cursor().catch(() => {})
 }
-const btn = n => page.getByRole('button', { name: n })
-const site = (readJson(at('package.json')).homepage ?? '말바꿈').replace('https://', '')
-const credit = t.real ? 'GenRank.com API' : '가상 자료(실측 아님)'
+const btn = n => page.getByRole('button', { name: n }), events = []
+/** 잠든 사람이 늘면 코 고는 소리, 줄면 깨는 소리 */
+await page.exposeFunction('__ev', (type, n) => { if (live) events.push({ t: clock(), type, n }) })
+await page.addInitScript(`window.webkitSpeechRecognition = window.SpeechRecognition = class extends EventTarget { static async available() { return 'available' } start() { window.__rec = this } stop() {} abort() {} }; addEventListener('DOMContentLoaded', () => { const e = document.querySelector('[data-stage]'); if (!e) return; let was = +e.dataset.asleep; new MutationObserver(() => { const n = +e.dataset.asleep; if (n !== was) window.__ev(n > was ? 'snore' : 'ding', Math.abs(n - was)); was = n }).observe(e, { attributes: true, attributeFilter: ['data-asleep'] }) })`)
+const open = async u => { await page.goto(u); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(500) }, wait = ms => page.waitForTimeout(ms), up = () => page.evaluate(() => scrollTo({ top: 0, behavior: 'smooth' }))
+const swap = async (tab, word) => { await tap(page.locator('[data-stale]').first()); await wait(900); if (tab) { await tap(page.getByRole('tab', { name: tab })); await wait(500) } await tap(page.locator(`[data-spark="${word}"]`)); await up(); await wait(1700) }
 
 try {
-  const url = (x, y) => `/way/${encodeURIComponent(x)}/${encodeURIComponent(y)}`, stage = page.locator('ol[data-count]'), box = i => page.locator(`[data-person="${i}"] textarea`)
-  const top = l => l.evaluate(e => scrollTo({ top: e.getBoundingClientRect().top + scrollY - 16, behavior: 'smooth' }))
-  const mid = way.readers[1].slug, F = nameOf(way.readers[0]), T = nameOf(way.readers.at(-1))
-  // 첫 장면: 가장 먼 두 독자
-  const long = allWays(atlas).flatMap(w => (w.way && w.way.stones.length < 4 ? [w.way] : [])).sort((x, y) => y.stones.length - x.stones.length || Number(y.stones[0].book.name === '어린 왕자') - Number(x.stones[0].book.name === '어린 왕자'))[0], lead = long.stones.length > 2 ? 5 : 0
-  if (lead) { await page.goto(url(long.readers[0].slug, long.readers.at(-1).slug)); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(400); await say(`${nameOf(long.readers[0])}에서 ${nameOf(long.readers.at(-1))}까지, ${long.stones.map(s => `『${s.book.name}』`).join(' ')}`); await page.waitForTimeout(300); roll(); await until(lead); await cut() }
-  // 마지막 사람을 바꾸면 길이 다시 놓인다
-  await page.goto(url(from, way.readers.length > 2 ? mid : to)); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(500); await say(`${F}만 읽는 사람에게, ${T}까지 권할 수 있을까요?`); await page.waitForTimeout(300)
-  roll(); await until(lead + 2); await tap(page.locator('[data-end="1"]')); await page.keyboard.press('Escape'); await page.locator('[data-end="1"]').selectOption(to); await until(lead + 5.5)
-  // 데이터
-  await say(`${credit}: 두 질문에 두 번 이상 함께 나온 책은 없지만, 한 사람을 거치면 이어집니다`); await top(stage); await until(lead + 11)
-  // 쓰기
-  await say('첫마디는 빌려 드립니다. 낱말 하나를 누르면 다음 사람에게 할 말이 됩니다'); await page.waitForTimeout(1600)
-  const word = i => page.locator(`[data-person="${i}"] [data-take]`); let last = ''
-  for (let i = 0; i < way.readers.length - 1; i++) { const w = word(i).nth(i ? 1 : 0); last = await w.getAttribute('data-take'); await tap(w); await page.waitForTimeout(1900) }
-  await say('마지막 한마디는 내 말로 고쳐 봅니다'); const end = way.readers.length - 1; await tap(page.locator(`[data-person="${end}"] [data-edit]`)); await box(end).fill(''); await box(end).pressSequentially(`‘${last}’라는 말, 회의에서 먼저 꺼내 보세요.`, { delay: 60 })
-  await say('이어받은 말은 책등에 꽂힙니다'); await page.waitForTimeout(2600)
-  // 접기
-  await say('가운데를 접으면, 첫마디와 끝마디가 마주 봅니다'); await tap(btn(/가운데를 접어/)); await page.waitForTimeout(3600)
-  await say('결과에 맞는 지금 할 일을 하나만 알려 줍니다'); await page.locator('[data-todo]').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'smooth' })); await page.waitForTimeout(1800)
-  await tap(btn('한 장으로 남기기')); await page.locator('[data-card] img').waitFor(); await say('내일 모임에서 볼 한 장. 그림과 대본으로 가져갑니다'); await page.locator('[data-card]').evaluate(e => e.scrollIntoView({ block: 'start', behavior: 'smooth' })); await page.waitForTimeout(3600); await cut()
-  // 접어서 넘기기
-  if (way.readers.length > 2) {
-    await page.goto(`/relay#from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`); await page.evaluate(() => document.fonts.ready); await say('여럿이면 접어서 넘깁니다. 다음 사람은 말 하나만 봅니다'); await page.waitForTimeout(400); roll()
-    const area = page.locator('textarea'); await tap(area); await area.pressSequentially('답장을 썼다 지운 밤, 어디로 걸어가 봤나요?', { delay: 35 }); await tap(page.locator('[data-word="답장을"]')); await tap(btn('접어서 옆 사람에게 폰 건네기')); await page.waitForTimeout(900)
-    await tap(btn('받았어요')); await say('앞 문장은 접혀 있고, 넘어온 말은 ‘답장을’ 하나뿐입니다 (기능 시연)'); await page.waitForTimeout(1500)
-    await tap(area); await area.pressSequentially('답장을 기다리는 사람에게 먼저 물어보세요.', { delay: 35 }); await tap(page.locator('[data-word="먼저"]')); await tap(btn('접어서 옆 사람에게 폰 건네기')); await page.waitForTimeout(500); await tap(btn('받았어요'))
-    await say('세 번째 사람에게는 ‘먼저’만 보입니다 (기능 시연)'); await tap(area); await area.pressSequentially('먼저 묻는 팀장이 회의를 바꿉니다.', { delay: 35 }); await tap(btn('다 썼어요, 펼치러 가기')); await say('끝까지 가서 다 같이 펼칩니다'); await page.waitForTimeout(500); await tap(btn('펼쳐 보기')); await page.waitForTimeout(3600); await cut()
-  }
-  // 못 건넌 책
-  const f = factsOf(atlas), lost = f.stuck[0]?.top
-  if (lost) { await page.goto('/findings'); await page.evaluate(() => document.fonts.ready); await say(`${lost.n}번 중 ${lost.hits}번 나온 『${lost.book.name}』, 나머지 질문 ${atlas.asked - 1}개에서는 0번`); await page.waitForTimeout(400); roll(); await page.waitForTimeout(1200); await top(page.locator('#stuck')); await page.waitForTimeout(3000); await cut() }
-  // 다시 올 이유
-  await page.goto('/'); await page.evaluate(() => document.fonts.ready); await page.evaluate(() => document.getElementById('shelf').scrollIntoView({ behavior: 'instant' })); await say('건넌 책은 내 책장에 꽂히고, 자정마다 새로운 두 사람이 옵니다'); await page.waitForTimeout(900); roll(); await page.waitForTimeout(3800); await cut()
-  await page.goto(url(from, to)); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(500); await say(`당신은 누구에게서 누구에게로 건너가 볼까요?  ${site}`); roll(); await page.waitForTimeout(4500); await cut()
+  await open(url); await say('AI가 써 준 대로 『사피엔스』를 소개해 보겠습니다'); roll(); await page.evaluate(() => document.querySelector('[data-play]').click()); await wait(6800)
+  await say('관객 한 명은 이 책을 추천한 실제 AI의 답 한 편. 자기가 한 말을 들으면 잡니다'); await wait(1500); await tap(page.locator('[data-seat="7"] svg')); await wait(3200)
+  const top = book.words[0]; await say(`AI의 소개 ${book.n}편 중 ${top.t}편에 나온 말, ‘${top.s}’. 정말 있었던 일로 바꿔 봅니다`); await swap('', '지하철')
+  await say(`AI는 책을 ${num(edition.intros)}번 소개하면서 “울었다”고 한 적이 ${edition.never['울었다']}번입니다`); await swap('어디서 멈췄나요?', '울었다')
+  await say('읽은 사람만 할 수 있는 말을 하자, 객석이 깨어납니다'); await swap('누가 떠올랐나요?', '우리 할머니'); while (await page.locator('[data-stale]').count()) await swap('읽고 뭘 했나요?', '사과'); await wait(900)
+  await say('소리 내어 말하면 객석이 바로 반응합니다 (시험용 받아쓰기로 시연)'); await tap(btn('소리 내어 말해 보기')); await wait(700); const talk = ['저는 이 책을', '저는 이 책을 지하철에서', '저는 이 책을 지하철에서 펼쳤습니다', '저는 이 책을 지하철에서 펼쳤습니다 거대한 역사', '저는 이 책을 지하철에서 펼쳤습니다 거대한 역사 인류의 흐름을']
+  for (const t of talk) { await page.evaluate(v => window.__rec.onresult({ results: [Object.assign([{ transcript: v }], { isFinal: true })] }), t); await wait(850) } await wait(900); await tap(btn('다 말했습니다')); await wait(1800)
+  await say('시작 10분 전에 대본이 뜨도록 캘린더에 넣습니다'); await page.locator('[data-bring]').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'smooth' })); await wait(900); await tap(btn('캘린더에 넣기')); await wait(1700); await cut()
+  await open('/never'); await say('읽은 질문과 답은 모두 GenRank.com의 실제 측정 자료입니다'); roll(); await wait(3600); await page.evaluate(() => scrollTo({ top: 620, behavior: 'smooth' })); await wait(3000); await cut()
+  await open('/'); await say('내일 책을 소개하나요?  malbakkum.vercel.app'); roll(); await wait(4200); await cut()
 } finally { await context.close(); await browser.close(); app.stop() }
 
-const gap = ffmpeg ? Math.max(...frames.map((x, i) => (frames[i + 1]?.t ?? total) - x.t)) : 0
-if (gap > 2) { console.error(`녹화가 ${gap.toFixed(1)}초 멈췄습니다. 영상을 만들지 않았습니다. 다시 실행하세요.`); process.exit(1) }
-if (ffmpeg) {
-  const list = frames.map((x, i) => `file '${x.f.replaceAll('\\', '/')}'\nduration ${Math.max(.02, (frames[i + 1]?.t ?? total) - x.t).toFixed(3)}`).join('\n') + `\nfile '${frames.at(-1).f.replaceAll('\\', '/')}'\n`
-  fs.writeFileSync(path.join(tmp, 'list.txt'), list)
-  const file = path.join(out, `${name}.mp4`)
-  const r = spawnSync(ffmpeg, ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'list.txt'), '-vf', 'fps=30,scale=1920:1080,format=yuv420p', '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-t', total.toFixed(2), '-movflags', '+faststart', file], { stdio: 'inherit' })
-  if (r.status) process.exit(1)
-  fs.rmSync(tmp, { recursive: true, force: true })
-  console.log(`영상: demo/${name}.mp4 (${total.toFixed(0)}초, 화면 ${frames.length}장)`)
-} else {
-  const webm = fs.readdirSync(tmp).find(f => f.endsWith('.webm')); fs.copyFileSync(path.join(tmp, webm), path.join(out, `${name}.webm`))
-  console.log(`ffmpeg가 없어 WebM으로 남겼습니다: demo/${name}.webm\nMP4로 바꾸려면 ffmpeg를 설치하고 npm run video를 다시 실행하세요.`)
-}
+const gap = Math.max(...frames.map((x, i) => (frames[i + 1]?.t ?? total) - x.t)); if (gap > 2) { console.error(`녹화가 ${gap.toFixed(1)}초 멈췄습니다. 다시 실행하세요.`); process.exit(1) }
+// 효과음
+const hz = 44100, pcm = new Float32Array(Math.ceil(total * hz) + hz), add = (at, len, f) => { const s = Math.floor(at * hz); for (let i = 0; i < len * hz && s + i < pcm.length; i++) pcm[s + i] += f(i / hz) }
+let low = 0; for (const { t, type, n } of events) if (type === 'snore') { const g = Math.min(1, .35 + n / 14); add(t, 1.1, x => { low += (Math.random() * 2 - 1 - low) * (.035 + .03 * x); return low * 2.6 * g * Math.sin(Math.PI * x / 1.1) ** 2 * (.55 + .45 * Math.sin(2 * Math.PI * 27 * x)) }) } else for (const [k, f] of [660, 990].entries()) add(t + k * .08, .4, x => .13 * Math.exp(-x * 9) * Math.sin(2 * Math.PI * f * x))
+const wav = Buffer.alloc(44 + pcm.length * 2); wav.write('RIFF', 0); wav.writeUInt32LE(36 + pcm.length * 2, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(hz, 24); wav.writeUInt32LE(hz * 2, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(pcm.length * 2, 40); pcm.forEach((v, i) => wav.writeInt16LE(Math.round(Math.max(-1, Math.min(1, v)) * 30000), 44 + i * 2)); fs.writeFileSync(path.join(tmp, 'a.wav'), wav)
+fs.writeFileSync(path.join(tmp, 'list.txt'), frames.map((x, i) => `file '${x.f.replaceAll('\\', '/')}'\nduration ${Math.max(.02, (frames[i + 1]?.t ?? total) - x.t).toFixed(3)}`).join('\n') + `\nfile '${frames.at(-1).f.replaceAll('\\', '/')}'\n`)
+const r = spawnSync(ffmpeg, ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'list.txt'), '-i', path.join(tmp, 'a.wav'), '-vf', 'fps=30,scale=1920:1080,format=yuv420p', '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-c:a', 'aac', '-b:a', '128k', '-t', total.toFixed(2), '-movflags', '+faststart', path.join(out, `${name}.mp4`)], { stdio: 'inherit' }); if (r.status) process.exit(1)
+fs.rmSync(tmp, { recursive: true, force: true }); console.log(`영상: demo/${name}.mp4 (${total.toFixed(0)}초, 화면 ${frames.length}장, 효과음 ${events.length}번)`)

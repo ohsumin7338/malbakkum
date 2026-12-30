@@ -1,34 +1,20 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { PairList, Source } from '@/components/bits'
-import { contextByKey } from '@/core/contexts.mjs'
-import { decode, isNew, pairsOfQuestion, questionSlugs } from '@/lib/data'
-import { genrank, questionPath } from '@/lib/site'
-
+import { BookLink, Source } from '@/components/bits'
+import { decode, latest } from '@/lib/data'
+import { genrank, num, questionPath } from '@/lib/site'
+export const revalidate = 86400
+const get = (slug: string) => { const e = latest(), q = e?.questions.findIndex(x => x.slug === slug) ?? -1; return e && q >= 0 ? { e, q, x: e.questions[q], books: e.books.map(b => ({ b, seats: b.seats.filter(s => s.q === q).length })).filter(r => r.seats).sort((a, c) => c.seats - a.seats) } : null }
+export const generateStaticParams = () => (latest()?.questions ?? []).filter(q => get(q.slug)?.books.length).map(q => ({ slug: q.slug }))
 type P = { params: Promise<{ slug: string }> }
-export const dynamicParams = false
-export const generateStaticParams = () => questionSlugs().map(slug => ({ slug }))
-const load = (slug: string) => { const items = pairsOfQuestion(slug); return items.length ? { items, side: items[0].pair.a.slug === slug ? items[0].pair.a : items[0].pair.b } : null }
-export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const slug = decode((await params).slug), f = load(slug)
-  if (!f) return {}
-  const title = `“${f.side.text}”라고 묻는 독자에게 말 걸기`
-  const books = [...new Set(f.items.map(i => i.pair.book.name))].slice(0, 3).join(', ')
-  const description = `이 질문에 나온 책(${books})을 다른 독자에게도 소개하며 첫 문장을 비교합니다.`
-  return { title, description, alternates: { canonical: questionPath(slug) }, openGraph: { title, description, url: questionPath(slug) } }
-}
+export async function generateMetadata({ params }: P): Promise<Metadata> { const g = get(decode((await params).slug)); if (!g) return { title: '없는 질문', robots: { index: false } }; const title = `“${g.x.text}” 답에 나온 책`, description = `AI에게 “${g.x.text}”라고 물은 답 ${g.x.answers}편에서 온 관객입니다. ${g.books.slice(0, 3).map(r => `『${r.b.name}』`).join(', ')} 객석에 앉아 있습니다.`; return { title, description, alternates: { canonical: questionPath(g.x.slug) }, openGraph: { title, description, url: questionPath(g.x.slug) } } }
 export default async function Question({ params }: P) {
-  const slug = decode((await params).slug), f = load(slug)
-  if (!f) notFound()
-  const { opener, label } = contextByKey(f.side.context), e = f.items[0].edition
+  const g = get(decode((await params).slug)); if (!g || !g.books.length) notFound()
   return (
     <main id="main" className="wrap page">
-      <div>
-        <h1>{f.side.text}</h1>
-        <p className="lead">말바꿈은 이 질문을 {label}의 질문으로 읽었습니다.{opener && <> 이렇게 시작해 볼 수 있습니다. “{opener}” (직접 쓴 예문)</>}</p>
-        <div style={{ marginTop: 12 }}><Source edition={e} />{!e.synthetic && <p className="note"><a href={genrank.question(slug)}>GenRank.com에서 질문 원문과 답변 보기</a></p>}</div>
-      </div>
-      <section aria-labelledby="play"><h2 id="play" style={{ marginBottom: 16 }}>이 독자와 다른 독자를 비교하는 문제</h2><PairList items={f.items} fresh={isNew} /></section>
+      <div><h1>“{g.x.text}”라고 물었더니</h1><p className="lead">AI의 답 {num(g.x.answers)}편이 이 책들을 소개했고, 그 답들이 관객이 되어 앉아 있습니다. <a href={genrank.question(g.x.slug)}>GenRank.com에서 이 질문의 답 원문 보기</a></p></div>
+      <ul className="list">{g.books.map(({ b, seats }) => <li key={b.slug}><h3><BookLink slug={b.slug} name={b.name} /></h3><span className="n">{seats}자리</span><p>많이 한 말: {b.words.slice(0, 5).map(w => w.f).join(', ')}</p></li>)}</ul>
+      <Source e={g.e} />
     </main>
   )
 }

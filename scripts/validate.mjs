@@ -8,7 +8,6 @@ let bad = 0
 for (const w of index.editions) {
   const e = readJson(at(`data/editions/${w}.json`))
   const problems = checkEdition(e)
-  if (e?.synthetic) problems.push('가상 자료가 data/에 들어 있습니다')
   if (e && e.edition !== w) problems.push('파일 이름과 판이 다릅니다')
   problems.forEach(p => console.log(`  ${w}: ${p}`)); bad += problems.length
 }

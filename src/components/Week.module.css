@@ -1,6 +1,5 @@
-.week { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(132px, 1fr); gap: 6px; overflow-x: auto; margin-bottom: 12px; padding: 3px; }
-.week a { display: grid; grid-template-rows: auto 1fr 1fr auto; text-decoration: none; }
-.week b { font: 600 .875rem var(--sans); color: var(--soft); padding-bottom: 6px; } .week li:first-child b { color: var(--red); }
-.week span { display: flex; align-items: center; min-height: 58px; padding: 8px 14px; font: 600 1.0625rem/1.35 var(--serif); letter-spacing: -.03em; } .week span:first-of-type { clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 7px 100%); } .week span:last-of-type { clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 100%, 0 100%); }
-.week a:hover span { text-decoration: underline; text-underline-offset: 4px; }
-.week em { font: 600 .8125rem var(--sans); padding-top: 6px; }
+.week { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .week li:first-child { grid-column: 1 / -1; }
+.week a { display: grid; grid-template-rows: 96px auto; height: 100%; border-radius: 18px; background: var(--floor); text-decoration: none; overflow: hidden; } .week a:hover { background: #2C2740; }
+.week svg { height: 108px; justify-self: center; align-self: start; margin-top: 6px; } .week span { position: relative; padding: 10px 14px 14px; background: #37314B; line-height: 1.4; } .week b { display: block; font: 400 1.0625rem var(--show); color: var(--lamp); }
+.week li:first-child a { background: var(--lamp); } .week li:first-child span { background: var(--paper); color: var(--ink); } .week li:first-child b { color: var(--seat); }
+@media (min-width: 800px) { .week { grid-template-columns: repeat(7, 1fr); } .week li:first-child { grid-column: auto; } }

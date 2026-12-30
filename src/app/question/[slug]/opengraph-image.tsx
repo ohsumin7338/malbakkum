@@ -1,8 +1,5 @@
-import { decode, pairsOfQuestion, questionSlugs } from '@/lib/data'
-import { card, footOf, size as s } from '@/lib/og'
-export const size = s, contentType = 'image/png', alt = '독서 질문과 연습할 책'
-export const generateStaticParams = () => questionSlugs().map(slug => ({ slug }))
-export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
-  const slug = decode((await params).slug), items = pairsOfQuestion(slug), { pair: p, edition } = items[0]
-  return card({ title: (p.a.slug === slug ? p.a : p.b).text, lines: [...new Set(items.map(i => i.pair.book.name))].slice(0, 2).map((n, i) => [String(i + 1), n]), foot: `이 독자에게 첫 문장을 써 보세요. ${footOf(edition)}` })
-}
+import { decode, latest } from '@/lib/data'
+import { contentType, poster, size } from '@/lib/og'
+export { contentType, size }
+export const alt = '한 질문의 답에서 온 관객들'
+export default async function Image({ params }: { params: Promise<{ slug: string }> }) { const s = decode((await params).slug), q = latest()?.questions.find(x => x.slug === s); return poster({ top: 'AI에게 이렇게 물었더니', title: q ? `“${q.text}”` : '없는 질문입니다', awake: [3, 8], foot: '출처 GenRank.com' }) }

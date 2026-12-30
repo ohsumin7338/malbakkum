@@ -1,3 +1,0 @@
-.promo { display: grid; gap: 28px; align-items: center; } .promo h2 { max-width: 14em; } .promo p { max-width: 50ch; margin: 12px 0 20px; }
-.promo li { padding: 22px 26px; font: 600 1.125rem/1.4 var(--serif); } .promo li:nth-child(odd) { clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 14px 100%); } .promo li:nth-child(even) { clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%); padding-block: 34px; font-size: 1.5rem; }
-@media (min-width: 800px) { .promo { grid-template-columns: 1fr 1fr; gap: 64px; } }

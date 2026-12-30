@@ -1,41 +1,39 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { PairList, Source } from '@/components/bits'
-import { Seats } from '@/components/Finding'
-import { leadOf } from '@/core/finding.mjs'
-import { bookSlugs, decode, isNew, pairsOfBook } from '@/lib/data'
-import { bookPath, genrank } from '@/lib/site'
+import { Source } from '@/components/bits'
+import Fresh from '@/components/Fresh'
+import Stage from '@/components/Stage'
+import { decode, findBook, forStage, latest, starter } from '@/lib/data'
+import { bookPath, genrank, questionPath } from '@/lib/site'
 
+export const revalidate = 86400
+export const generateStaticParams = () => (latest()?.books ?? []).map(b => ({ slug: b.slug }))
 type P = { params: Promise<{ slug: string }> }
-export const dynamicParams = false
-export const generateStaticParams = () => bookSlugs().map(slug => ({ slug }))
 export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const slug = decode((await params).slug), items = pairsOfBook(slug)
-  if (!items.length) return {}
-  const { pair: p } = items[0], title = `『${p.book.name}』, 누구에게 어떻게 소개할까`
-  const description = `『${p.book.name}』이 함께 나온 독서 질문으로 첫 문장을 바꿔 보는 연습입니다. “${p.a.text}”에는 ${p.a.hits}/${p.a.n}회, “${p.b.text}”에는 ${p.b.hits}/${p.b.n}회 언급됐습니다.`
-  return { title, description, alternates: { canonical: bookPath(slug) }, openGraph: { title, description, url: bookPath(slug) } }
+  const b = findBook(decode((await params).slug)); if (!b) return { title: '객석이 없는 책', robots: { index: false } }
+  const w = b.words.slice(0, 4).map(x => x.f), title = `『${b.name}』 소개, AI가 이미 한 말`, description = `AI가 『${b.name}』을 소개한 ${b.n}편에서 가장 많이 한 말은 ${w.join(', ')}입니다. 이 말을 내 이야기로 바꿔 객석을 깨우는 1분 책 소개 연습입니다.`
+  return { title, description, alternates: { canonical: bookPath(b.slug) }, openGraph: { title, description, url: bookPath(b.slug) } }
 }
-export default async function Book({ params }: P) {
-  const slug = decode((await params).slug), items = pairsOfBook(slug)
-  if (!items.length) notFound()
-  const { book } = items[0].pair, e = items[0].edition
-  const seen = new Map(items.filter(i => i.edition === e).flatMap(({ pair: p }) => [p.a, p.b]).map(s => [s.slug, s]))
+export default async function BookPage({ params }: P) {
+  const e = latest(), b = findBook(decode((await params).slug)); if (!e || !b) notFound()
+  const top = [...b.words].sort((x, y) => y.t - x.t).slice(0, 14), qs = [...new Set(b.seats.map(s => s.q))].map(q => ({ ...e.questions[q], seats: b.seats.filter(s => s.q === q).length }))
   return (
-    <main id="main" className="wrap page">
-      <div>
-        <h1>{book.name}</h1>
-        <p className="lead">{leadOf(items[0].pair)}. 같은 책이 서로 다른 질문의 답에 나왔습니다. 질문한 사람이 다르면 첫 문장도 달라져야 합니다.</p>
+    <main id="main">
+      <Stage book={forStage(b, e)} first={starter(b)} week={e.edition} intros={e.intros} never={e.never} />
+      <div className="wrap page">
+        <div style={{ marginTop: -8 }}><Source e={e} /><Fresh edition={e.edition} /></div>
+        <section aria-labelledby="said">
+          <h2 id="said">AI가 『{b.name}』 이야기를 할 때마다 나오는 말</h2>
+          <p style={{ margin: '8px 0 12px' }}>AI의 소개 {b.n}편에서 셌습니다. <a href={genrank.book(b.slug)}>GenRank.com에서 이 책 보기</a></p>
+          <ol className="bars">{top.map(w => <li key={w.s}><span style={{ width: `${w.t / b.n * 100}%` }} /><b>{w.f}</b><i>{b.n}편 중 {w.t}편</i></li>)}</ol>
+        </section>
+        <section aria-labelledby="from">
+          <h2 id="from" style={{ marginBottom: 8 }}>관객은 이런 질문에서 왔습니다</h2>
+          <ul className="list">{qs.map(q => <li key={q.slug}><h3><Link href={questionPath(q.slug)}>{q.text}</Link></h3><span className="n">{q.seats}자리</span><p><a href={genrank.question(q.slug)}>GenRank.com에서 AI의 답 원문 보기</a></p></li>)}</ul>
+        </section>
+        <p><Link className="btn lamp" href="/books">다른 책 고르기</Link></p>
       </div>
-      <section aria-labelledby="asked">
-        <h2 id="asked" style={{ marginBottom: 12 }}>이 책이 나온 질문</h2>
-        <ul className="pairs">{[...seen.values()].map(s => (
-          <li key={s.slug} style={{ gridTemplateColumns: '1fr auto' }}><span>{e.synthetic ? s.text : <a href={genrank.question(s.slug)}>{s.text}</a>}</span><span>{s.n}번 중 {s.hits}번 언급</span></li>
-        ))}</ul>
-        <div style={{ marginTop: 20 }}><Seats pair={items[0].pair} synthetic={e.synthetic} /></div>
-        <div style={{ marginTop: 12 }}><Source edition={e} />{!e.synthetic && <p className="note"><a href={genrank.book(book.slug)}>GenRank.com에서 이 책 보기</a></p>}</div>
-      </section>
-      <section aria-labelledby="play"><h2 id="play" style={{ marginBottom: 16 }}>이 책으로 연습하기</h2><PairList items={items} fresh={isNew} /></section>
     </main>
   )
 }

@@ -1,6 +1,5 @@
 import { build, node, serve } from './lib/app.mjs'
-import { at, target } from './lib/util.mjs'
-if (!target().real) (await import('./rehearsal-data.mjs')).writeRehearsal()
+import { at } from './lib/util.mjs'
 if (process.argv.includes('--build') && build()) process.exit(1)
 const app = await serve()
 let code = 1

@@ -7,7 +7,6 @@ export const NEXT = at('node_modules/next/dist/bin/next')
 export function appEnv(t = target()) {
   const e = { ...process.env, MALBAKKUM_DIST: t.distDir, NEXT_TELEMETRY_DISABLED: '1' }
   delete e.GENRANK_API_KEY
-  if (!t.real) Object.assign(e, { MALBAKKUM_DATA_DIR: t.dataDir, MALBAKKUM_REHEARSAL: '1' })
   return e
 }
 export const node = (args, env = process.env) => spawnSync(process.execPath, args, { cwd: at(), env, stdio: 'inherit' }).status ?? 1

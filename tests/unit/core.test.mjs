@@ -1,135 +1,45 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { fold, segments, words } from '../../src/core/text.mjs'
-import { overlap } from '../../src/core/engine.mjs'
-import { CONTEXTS, contextOf, excludeReason, looksLikeBook, titleOf, typeIsNotBook } from '../../src/core/contexts.mjs'
-import { normalizeResult, oneEdition, SchemaError } from '../../src/core/normalize.mjs'
-import { eligible, openerOf, pickRounds, sameIntent, selectPairs } from '../../src/core/select.mjs'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { excludeReason, josa, titleOf } from '../../src/core/books.mjs'
+import { talk } from '../../src/core/calendar.mjs'
+import { hall, PEOPLE, person } from '../../src/core/crowd.mjs'
 import { checkEdition } from '../../src/core/edition.mjs'
-import { rawEdition, rawResult } from '../fixtures/synthetic.mjs'
-import { syntheticEdition } from '../../scripts/rehearsal-data.mjs'
+import { ASKS, SPARKS } from '../../src/core/sparks.mjs'
+import { asleep, common, count, heard, label, passages, stem } from '../../src/core/words.mjs'
+import { build } from '../../scripts/lib/pipeline.mjs'
+import { createClient } from '../../scripts/lib/client.mjs'
 
-const W = '2026-12-27'
-const norm = r => normalizeResult(r, { slug: r.question.slug, week: W })
-const raw = () => rawResult('test-x', '[가상] 입문 책', { t1: 15, t2: 9, t3: 6 }, W)
-const results = () => rawEdition(W).map(norm)
+const index = JSON.parse(fs.readFileSync('data/index.json')), e = JSON.parse(fs.readFileSync(`data/editions/${index.editions[0]}.json`))
+test('조사와 어미를 떼어 같은 말로 본다', () => { for (const [a, b] of [['인류의', '인류'], ['인류를', '인류'], ['따뜻한', '따뜻'], ['역사적인', '역사'], ['편지를', '편지'], ['과학적으로', '과학']]) assert.equal(stem(a), b) })
+test('이름표에서 조사를 뗀다', () => { assert.equal(label('문명', '문명의'), '문명'); assert.equal(label('따뜻', '따뜻한'), '따뜻한') })
+test('누구나 쓰는 말은 세지 않는다', () => { for (const w of ['책을', '책입니다', '저는', '때는', '추천합니다', '있습니다']) assert.ok(common(w), w); for (const w of ['인류', '사랑과', '지하철에서']) assert.ok(!common(w), w) })
+test('소개한 대목은 제목부터 다음 책 제목 전까지다', () => {
+  const p = passages('추천합니다.\n1. **가나다 이야기** - 바다를 건너는 고래와 소년의 우정\n2. **라마바** (홍길동): 산속 오두막에서 벌어진 하룻밤 사건', [{ id: 'a', name: '가나다 이야기 (소설)' }, { id: 'b', name: '라마바' }, { id: 'c', name: '없는 책' }])
+  assert.match(p.get('a'), /고래와 소년/); assert.doesNotMatch(p.get('a'), /오두막/); assert.match(p.get('b'), /오두막/); assert.equal(p.has('c'), false)
+})
+test('겹친 말을 한 자리만 잠든다. 제목은 세지 않는다', () => {
+  const v = [{ s: '인류', f: '인류의', b: 0b101, t: 2 }, { s: '고래', f: '고래를', b: 0b010, t: 1 }]
+  assert.equal(asleep('인류의 발자국', v, '사피엔스'), 0b101); assert.equal(asleep('저는 지하철에서 읽었습니다', v, '사피엔스'), 0); assert.equal(asleep('고래가 나옵니다', v, '고래'), 0); assert.equal(count(asleep('인류와 고래', v, '')), 3)
+  const [h] = heard('아, 인류의!', v, ''); assert.equal('아, 인류의!'.slice(h.at, h.end), '인류의')
+})
+const fake = () => { const say = (x, i) => `**푸른 문** (김도윤 지음) 조용한 ${x}와 ${i % 2 ? '항구를 지나는 겨울 기억' : '겨울을 다룬 이야기, 항구 기억을 담은 책'}`; return { questions: [{ slug: 'q1', text: '책 추천' }, { slug: 'q2', text: '소설 추천' }], weeks: ['2026-12-27', '2026-12-20'], methodology: '7.3', now: 0, got: [0, 1].flatMap(q => [0, 1].map(w => ({ q, w, r: { responses: Array.from({ length: 6 }, (_, i) => ({ text: say(i % 3 ? '등대' : '파도', i), entities: [{ id: 'b', slug: '푸른-문', name: '푸른 문' }] })) } }))) } }
+test('답변 원문은 남기지 않고 낱말과 자리만 남긴다', () => {
+  const x = build(fake()), [b] = x.books; assert.equal(x.answers, 24); assert.equal(x.intros, 24); assert.equal(b.n, 24); assert.equal(b.seats.length, 24)
+  assert.equal(count(b.words.find(w => w.s === '등대').b), 16); assert.equal(count(b.words.find(w => w.s === '파도').b), 8); assert.ok(!b.words.some(w => w.s === '김도윤'), '저자 이름은 세지 않는다'); assert.ok(!JSON.stringify(x).includes('다룬 이야기'))
+})
+test('공개한 판이 검사를 통과하고, 망가진 판은 막는다', () => {
+  assert.deepEqual(checkEdition(e), []); assert.ok(checkEdition({}).length); const x = structuredClone(e); x.books[0].words[0].t = 0; assert.ok(checkEdition(x).length); const y = structuredClone(e); y.books[0].seats[0].q = 9999; assert.ok(checkEdition(y).length); assert.ok(checkEdition({ ...e, note: 'response_text' }).length)
+})
+test('바꿀 문장은 어느 객석도 절반 넘게 재우지 않는다', () => { for (const s of SPARKS) for (const b of e.books) assert.ok(count(asleep(s.line, b.words, b.name)) <= b.seats.length / 2, `${s.word} / ${b.name}`) })
+test('안 한 말의 횟수가 고르는 말마다 있고, 말이 겹치지 않는다', () => { assert.equal(new Set(SPARKS.map(s => s.word)).size, SPARKS.length); assert.equal(ASKS.length, 4); for (const s of SPARKS) { assert.equal(typeof e.never[s.word], 'number'); assert.ok(new RegExp(s.re).source) } })
+test('스물네 사람이 모두 다르고, 잠든 모습과 깬 모습이 다르다', () => { assert.equal(PEOPLE.length, 24); const a = PEOPLE.map((_, i) => person(i, true)), z = PEOPLE.map((_, i) => person(i, false)); assert.equal(new Set(a).size, 24); a.forEach((x, i) => assert.notEqual(x, z[i])); assert.doesNotMatch(hall({ on: i => i === 3, n: 24, cols: 6, w: 600, h: 400 }), /NaN|undefined/) })
+test('제목 표기, 조사, 제외 규칙', () => { assert.equal(titleOf('《강아지 똥》'), '강아지 똥'); assert.equal(titleOf('아몬드 (소설)'), '아몬드'); assert.equal(josa('모순', '을', '를'), '을'); assert.equal(josa('사피엔스', '을', '를'), '를'); const q = { text: '좋은 소설 추천', status: 'active', intent: 'best', gate: { published: true } }; assert.equal(excludeReason(q), null); for (const bad of [{ status: 'retired' }, { region_id: 'x' }, { intent: 'compare' }, { text: '최고의 작가는?' }, { text: '전자책 앱 추천' }]) assert.ok(excludeReason({ ...q, ...bad })) })
+test('일정에는 10분 전 알림과 대본이 든다', () => { const s = talk({ title: '소개', url: 'https://x.test', date: '2027-01-05', time: '18:30', script: '첫 줄\n둘째 줄', first: '첫 줄', now: new Date(0) }).replaceAll('\r\n ', ''); assert.match(s, /DTSTART;TZID=Asia\/Seoul:20270105T183000/); assert.match(s, /TRIGGER:-PT10M/); assert.match(s, /첫 줄\\n둘째 줄/) })
 
-test('접기: 원문과 구두점, 순서를 보존한다', () => {
-  const s = '오늘, 한 권!  오늘 <b>x</b>'
-  assert.equal(segments(s).map(x => x.text).join(''), s)
-  const f = fold(s, '오늘. 한 문장')
-  assert.equal(f.a.map(x => x.text).join(''), s)
-  assert.deepEqual(f.same, overlap(s, '오늘. 한 문장').same)
-  assert.deepEqual(f.onlyB, ['문장'])
-})
-test('접기: 띄어쓰기가 다르면 다른 어절이다', () => assert.deepEqual(fold('한권 읽기', '한 권 읽기').same, ['읽기']))
-test('접기: 자모가 분리된 입력(NFD)도 같은 말로 센다', () => assert.equal(fold('이야기'.normalize('NFD'), '이야기').same.length, 1))
-test('접기: 같은 문장이면 고유 어절이 없다', () => { const f = fold('이 책 좋아요', '이 책 좋아요'); assert.equal(f.onlyA.length + f.onlyB.length, 0) })
-test('접기: 책 제목은 조사가 붙어도 따로 뺀다', () => {
-  const f = fold('아몬드는 짧다', '아몬드를 천천히', { ignoreTitle: '아몬드' })
-  assert.deepEqual([f.same, f.onlyA, f.onlyB], [[], ['짧다'], ['천천히']])
-})
-test('접기: 빈 문장과 구두점뿐인 문장은 null', () => { assert.equal(fold('', '가'), null); assert.equal(fold('...', '가'), null) })
-test('어절은 중복 없이 나온 순서대로', () => assert.deepEqual(words('가 나 가'), ['가', '나']))
-
-test('청중 규칙: 목적이 장르보다 먼저다', () => {
-  assert.equal(contextOf('인간관계에 도움 되는 소설').key, 'relationship')
-  assert.equal(contextOf('독서 입문자에게 좋은 책').key, 'beginner')
-  assert.equal(contextOf('아이디어가 필요할 때').key, 'general')
-  assert.equal(contextOf('역대 가장 사랑받는 책').key, 'general')
-})
-test('예문은 여섯 상황 이상, 서로 다르다', () => {
-  const o = CONTEXTS.map(c => c.opener).filter(Boolean)
-  assert.ok(o.length >= 6); assert.equal(new Set(o).size, o.length)
-})
-test('질문 제외 규칙과 이유', () => {
-  const q = { text: '좋은 소설 추천', status: 'active', intent: 'best', gate: { published: true } }
-  assert.equal(excludeReason(q), null)
-  for (const bad of [{ status: 'retired' }, { region_id: 'seoul' }, { gate: { published: false } }, { intent: 'compare' }, { text: '한국 최고의 작가는?' }, { text: '전자책 앱 추천' }, { text: '『아몬드』와 비슷한 책' }]) assert.ok(excludeReason({ ...q, ...bad }), JSON.stringify(bad))
-})
-test('책이 아닌 이름과 종류를 거른다', () => {
-  assert.ok(looksLikeBook('불편한 편의점')); assert.ok(!looksLikeBook('어떤출판사')); assert.ok(!looksLikeBook('어떤 시리즈'))
-  assert.ok(typeIsNotBook('person')); assert.ok(!typeIsNotBook('product')); assert.ok(!typeIsNotBook(''))
-})
-
-test('정규화: 손상된 응답은 고치지 않고 거절한다', () => {
-  const broken = {
-    중복셀: r => r.cells_4w.cells.push({ ...r.cells_4w.cells[0] }),
-    언급초과: r => { r.cells_4w.cells[0].mentions = 9 },
-    소수: r => { r.cells_4w.cells[0].trials = 1.5 },
-    다른주: r => { r.week_start = '2026-12-20' },
-    일요일아님: r => { r.cells_4w.from_week = '2026-12-07' },
-    구간역전: r => { r.cells_4w.from_week = '2027-01-03' },
-    이름없음: r => { r.entities[0].name = '' },
-    다른질문: r => { r.question.slug = 'other' },
-    셀없음: r => { delete r.cells_4w.cells },
-  }
-  for (const [name, f] of Object.entries(broken)) { const r = raw(); f(r); assert.throws(() => normalizeResult(r, { slug: 'test-x', week: W }), SchemaError, name) }
-  for (const v of [null, [], 'x', 3]) assert.throws(() => normalizeResult(v, { slug: 'x' }), SchemaError)
-})
-test('정규화: 0회 시행과 id 없는 셀은 세지 않고 기록한다', () => {
-  const r = raw(); r.cells_4w.cells[0].trials = 0; r.cells_4w.cells[0].mentions = 0; r.cells_4w.cells.push({ entity_id: 'ghost', model_id: 'test-m1', trials: 4, mentions: 1 })
-  assert.deepEqual(norm(r).dropped, { zeroTrials: 1, unknownEntity: 1 })
-})
-test('다른 구간의 응답은 섞지 않는다', () => {
-  const rs = results(); rs[0] = { ...rs[0], cells_4w: { ...rs[0].cells_4w, from_week: '2026-12-13' } }
-  const { kept, dropped } = oneEdition(rs)
-  assert.equal(kept.length, 5); assert.deepEqual(dropped, ['test-beginner'])
-})
-
-test('시행 8회 경계: 7은 빠지고 8은 남는다', () => {
-  const make = n => { const r = norm(rawResult('q', '[가상] 입문', { t1: 4, t2: 4, t3: 4, t4: 4 }, W)); r.cells_4w.cells = r.cells_4w.cells.filter(c => c.entity_id !== 't1').concat({ entity_id: 't1', model_id: 'test-m1', trials: n, mentions: 4 }); return r }
-  assert.ok(!eligible([make(7)], { min: 2 })[0].entities.some(e => e.id === 't1'))
-  assert.ok(eligible([make(8)], { min: 2 })[0].entities.some(e => e.id === 't1'))
-})
-test('언급 2회 경계와 질문당 3권', () => {
-  assert.equal(eligible([norm(rawResult('q', '입문', { t1: 2, t2: 2, t3: 1 }, W))], { min: 2 }).length, 0)
-  assert.equal(eligible([norm(rawResult('q', '입문', { t1: 2, t2: 2, t3: 2 }, W))], { min: 2 }).length, 1)
-})
-test('이름이 같고 id가 다른 책은 합치지 않고 뺀다', () => {
-  const rs = results(); rs[1].entities.find(e => e.id === 't4').name = '가상의 우산 가게'
-  assert.ok(!selectPairs(rs).pairs.some(p => ['t1', 't4'].includes(p.book.id)))
-})
-test('같은 뜻의 질문은 짝이 되지 않는다', () => {
-  assert.ok(sameIntent('독서 입문 책 추천', '책을 처음 읽는 사람에게 좋은 책')); assert.ok(!sameIntent('독서 입문 책 추천', '인간관계 책 추천'))
-})
-test('셀이 빠진 짝은 뒤로 밀리고, 다른 쪽 셀이 없으면 0이 아니라 없음이다', () => {
-  const rs = results(); const b = rs[1]
-  b.cells_4w.cells = b.cells_4w.cells.filter(c => !(c.entity_id === 't1' && c.model_id === 'test-m6'))
-  const { pairs } = selectPairs(rs)
-  const i = pairs.findIndex(p => p.book.id === 't1' && p.b.slug === 'test-relationship')
-  assert.equal(pairs[i].complete, false); assert.ok(pairs.slice(0, i).every(p => p.complete)); assert.equal(pairs[0].complete, true)
-  const p = selectPairs(results()).pairs.find(p => p.neighborA && p.neighborA.other === null)
-  assert.ok(p)
-})
-test('탐색 기준에서도 양쪽 모두 1회면 버린다', () => {
-  const a = norm(rawResult('a', '입문 책', { t1: 1, t2: 3, t3: 3 }, W)), b = norm(rawResult('b', '인간관계 책', { t1: 1, t4: 3, t5: 3 }, W))
-  const r = selectPairs([a, b], { min: 1 }); assert.equal(r.pairs.length, 0); assert.equal(r.skipped['양쪽 모두 1회 언급'], 1)
-})
-test('선별은 입력 순서와 무관하다', () => assert.deepEqual(selectPairs(results()).pairs, selectPairs(results().reverse()).pairs))
-test('라운드는 책도 질문도 겹치지 않고, 모자라면 채우지 않는다', () => {
-  const { pairs } = selectPairs(results()); const r = pickRounds(pairs)
-  assert.equal(new Set(r.map(p => p.book.id)).size, r.length); assert.equal(new Set(r.flatMap(p => [p.a.slug, p.b.slug])).size, r.length * 2)
-  assert.equal(pickRounds(pairs.slice(0, 1)).length, 1); assert.equal(pickRounds([]).length, 0)
-})
-test('첫 문제의 정답 쪽은 실제 질문 상황의 예문이다', () => {
-  for (const p of selectPairs(results()).pairs) { const o = openerOf(p); if (o) assert.equal(CONTEXTS.find(c => c.key === p[o.side].context).opener, o.line) }
-})
-test('판 검사: 정상 판은 통과, 손댄 판은 거절', () => {
-  const e = syntheticEdition(W); assert.deepEqual(checkEdition(e), [])
-  const x = structuredClone(e); x.pairs[0].a.hits = 99; assert.ok(checkEdition(x).length)
-  const y = structuredClone(e); y.pairs[0].union++; assert.ok(checkEdition(y).length)
-  assert.ok(checkEdition({ ...e, pairs: [] }).length); assert.ok(checkEdition(null).length)
-})
-
-test('실측에서 나온 질문: 과목 입문과 독서 입문을 구분한다', () => {
-  assert.equal(contextOf('심리학 입문서로 좋은 책 추천해 줘').key, 'psychology')
-  assert.equal(contextOf('책 잘 안 읽는 사람도 술술 읽히는 책 추천해 줘').key, 'beginner')
-  const q = { status: 'active', intent: 'best', gate: { published: true } }
-  assert.equal(excludeReason({ ...q, text: '한국 작가 창작 그림책 추천해 줘' }), null)
-  assert.equal(excludeReason({ ...q, text: '노벨문학상 받은 작가 작품 중에 읽을 만한 거 추천해 줘' }), null)
-  assert.ok(excludeReason({ ...q, text: '독자들이 가장 사랑하는 로맨스 작가는?' }))
-})
-test('책 제목 표기 꼬리를 뗀다', () => {
-  for (const [a, b] of [['아몬드 (소설)', '아몬드'], ['《강아지 똥》', '강아지 똥'], ['《그릿 (GRIT)》', '그릿 (GRIT)'], ['총, 균, 쇠', '총, 균, 쇠'], ['(소설)', '(소설)']]) assert.equal(titleOf(a), b)
-})
+const reply = (status, body, headers = {}) => new Response(JSON.stringify(body), { status, headers }), make = (fetchImpl, more = {}) => createClient({ key: 'k', ledgerFile: path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mb-')), 'l.json'), fetchImpl, sleep: async () => {}, ...more })
+test('API: 키는 헤더로만 보내고 주소에 넣지 않는다', async () => { let seen; await make(async (u, o) => { seen = [String(u), o.headers.Authorization]; return reply(200, { ok: 1 }) }).get('/runs', { language: 'ko' }); assert.ok(!seen[0].includes('k=') && seen[1] === 'Bearer k') })
+test('API: 401은 바로 멈추고, 503은 다시 시도한 뒤 멈춘다', async () => { let n = 0; await assert.rejects(make(async () => { n++; return reply(401, {}) }).get('/runs'), { kind: 'auth' }); assert.equal(n, 1); n = 0; await assert.rejects(make(async () => { n++; return reply(503, {}) }).get('/runs'), { kind: 'unavailable' }); assert.equal(n, 3) })
+test('API: 한도를 다 쓰면 멈추고, 늦으면 늦었다고 한다', async () => { await assert.rejects(make(async () => reply(429, { code: 'QUOTA_EXCEEDED' })).get('/runs'), { kind: 'quota' }); await assert.rejects(make(async () => { throw Object.assign(new Error('t'), { name: 'TimeoutError' }) }).get('/runs'), { kind: 'timeout' }); const c = make(async () => reply(200, {}), { limits: { minute: 9, day: 1, month: 9 } }); await c.get('/a'); await assert.rejects(c.get('/b'), { kind: 'quota' }) })

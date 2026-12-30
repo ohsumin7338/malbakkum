@@ -1,9 +1,0 @@
-.box { scroll-margin-top: 16px; } .box > p { max-width: 56ch; margin: 10px 0 0; } .box > p a { display: inline-block; padding: 4px 0; }
-.shelf { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 22px 0; margin: 26px 0 6px; }
-.shelf li { flex: 0 0 44px; height: 206px; display: flex; align-items: flex-end; border-bottom: 5px solid var(--ink); }
-.shelf a { display: grid; justify-items: center; align-content: start; width: 40px; height: var(--h); padding: 12px 0; border: 1.5px dashed #848C94; border-bottom: 0; text-decoration: none; color: var(--soft); font: 600 .9375rem/1.15 var(--serif); letter-spacing: -.02em; overflow: hidden; transition: transform .2s; }
-.shelf a span { writing-mode: vertical-rl; } .shelf a span[data-long] { font-size: .75rem; }
-.shelf li[data-have] a { background: var(--c); border: 0; color: var(--ink); animation: drop .5s cubic-bezier(.3,1.4,.5,1); }
-.shelf a:hover { transform: translateY(-8px); }
-@keyframes drop { from { transform: translateY(-40px); opacity: 0; } }
-@media (min-width: 1100px) { .shelf li { flex: 1 0 44px; } .shelf a { width: calc(100% - 5px); } }

@@ -1,7 +1,0 @@
-.voice { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; font-size: .9375rem; }
-.voice button { min-height: 44px; padding: 6px 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-.voice .plain { font-weight: 400; }
-.voice[data-voice='on'] button::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 50%; background: var(--ink); animation: beat 1s infinite alternate; }
-@keyframes beat { to { opacity: .25; } }
-.wave { flex: 1; min-width: 70px; max-width: 200px; height: 28px; } .wave path { stroke: var(--ink); stroke-width: 1.6; fill: none; vector-effect: non-scaling-stroke; }
-.say { flex-basis: 100%; } .say:empty { display: none; }
