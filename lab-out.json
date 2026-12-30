@@ -7,6 +7,24 @@
    1
   ],
   [
+   "products",
+   "제품",
+   1290,
+   1
+  ],
+  [
+   "software",
+   "소프트웨어 및 디지털 제품",
+   475,
+   1
+  ],
+  [
+   "services",
+   "서비스",
+   1140,
+   1
+  ],
+  [
    "content",
    "콘텐츠 및 미디어",
    249,
@@ -19,9 +37,75 @@
    1
   ],
   [
+   "organizations",
+   "조직",
+   64,
+   1
+  ],
+  [
+   "activities",
+   "활동 및 실천",
+   5,
+   1
+  ],
+  [
+   "concepts",
+   "개념 및 지식",
+   10,
+   1
+  ],
+  [
+   "animals",
+   "동물 및 자연",
+   31,
+   1
+  ],
+  [
+   "events",
+   "이벤트 및 경험",
+   44,
+   1
+  ],
+  [
+   "digital-assets",
+   "디지털 및 가상 자산",
+   13,
+   1
+  ],
+  [
+   "activities-fitness",
+   "피트니스 및 운동",
+   0,
+   2
+  ],
+  [
+   "animals-dogs",
+   "강아지",
+   6,
+   2
+  ],
+  [
+   "concepts-science",
+   "과학 및 자연",
+   1,
+   2
+  ],
+  [
    "content-film",
    "영화 및 시네마",
    53,
+   2
+  ],
+  [
+   "digital-crypto",
+   "암호화폐",
+   8,
+   2
+  ],
+  [
+   "events-entertainment",
+   "엔터테인먼트 이벤트",
+   6,
    2
   ],
   [
@@ -31,9 +115,45 @@
    2
   ],
   [
+   "products-electronics",
+   "전자기기 및 가젯",
+   101,
+   2
+  ],
+  [
+   "activities-wellness",
+   "웰빙 및 셀프케어",
+   0,
+   2
+  ],
+  [
+   "animals-cats",
+   "고양이",
+   5,
+   2
+  ],
+  [
+   "concepts-technology",
+   "기술 및 컴퓨팅",
+   0,
+   2
+  ],
+  [
    "content-tv",
    "TV 및 스트리밍",
    61,
+   2
+  ],
+  [
+   "digital-nfts",
+   "NFT 및 디지털 수집품",
+   3,
+   2
+  ],
+  [
+   "events-sports",
+   "스포츠 이벤트",
+   8,
    2
   ],
   [
@@ -49,15 +169,75 @@
    2
   ],
   [
+   "products-vehicles",
+   "차량 및 교통",
+   66,
+   2
+  ],
+  [
+   "activities-diet",
+   "식단 및 영양",
+   0,
+   2
+  ],
+  [
+   "animals-pets",
+   "기타 반려동물",
+   5,
+   2
+  ],
+  [
+   "concepts-business",
+   "비즈니스 및 전략",
+   1,
+   2
+  ],
+  [
+   "events-professional",
+   "전문 이벤트",
+   7,
+   2
+  ],
+  [
    "orgs-media",
    "미디어 및 엔터테인먼트",
    5,
    2
   ],
   [
+   "products-home",
+   "홈 및 리빙",
+   179,
+   2
+  ],
+  [
+   "activities-learning",
+   "학습 및 스킬 개발",
+   3,
+   2
+  ],
+  [
+   "animals-horses",
+   "말 및 승마",
+   4,
+   2
+  ],
+  [
+   "concepts-finance",
+   "금융 및 경제",
+   0,
+   2
+  ],
+  [
    "content-gaming",
    "게임",
    34,
+   2
+  ],
+  [
+   "events-cultural",
+   "문화 이벤트",
+   7,
    2
   ],
   [
@@ -73,9 +253,39 @@
    2
   ],
   [
+   "products-fashion",
+   "패션 및 의류",
+   211,
+   2
+  ],
+  [
+   "activities-hobbies",
+   "취미 및 레크리에이션",
+   0,
+   2
+  ],
+  [
+   "animals-farm",
+   "농장 동물",
+   1,
+   2
+  ],
+  [
+   "concepts-philosophy",
+   "철학 및 윤리",
+   2,
+   2
+  ],
+  [
    "content-books",
    "도서 및 문학",
    55,
+   2
+  ],
+  [
+   "events-awards",
+   "시상식 및 행사",
+   5,
    2
   ],
   [
@@ -91,8 +301,38 @@
    2
   ],
   [
+   "products-beauty",
+   "뷰티 및 퍼스널케어",
+   230,
+   2
+  ],
+  [
+   "activities-creative",
+   "창작 활동",
+   0,
+   2
+  ],
+  [
+   "animals-wildlife",
+   "야생 동물",
+   5,
+   2
+  ],
+  [
+   "concepts-psychology",
+   "심리 및 행동",
+   1,
+   2
+  ],
+  [
    "content-manga",
    "만화 및 라이트노벨",
+   5,
+   2
+  ],
+  [
+   "events-gaming",
+   "게임 이벤트",
    5,
    2
   ],
@@ -109,9 +349,39 @@
    2
   ],
   [
+   "products-health",
+   "건강 및 웰빙 제품",
+   58,
+   2
+  ],
+  [
+   "activities-outdoor",
+   "아웃도어 활동",
+   0,
+   2
+  ],
+  [
+   "animals-plants",
+   "식물 및 가드닝",
+   5,
+   2
+  ],
+  [
+   "concepts-education",
+   "교육 및 교육학",
+   0,
+   2
+  ],
+  [
    "content-podcasts",
    "팟캐스트",
    5,
+   2
+  ],
+  [
+   "events-life",
+   "라이프 이벤트 및 경험",
+   4,
    2
   ],
   [
@@ -127,6 +397,24 @@
    2
   ],
   [
+   "products-food",
+   "식품 및 음료",
+   166,
+   2
+  ],
+  [
+   "activities-social",
+   "사교 활동",
+   1,
+   2
+  ],
+  [
+   "concepts-art",
+   "예술 및 디자인 이론",
+   1,
+   2
+  ],
+  [
    "orgs-religious",
    "종교 단체",
    5,
@@ -139,6 +427,24 @@
    2
   ],
   [
+   "products-baby",
+   "베이비 및 키즈",
+   108,
+   2
+  ],
+  [
+   "activities-productivity",
+   "생산성 및 습관",
+   0,
+   2
+  ],
+  [
+   "concepts-culture",
+   "문화 및 사회",
+   0,
+   2
+  ],
+  [
    "content-news",
    "뉴스 및 저널리즘",
    5,
@@ -148,6 +454,24 @@
    "orgs-professional",
    "전문 협회",
    5,
+   2
+  ],
+  [
+   "products-pets",
+   "반려동물 용품",
+   72,
+   2
+  ],
+  [
+   "activities-spiritual",
+   "영적 및 종교 활동",
+   1,
+   2
+  ],
+  [
+   "concepts-career",
+   "커리어 및 직무 개발",
+   1,
    2
   ],
   [
@@ -169,9 +493,45 @@
    2
   ],
   [
+   "products-sports",
+   "스포츠 및 아웃도어 장비",
+   65,
+   2
+  ],
+  [
+   "services-financial",
+   "금융 서비스",
+   70,
+   2
+  ],
+  [
+   "software-productivity",
+   "생산성 및 비즈니스",
+   41,
+   2
+  ],
+  [
+   "concepts-languages",
+   "언어",
+   3,
+   2
+  ],
+  [
    "places-realestate",
    "동네 및 주거 지역",
    6,
+   2
+  ],
+  [
+   "products-books",
+   "실물 미디어 및 소장판",
+   4,
+   2
+  ],
+  [
+   "products-office",
+   "사무 및 학용품",
+   22,
    2
   ],
   [
@@ -181,9 +541,33 @@
    2
   ],
   [
+   "services-travel",
+   "여행 및 교통",
+   40,
+   2
+  ],
+  [
+   "software-creative",
+   "크리에이티브 및 디자인",
+   34,
+   2
+  ],
+  [
    "people-sports",
    "운동선수 및 스포츠 인물",
    5,
+   2
+  ],
+  [
+   "services-food",
+   "음식 배달 및 밀키트",
+   6,
+   2
+  ],
+  [
+   "software-development",
+   "개발 및 기술",
+   23,
    2
   ],
   [
@@ -193,9 +577,33 @@
    2
   ],
   [
+   "services-professional",
+   "전문 서비스",
+   64,
+   2
+  ],
+  [
+   "software-ai",
+   "AI 및 자동화",
+   42,
+   2
+  ],
+  [
    "people-creators",
    "디지털 크리에이터",
    7,
+   2
+  ],
+  [
+   "services-home",
+   "홈 서비스",
+   127,
+   2
+  ],
+  [
+   "software-security",
+   "보안 및 개인정보",
+   29,
    2
   ],
   [
@@ -205,9 +613,33 @@
    2
   ],
   [
+   "services-health",
+   "의료 서비스",
+   168,
+   2
+  ],
+  [
+   "software-finance",
+   "재무 및 회계 소프트웨어",
+   24,
+   2
+  ],
+  [
    "people-science",
    "과학 및 학계",
    5,
+   2
+  ],
+  [
+   "services-education",
+   "교육 서비스",
+   101,
+   2
+  ],
+  [
+   "software-health",
+   "건강 및 피트니스 앱",
+   23,
    2
   ],
   [
@@ -223,6 +655,18 @@
    2
   ],
   [
+   "services-freelance",
+   "프리랜서 및 긱 플랫폼",
+   5,
+   2
+  ],
+  [
+   "software-education",
+   "교육 및 학습 앱",
+   22,
+   2
+  ],
+  [
    "people-health",
    "건강 및 웰빙",
    3,
@@ -232,6 +676,18 @@
    "places-bathhouses",
    "사우나 및 목욕 시설",
    4,
+   2
+  ],
+  [
+   "services-subscription",
+   "멤버십 및 구독 박스",
+   5,
+   2
+  ],
+  [
+   "software-lifestyle",
+   "라이프스타일 및 유틸리티",
+   27,
    2
   ],
   [
@@ -247,6 +703,18 @@
    2
   ],
   [
+   "services-telecom",
+   "통신",
+   17,
+   2
+  ],
+  [
+   "software-social",
+   "소셜 및 커뮤니케이션",
+   25,
+   2
+  ],
+  [
    "content-webnovels",
    "웹소설",
    6,
@@ -256,6 +724,18 @@
    "people-historical",
    "역사적 인물",
    5,
+   2
+  ],
+  [
+   "services-hosting",
+   "호스팅, 클라우드 및 도메인",
+   5,
+   2
+  ],
+  [
+   "software-entertainment",
+   "엔터테인먼트 및 미디어 앱",
+   27,
    2
   ],
   [
@@ -271,6 +751,18 @@
    2
   ],
   [
+   "services-pets",
+   "반려동물 서비스",
+   37,
+   2
+  ],
+  [
+   "software-ecommerce",
+   "이커머스 및 쇼핑",
+   38,
+   2
+  ],
+  [
    "content-vtubers",
    "버튜버",
    4,
@@ -283,9 +775,27 @@
    2
   ],
   [
+   "products-music",
+   "악기",
+   6,
+   2
+  ],
+  [
+   "software-os",
+   "운영체제 및 플랫폼",
+   7,
+   2
+  ],
+  [
    "places-workspaces",
    "코워킹 스페이스",
    8,
+   2
+  ],
+  [
+   "software-extensions",
+   "브라우저 확장 프로그램",
+   5,
    2
   ],
   [
@@ -295,9 +805,93 @@
    2
   ],
   [
+   "services-legal",
+   "법률 서비스",
+   113,
+   2
+  ],
+  [
+   "digital-metaverse",
+   "가상 세계 플랫폼",
+   3,
+   2
+  ],
+  [
+   "services-beauty",
+   "뷰티 및 미용 서비스",
+   65,
+   2
+  ],
+  [
+   "services-fitness",
+   "피트니스 및 트레이닝 서비스",
+   45,
+   2
+  ],
+  [
+   "software-marketing",
+   "마케팅 및 영업 소프트웨어",
+   27,
+   2
+  ],
+  [
+   "services-auto",
+   "자동차 서비스",
+   48,
+   2
+  ],
+  [
+   "software-support",
+   "고객 지원 및 헬프데스크 소프트웨어",
+   5,
+   2
+  ],
+  [
+   "services-realestate",
+   "부동산 서비스",
+   22,
+   2
+  ],
+  [
    "software-hr",
    "인사 및 채용 소프트웨어",
    22,
+   2
+  ],
+  [
+   "services-events",
+   "웨딩 및 이벤트 서비스",
+   46,
+   2
+  ],
+  [
+   "software-data",
+   "데이터 및 분석 소프트웨어",
+   15,
+   2
+  ],
+  [
+   "services-care",
+   "돌봄 서비스",
+   53,
+   2
+  ],
+  [
+   "software-industry",
+   "산업별 전문 소프트웨어",
+   29,
+   2
+  ],
+  [
+   "services-logistics",
+   "이사 및 물류 서비스",
+   22,
+   2
+  ],
+  [
+   "services-rental",
+   "가전 렌탈",
+   6,
    2
   ],
   [
@@ -307,9 +901,21 @@
    2
   ],
   [
+   "services-restaurant-brands",
+   "외식 프랜차이즈",
+   11,
+   2
+  ],
+  [
    "places-study-cafes",
    "스터디카페 및 독서실",
    5,
+   2
+  ],
+  [
+   "services-retail",
+   "소매 체인",
+   20,
    2
   ],
   [
@@ -343,6 +949,24 @@
    3
   ],
   [
+   "products-electronics-phones",
+   "스마트폰 및 태블릿",
+   7,
+   3
+  ],
+  [
+   "services-financial-banks",
+   "은행 및 뱅킹",
+   7,
+   3
+  ],
+  [
+   "software-ai-assistants",
+   "AI 어시스턴트 및 챗봇",
+   7,
+   3
+  ],
+  [
    "content-books-nonfiction",
    "일반 논픽션",
    6,
@@ -369,6 +993,24 @@
   [
    "places-travel-beaches",
    "해변",
+   5,
+   3
+  ],
+  [
+   "products-electronics-computers",
+   "컴퓨터 및 노트북",
+   7,
+   3
+  ],
+  [
+   "services-financial-creditcards",
+   "신용카드",
+   8,
+   3
+  ],
+  [
+   "software-ai-writing",
+   "AI 글쓰기 도구",
    5,
    3
   ],
@@ -409,6 +1051,24 @@
    3
   ],
   [
+   "products-electronics-audio",
+   "오디오 및 헤드폰",
+   6,
+   3
+  ],
+  [
+   "services-financial-investing",
+   "투자 및 증권",
+   12,
+   3
+  ],
+  [
+   "software-ai-image",
+   "AI 이미지 생성기",
+   5,
+   3
+  ],
+  [
    "content-books-business",
    "비즈니스 도서",
    6,
@@ -433,8 +1093,32 @@
    3
   ],
   [
+   "digital-identities",
+   "디지털 신원 및 접근 관리 도구",
+   5,
+   3
+  ],
+  [
    "places-travel-parks",
    "국립공원",
+   5,
+   3
+  ],
+  [
+   "products-electronics-cameras",
+   "카메라 및 사진",
+   5,
+   3
+  ],
+  [
+   "services-financial-insurance",
+   "보험",
+   7,
+   3
+  ],
+  [
+   "software-ai-coding",
+   "AI 코딩 어시스턴트",
    5,
    3
   ],
@@ -469,6 +1153,24 @@
    3
   ],
   [
+   "products-electronics-wearables",
+   "웨어러블 및 스마트워치",
+   5,
+   3
+  ],
+  [
+   "services-financial-crypto",
+   "암호화폐 거래소",
+   4,
+   3
+  ],
+  [
+   "software-ai-video",
+   "AI 비디오 도구",
+   5,
+   3
+  ],
+  [
    "content-books-romance",
    "로맨스",
    5,
@@ -499,6 +1201,24 @@
    3
   ],
   [
+   "products-electronics-gaming",
+   "게이밍 하드웨어",
+   5,
+   3
+  ],
+  [
+   "services-financial-payments",
+   "결제 서비스",
+   5,
+   3
+  ],
+  [
+   "software-ai-audio",
+   "AI 오디오 및 음성",
+   5,
+   3
+  ],
+  [
    "content-books-thriller",
    "미스터리 및 스릴러",
    4,
@@ -523,6 +1243,24 @@
    3
   ],
   [
+   "products-electronics-smarthome",
+   "스마트홈 기기",
+   5,
+   3
+  ],
+  [
+   "services-financial-loans",
+   "대출 서비스",
+   7,
+   3
+  ],
+  [
+   "software-ai-automation",
+   "자동화 도구",
+   3,
+   3
+  ],
+  [
    "content-books-biography",
    "전기 및 회고록",
    5,
@@ -538,6 +1276,12 @@
    "content-tv-docseries",
    "다큐멘터리 시리즈",
    5,
+   3
+  ],
+  [
+   "products-electronics-tvs",
+   "TV 및 디스플레이",
+   6,
    3
   ],
   [
@@ -577,9 +1321,243 @@
    3
   ],
   [
+   "products-baby-strollers",
+   "유모차 및 카시트",
+   8,
+   3
+  ],
+  [
+   "products-beauty-skincare",
+   "스킨케어",
+   5,
+   3
+  ],
+  [
+   "products-fashion-shoes",
+   "신발 및 스니커즈",
+   9,
+   3
+  ],
+  [
+   "products-food-coffee",
+   "커피",
+   11,
+   3
+  ],
+  [
+   "products-health-vitamins",
+   "비타민 및 영양제",
+   7,
+   3
+  ],
+  [
+   "products-home-furniture",
+   "가구",
+   18,
+   3
+  ],
+  [
+   "products-office-pens",
+   "펜 및 필기구",
+   6,
+   3
+  ],
+  [
+   "products-pets-dog-food",
+   "강아지 사료 및 간식",
+   8,
+   3
+  ],
+  [
+   "products-sports-camping",
+   "캠핑 및 등산 장비",
+   7,
+   3
+  ],
+  [
+   "products-vehicles-cars",
+   "승용차 및 세단",
+   7,
+   3
+  ],
+  [
+   "services-auto-repair",
+   "자동차 정비소",
+   8,
+   3
+  ],
+  [
+   "services-beauty-hair",
+   "미용실",
+   9,
+   3
+  ],
+  [
+   "services-care-childcare",
+   "어린이집 및 유치원",
+   8,
+   3
+  ],
+  [
+   "services-education-english",
+   "영어학원",
+   10,
+   3
+  ],
+  [
+   "services-events-wedding",
+   "웨딩플래너 및 웨딩홀",
+   10,
+   3
+  ],
+  [
+   "services-fitness-gyms",
+   "헬스장",
+   8,
+   3
+  ],
+  [
+   "services-health-dental",
+   "치과",
+   6,
+   3
+  ],
+  [
+   "services-home-cleaning",
+   "청소업체",
+   8,
+   3
+  ],
+  [
+   "services-legal-personal-injury",
+   "교통사고 및 손해배상 변호사",
+   8,
+   3
+  ],
+  [
+   "services-logistics-moving",
+   "이삿짐센터",
+   8,
+   3
+  ],
+  [
+   "services-pets-vets",
+   "동물병원",
+   8,
+   3
+  ],
+  [
+   "services-professional-consulting",
+   "컨설팅 회사",
+   8,
+   3
+  ],
+  [
+   "services-realestate-agents",
+   "부동산 중개업소",
+   8,
+   3
+  ],
+  [
+   "services-retail-convenience",
+   "편의점",
+   5,
+   3
+  ],
+  [
+   "services-telecom-mobile",
+   "이동통신",
+   5,
+   3
+  ],
+  [
+   "software-creative-graphics",
+   "그래픽 디자인 소프트웨어",
+   6,
+   3
+  ],
+  [
+   "software-data-bi",
+   "비즈니스 인텔리전스(BI) 도구",
+   5,
+   3
+  ],
+  [
+   "software-development-ides",
+   "코드 에디터 및 IDE",
+   3,
+   3
+  ],
+  [
+   "software-ecommerce-platforms",
+   "이커머스 플랫폼",
+   6,
+   3
+  ],
+  [
+   "software-education-languages",
+   "언어 학습 앱",
+   7,
+   3
+  ],
+  [
+   "software-entertainment-videostreaming",
+   "영상 스트리밍 앱",
+   7,
+   3
+  ],
+  [
+   "software-finance-accounting",
+   "회계 소프트웨어",
+   5,
+   3
+  ],
+  [
+   "software-health-fitness",
+   "피트니스 및 운동 앱",
+   6,
+   3
+  ],
+  [
    "software-hr-ats",
    "채용 관리 시스템(ATS)",
    4,
+   3
+  ],
+  [
+   "software-industry-construction",
+   "건설 관리 소프트웨어",
+   3,
+   3
+  ],
+  [
+   "software-lifestyle-navigation",
+   "지도 및 내비게이션 앱",
+   6,
+   3
+  ],
+  [
+   "software-marketing-crm",
+   "CRM 소프트웨어",
+   4,
+   3
+  ],
+  [
+   "software-os-browsers",
+   "웹 브라우저",
+   5,
+   3
+  ],
+  [
+   "software-productivity-projects",
+   "프로젝트 관리 도구",
+   5,
+   3
+  ],
+  [
+   "software-social-messaging",
+   "메신저 앱",
+   5,
    3
   ],
   [
@@ -595,6 +1573,252 @@
    3
   ],
   [
+   "products-baby-feeding",
+   "수유 및 이유 용품",
+   8,
+   3
+  ],
+  [
+   "products-beauty-cleansing",
+   "클렌징",
+   6,
+   3
+  ],
+  [
+   "products-fashion-dress-shoes",
+   "구두와 로퍼",
+   5,
+   3
+  ],
+  [
+   "products-food-tea",
+   "차(티)",
+   8,
+   3
+  ],
+  [
+   "products-health-sports-nutrition",
+   "스포츠 영양 보충제",
+   6,
+   3
+  ],
+  [
+   "products-home-mattresses",
+   "매트리스",
+   8,
+   3
+  ],
+  [
+   "products-office-notebooks",
+   "노트 및 다이어리",
+   5,
+   3
+  ],
+  [
+   "products-pets-cat-food",
+   "고양이 사료 및 간식",
+   8,
+   3
+  ],
+  [
+   "products-sports-fitness",
+   "홈트레이닝 및 피트니스 기구",
+   6,
+   3
+  ],
+  [
+   "products-vehicles-suvs",
+   "SUV 및 크로스오버",
+   7,
+   3
+  ],
+  [
+   "services-auto-body",
+   "판금도색 및 외형복원 업체",
+   6,
+   3
+  ],
+  [
+   "services-beauty-barber",
+   "바버샵",
+   8,
+   3
+  ],
+  [
+   "services-care-senior",
+   "요양원 및 요양병원",
+   9,
+   3
+  ],
+  [
+   "services-education-math",
+   "수학학원",
+   8,
+   3
+  ],
+  [
+   "services-events-photography",
+   "사진 스튜디오",
+   8,
+   3
+  ],
+  [
+   "services-fitness-pt",
+   "PT 스튜디오",
+   6,
+   3
+  ],
+  [
+   "services-health-implant",
+   "임플란트",
+   5,
+   3
+  ],
+  [
+   "services-home-plumbing",
+   "배관 및 수도 설비업체",
+   8,
+   3
+  ],
+  [
+   "services-legal-medical",
+   "의료 소송 변호사",
+   7,
+   3
+  ],
+  [
+   "services-logistics-courier",
+   "택배 및 퀵서비스",
+   8,
+   3
+  ],
+  [
+   "services-pets-grooming",
+   "반려동물 미용",
+   7,
+   3
+  ],
+  [
+   "services-professional-marketing",
+   "마케팅 및 광고 대행사",
+   8,
+   3
+  ],
+  [
+   "services-realestate-property-management",
+   "부동산 관리업체",
+   8,
+   3
+  ],
+  [
+   "services-retail-drugstores",
+   "드러그스토어",
+   2,
+   3
+  ],
+  [
+   "services-telecom-mvno",
+   "알뜰폰",
+   5,
+   3
+  ],
+  [
+   "services-travel-airlines",
+   "항공사",
+   6,
+   3
+  ],
+  [
+   "software-creative-uidesign",
+   "UI/UX 디자인 도구",
+   5,
+   3
+  ],
+  [
+   "software-data-webanalytics",
+   "웹 및 프로덕트 분석 도구",
+   5,
+   3
+  ],
+  [
+   "software-development-devops",
+   "DevOps 도구",
+   3,
+   3
+  ],
+  [
+   "software-ecommerce-sitebuilders",
+   "웹사이트 빌더",
+   5,
+   3
+  ],
+  [
+   "software-education-lms",
+   "학습 관리 시스템(LMS)",
+   5,
+   3
+  ],
+  [
+   "software-entertainment-musicstreaming",
+   "음악 스트리밍 앱",
+   6,
+   3
+  ],
+  [
+   "software-finance-budgeting",
+   "가계부 및 개인 재무 앱",
+   6,
+   3
+  ],
+  [
+   "software-health-meditation",
+   "명상 및 마음챙김 앱",
+   5,
+   3
+  ],
+  [
+   "software-hr-hris",
+   "인사 관리 시스템(HRIS)",
+   5,
+   3
+  ],
+  [
+   "software-industry-realestate",
+   "부동산 소프트웨어",
+   5,
+   3
+  ],
+  [
+   "software-lifestyle-search",
+   "검색 엔진",
+   5,
+   3
+  ],
+  [
+   "software-marketing-email",
+   "이메일 마케팅 플랫폼",
+   4,
+   3
+  ],
+  [
+   "software-productivity-notes",
+   "메모 및 노트 앱",
+   6,
+   3
+  ],
+  [
+   "software-security-passwords",
+   "비밀번호 관리자",
+   5,
+   3
+  ],
+  [
+   "software-social-video",
+   "화상 회의 도구",
+   4,
+   3
+  ],
+  [
    "content-music-ost",
    "OST",
    5,
@@ -604,6 +1828,252 @@
    "places-dining-japanese",
    "일식당",
    3,
+   3
+  ],
+  [
+   "products-baby-diapering",
+   "기저귀 및 물티슈",
+   8,
+   3
+  ],
+  [
+   "products-beauty-cleansing-oil",
+   "클렌징 오일과 밤",
+   5,
+   3
+  ],
+  [
+   "products-fashion-boots",
+   "부츠",
+   6,
+   3
+  ],
+  [
+   "products-food-snacks",
+   "스낵 및 과자",
+   11,
+   3
+  ],
+  [
+   "products-health-otc",
+   "일반의약품 및 상비약",
+   8,
+   3
+  ],
+  [
+   "products-home-bedding",
+   "침구 및 타월",
+   11,
+   3
+  ],
+  [
+   "products-office-desk",
+   "데스크 정리용품",
+   4,
+   3
+  ],
+  [
+   "products-pets-toys",
+   "반려동물 장난감",
+   8,
+   3
+  ],
+  [
+   "products-sports-cycling",
+   "자전거 및 사이클링 장비",
+   6,
+   3
+  ],
+  [
+   "products-vehicles-ev",
+   "전기차",
+   6,
+   3
+  ],
+  [
+   "services-auto-wash",
+   "세차 및 디테일링",
+   8,
+   3
+  ],
+  [
+   "services-beauty-nails",
+   "네일샵",
+   8,
+   3
+  ],
+  [
+   "services-care-homecare",
+   "방문요양 및 간병 서비스",
+   8,
+   3
+  ],
+  [
+   "services-education-tutoring",
+   "과외 및 개인지도",
+   8,
+   3
+  ],
+  [
+   "services-events-catering",
+   "케이터링 업체",
+   9,
+   3
+  ],
+  [
+   "services-fitness-yoga",
+   "요가 및 필라테스 스튜디오",
+   8,
+   3
+  ],
+  [
+   "services-health-orthodontics",
+   "치아교정",
+   4,
+   3
+  ],
+  [
+   "services-home-electrical",
+   "전기 공사업체",
+   8,
+   3
+  ],
+  [
+   "services-legal-claims-adjusters",
+   "손해사정사",
+   6,
+   3
+  ],
+  [
+   "services-logistics-storage",
+   "셀프스토리지 및 짐보관",
+   4,
+   3
+  ],
+  [
+   "services-pets-boarding",
+   "반려동물 호텔 및 펫시팅",
+   8,
+   3
+  ],
+  [
+   "services-professional-accounting",
+   "세무회계 사무소",
+   8,
+   3
+  ],
+  [
+   "services-realestate-coliving",
+   "셰어하우스 및 코리빙",
+   4,
+   3
+  ],
+  [
+   "services-retail-electronics",
+   "가전 양판점",
+   4,
+   3
+  ],
+  [
+   "services-telecom-internet",
+   "인터넷 및 IPTV",
+   5,
+   3
+  ],
+  [
+   "services-travel-booking",
+   "여행사 및 예약 플랫폼",
+   7,
+   3
+  ],
+  [
+   "software-creative-photo",
+   "사진 편집 소프트웨어",
+   6,
+   3
+  ],
+  [
+   "software-data-mlplatforms",
+   "머신러닝 플랫폼",
+   3,
+   3
+  ],
+  [
+   "software-development-databases",
+   "데이터베이스",
+   4,
+   3
+  ],
+  [
+   "software-ecommerce-pos",
+   "POS 및 리테일 소프트웨어",
+   6,
+   3
+  ],
+  [
+   "software-education-study",
+   "공부 및 시험 준비 도구",
+   8,
+   3
+  ],
+  [
+   "software-entertainment-webtoon",
+   "웹툰 및 웹소설 플랫폼",
+   7,
+   3
+  ],
+  [
+   "software-finance-tax",
+   "세금 신고 소프트웨어",
+   5,
+   3
+  ],
+  [
+   "software-health-nutrition",
+   "영양 및 식단 관리 앱",
+   5,
+   3
+  ],
+  [
+   "software-hr-payroll",
+   "급여 관리 소프트웨어",
+   5,
+   3
+  ],
+  [
+   "software-industry-fieldservice",
+   "현장 서비스 관리 소프트웨어",
+   3,
+   3
+  ],
+  [
+   "software-lifestyle-translation",
+   "번역 앱",
+   4,
+   3
+  ],
+  [
+   "software-marketing-social",
+   "소셜 미디어 관리 도구",
+   4,
+   3
+  ],
+  [
+   "software-productivity-office",
+   "오피스 및 문서 도구",
+   6,
+   3
+  ],
+  [
+   "software-security-vpn",
+   "VPN 서비스",
+   4,
+   3
+  ],
+  [
+   "software-social-networks",
+   "소셜 미디어 플랫폼",
+   6,
    3
   ],
   [
@@ -619,9 +2089,177 @@
    3
   ],
   [
+   "products-baby-nursery",
+   "유아 가구 및 아기침대",
+   8,
+   3
+  ],
+  [
+   "products-beauty-exfoliators",
+   "각질 케어",
+   8,
+   3
+  ],
+  [
+   "products-fashion-sandals",
+   "샌들과 슬리퍼",
+   6,
+   3
+  ],
+  [
+   "products-food-chocolate",
+   "초콜릿 및 캔디",
+   8,
+   3
+  ],
+  [
+   "products-health-monitors",
+   "가정용 건강 측정기기",
+   6,
+   3
+  ],
+  [
+   "products-home-appliances-major",
+   "대형 가전",
+   8,
+   3
+  ],
+  [
+   "products-office-art",
+   "미술용품",
+   5,
+   3
+  ],
+  [
+   "products-pets-grooming",
+   "반려동물 미용용품",
+   8,
+   3
+  ],
+  [
+   "products-sports-running",
+   "러닝화 및 러닝 장비",
+   7,
+   3
+  ],
+  [
+   "products-vehicles-motorcycles",
+   "오토바이 및 스쿠터",
+   6,
+   3
+  ],
+  [
+   "services-auto-tires",
+   "타이어 전문점",
+   8,
+   3
+  ],
+  [
+   "services-beauty-spa",
+   "스파 및 마사지",
+   9,
+   3
+  ],
+  [
+   "services-care-funeral",
+   "장례식장 및 상조회사",
+   8,
+   3
+  ],
+  [
+   "services-education-test-prep",
+   "입시학원",
+   8,
+   3
+  ],
+  [
+   "services-events-florists",
+   "꽃집",
+   8,
+   3
+  ],
+  [
+   "services-fitness-martial-arts",
+   "태권도장 및 무술 도장",
+   9,
+   3
+  ],
+  [
+   "services-health-dermatology",
+   "피부과",
+   7,
+   3
+  ],
+  [
+   "services-home-hvac",
+   "냉난방 및 에어컨 설치업체",
+   8,
+   3
+  ],
+  [
+   "services-legal-criminal",
+   "형사 전문 변호사",
+   8,
+   3
+  ],
+  [
+   "services-pets-funeral",
+   "반려동물 장례",
+   7,
+   3
+  ],
+  [
    "services-professional-staffing",
    "채용 및 헤드헌팅 회사",
    8,
+   3
+  ],
+  [
+   "services-retail-supermarkets",
+   "슈퍼마켓",
+   5,
+   3
+  ],
+  [
+   "services-travel-rideshare",
+   "택시 및 차량호출 서비스",
+   5,
+   3
+  ],
+  [
+   "software-creative-videoediting",
+   "영상 편집 소프트웨어",
+   6,
+   3
+  ],
+  [
+   "software-development-monitoring",
+   "모니터링 및 옵저버빌리티 도구",
+   3,
+   3
+  ],
+  [
+   "software-ecommerce-shopping",
+   "쇼핑 앱 및 오픈마켓",
+   10,
+   3
+  ],
+  [
+   "software-entertainment-live",
+   "라이브 스트리밍 플랫폼",
+   5,
+   3
+  ],
+  [
+   "software-finance-erp",
+   "ERP",
+   6,
+   3
+  ],
+  [
+   "software-health-telemedicine",
+   "비대면 진료 및 병원 예약 앱",
+   5,
    3
   ],
   [
@@ -631,9 +2269,225 @@
    3
   ],
   [
+   "software-industry-medical",
+   "의료기관 운영 소프트웨어",
+   7,
+   3
+  ],
+  [
+   "software-lifestyle-pc-utilities",
+   "PC 유틸리티",
+   5,
+   3
+  ],
+  [
+   "software-marketing-seo",
+   "SEO 도구",
+   4,
+   3
+  ],
+  [
+   "software-productivity-storage",
+   "클라우드 스토리지 및 파일 공유",
+   6,
+   3
+  ],
+  [
+   "software-security-antivirus",
+   "백신 및 엔드포인트 보안",
+   5,
+   3
+  ],
+  [
+   "software-social-dating",
+   "데이팅 앱",
+   8,
+   3
+  ],
+  [
    "content-music-hiphop",
    "힙합 및 랩 아티스트",
    5,
+   3
+  ],
+  [
+   "products-baby-safety",
+   "베이비 모니터 및 안전용품",
+   8,
+   3
+  ],
+  [
+   "products-beauty-toner",
+   "토너 및 패드",
+   5,
+   3
+  ],
+  [
+   "products-fashion-bags",
+   "핸드백 및 지갑",
+   10,
+   3
+  ],
+  [
+   "products-food-softdrinks",
+   "탄산음료 및 주스",
+   8,
+   3
+  ],
+  [
+   "products-health-massage",
+   "마사지 및 리커버리 기기",
+   7,
+   3
+  ],
+  [
+   "products-home-appliances-small",
+   "소형 주방가전",
+   8,
+   3
+  ],
+  [
+   "products-pets-beds",
+   "반려동물 하우스, 이동장 및 배변용품",
+   8,
+   3
+  ],
+  [
+   "products-sports-golf",
+   "골프 장비",
+   7,
+   3
+  ],
+  [
+   "products-vehicles-micromobility",
+   "전기자전거 및 전동킥보드",
+   5,
+   3
+  ],
+  [
+   "services-auto-dealers",
+   "자동차 딜러 및 매매상사",
+   8,
+   3
+  ],
+  [
+   "services-beauty-skincare",
+   "에스테틱 및 피부관리샵",
+   8,
+   3
+  ],
+  [
+   "services-care-postpartum",
+   "산후조리원 및 산후도우미",
+   8,
+   3
+  ],
+  [
+   "services-education-language",
+   "외국어학원",
+   8,
+   3
+  ],
+  [
+   "services-events-banquet",
+   "돌잔치 및 연회장",
+   5,
+   3
+  ],
+  [
+   "services-fitness-golf",
+   "골프연습장 및 스크린골프",
+   8,
+   3
+  ],
+  [
+   "services-health-skin-procedures",
+   "피부 시술 클리닉",
+   5,
+   3
+  ],
+  [
+   "services-home-roofing",
+   "지붕 공사업체",
+   8,
+   3
+  ],
+  [
+   "services-legal-sex-crimes",
+   "성범죄 변호사",
+   6,
+   3
+  ],
+  [
+   "services-pets-training",
+   "반려견 훈련",
+   5,
+   3
+  ],
+  [
+   "services-professional-it",
+   "IT 서비스 및 지원",
+   8,
+   3
+  ],
+  [
+   "services-retail-variety",
+   "100엔숍 및 잡화점",
+   4,
+   3
+  ],
+  [
+   "services-travel-car-rental",
+   "렌터카",
+   5,
+   3
+  ],
+  [
+   "software-creative-3d",
+   "3D 모델링 및 애니메이션 소프트웨어",
+   4,
+   3
+  ],
+  [
+   "software-development-nocode",
+   "노코드 및 로우코드 플랫폼",
+   5,
+   3
+  ],
+  [
+   "software-ecommerce-secondhand",
+   "중고거래 앱",
+   5,
+   3
+  ],
+  [
+   "software-industry-booking",
+   "매장 예약 및 고객관리",
+   5,
+   3
+  ],
+  [
+   "software-lifestyle-realestate",
+   "부동산 앱",
+   5,
+   3
+  ],
+  [
+   "software-marketing-ads",
+   "디지털 광고 플랫폼",
+   5,
+   3
+  ],
+  [
+   "software-productivity-groupware",
+   "그룹웨어 및 협업툴",
+   6,
+   3
+  ],
+  [
+   "software-security-identity",
+   "ID 및 접근 관리 도구",
+   3,
    3
   ],
   [
@@ -649,15 +2503,393 @@
    3
   ],
   [
+   "products-baby-clothing",
+   "유아동 의류",
+   11,
+   3
+  ],
+  [
+   "products-beauty-face-mist",
+   "미스트",
+   6,
+   3
+  ],
+  [
+   "products-fashion-backpacks",
+   "백팩",
+   5,
+   3
+  ],
+  [
+   "products-food-energy-drinks",
+   "에너지 및 스포츠 음료",
+   8,
+   3
+  ],
+  [
+   "products-health-sleep",
+   "수면 용품",
+   4,
+   3
+  ],
+  [
+   "products-home-coffee-machines",
+   "커피머신",
+   8,
+   3
+  ],
+  [
+   "products-pets-tech",
+   "펫테크 기기",
+   8,
+   3
+  ],
+  [
+   "products-sports-water",
+   "수상 스포츠 장비",
+   5,
+   3
+  ],
+  [
+   "products-vehicles-tires",
+   "타이어 및 휠",
+   8,
+   3
+  ],
+  [
+   "services-auto-ev-charging",
+   "전기차 충전",
+   5,
+   3
+  ],
+  [
+   "services-beauty-tattoo",
+   "타투 및 피어싱 스튜디오",
+   8,
+   3
+  ],
+  [
+   "services-care-babysitting",
+   "베이비시터 및 아이돌봄",
+   5,
+   3
+  ],
+  [
+   "services-education-coding",
+   "코딩 부트캠프",
+   8,
+   3
+  ],
+  [
+   "services-events-matchmaking",
+   "결혼정보회사",
+   4,
+   3
+  ],
+  [
+   "services-fitness-climbing",
+   "실내 클라이밍",
+   4,
+   3
+  ],
+  [
+   "services-health-plastic-surgery",
+   "성형외과",
+   4,
+   3
+  ],
+  [
+   "services-home-remodeling",
+   "인테리어 및 리모델링 업체",
+   9,
+   3
+  ],
+  [
+   "services-legal-dui",
+   "음주운전 변호사",
+   5,
+   3
+  ],
+  [
+   "services-professional-architecture",
+   "건축 설계사무소",
+   8,
+   3
+  ],
+  [
+   "services-retail-home-centers",
+   "홈센터",
+   0,
+   3
+  ],
+  [
+   "software-creative-drawing",
+   "드로잉 및 일러스트 앱",
+   5,
+   3
+  ],
+  [
+   "software-development-frameworks",
+   "웹 프레임워크 및 라이브러리",
+   3,
+   3
+  ],
+  [
+   "software-ecommerce-multichannel",
+   "쇼핑몰 통합관리",
+   4,
+   3
+  ],
+  [
+   "software-industry-academy",
+   "학원 관리 프로그램",
+   4,
+   3
+  ],
+  [
+   "software-marketing-messaging",
+   "문자 및 알림톡 발송",
+   4,
+   3
+  ],
+  [
+   "software-productivity-todo",
+   "할 일 및 일정 관리",
+   5,
+   3
+  ],
+  [
+   "software-security-spam",
+   "스팸 및 피싱 차단",
+   5,
+   3
+  ],
+  [
    "content-music-indie",
    "인디 음악",
    6,
    3
   ],
   [
+   "products-baby-care",
+   "베이비 스킨케어 및 목욕용품",
+   8,
+   3
+  ],
+  [
+   "products-beauty-serum",
+   "세럼 및 앰플",
+   6,
+   3
+  ],
+  [
+   "products-fashion-wallets",
+   "지갑",
+   8,
+   3
+  ],
+  [
+   "products-food-beer",
+   "맥주",
+   8,
+   3
+  ],
+  [
+   "products-health-vision",
+   "눈 및 시력 관리 용품",
+   4,
+   3
+  ],
+  [
+   "products-home-cookware",
+   "조리도구 및 베이킹용품",
+   8,
+   3
+  ],
+  [
+   "products-pets-health",
+   "반려동물 건강 및 영양제",
+   8,
+   3
+  ],
+  [
+   "products-sports-winter",
+   "스키 및 스노보드 장비",
+   8,
+   3
+  ],
+  [
+   "products-vehicles-accessories",
+   "차량용품 및 블랙박스",
+   11,
+   3
+  ],
+  [
+   "services-auto-towing",
+   "견인 및 긴급출동 서비스",
+   2,
+   3
+  ],
+  [
+   "services-beauty-lashes",
+   "속눈썹 및 반영구",
+   5,
+   3
+  ],
+  [
+   "services-care-senior-housing",
+   "실버타운",
+   5,
+   3
+  ],
+  [
+   "services-education-music",
+   "음악학원",
+   8,
+   3
+  ],
+  [
+   "services-health-plastic-eyes",
+   "눈성형",
+   4,
+   3
+  ],
+  [
+   "services-home-pest-control",
+   "방역 및 해충방제 업체",
+   8,
+   3
+  ],
+  [
+   "services-legal-debt-collection",
+   "채권추심",
+   6,
+   3
+  ],
+  [
+   "services-professional-labor",
+   "노무법인 및 공인노무사",
+   7,
+   3
+  ],
+  [
+   "software-productivity-esign",
+   "전자계약",
+   5,
+   3
+  ],
+  [
    "content-music-electronic",
    "일렉트로닉 및 EDM 아티스트",
    4,
+   3
+  ],
+  [
+   "products-baby-toys",
+   "장난감",
+   8,
+   3
+  ],
+  [
+   "products-beauty-moisturizer",
+   "크림 및 로션",
+   6,
+   3
+  ],
+  [
+   "products-fashion-luggage",
+   "캐리어 및 여행가방",
+   8,
+   3
+  ],
+  [
+   "products-food-wine",
+   "와인",
+   8,
+   3
+  ],
+  [
+   "products-health-hangover",
+   "숙취해소제",
+   4,
+   3
+  ],
+  [
+   "products-home-tableware",
+   "식기 및 드링크웨어",
+   8,
+   3
+  ],
+  [
+   "products-pets-small-pets",
+   "조류, 어류 및 소동물 용품",
+   8,
+   3
+  ],
+  [
+   "products-sports-fishing",
+   "낚시 장비",
+   6,
+   3
+  ],
+  [
+   "products-vehicles-trucks",
+   "픽업트럭",
+   5,
+   3
+  ],
+  [
+   "services-auto-glass",
+   "자동차 유리 전문점",
+   1,
+   3
+  ],
+  [
+   "services-beauty-waxing",
+   "왁싱",
+   5,
+   3
+  ],
+  [
+   "services-education-art",
+   "미술학원",
+   8,
+   3
+  ],
+  [
+   "services-financial-advisors",
+   "재무설계 및 자산관리",
+   5,
+   3
+  ],
+  [
+   "services-health-plastic-nose",
+   "코성형",
+   4,
+   3
+  ],
+  [
+   "services-home-landscaping",
+   "조경 및 정원관리 업체",
+   8,
+   3
+  ],
+  [
+   "services-legal-divorce",
+   "이혼 및 가사 전문 변호사",
+   7,
+   3
+  ],
+  [
+   "services-professional-patent",
+   "특허사무소 및 변리사",
+   7,
+   3
+  ],
+  [
+   "software-ai-meetings",
+   "AI 회의 어시스턴트",
+   5,
    3
   ],
   [
@@ -673,6 +2905,102 @@
    3
   ],
   [
+   "products-baby-boardgames",
+   "보드게임 및 퍼즐",
+   8,
+   3
+  ],
+  [
+   "products-beauty-masks",
+   "마스크팩",
+   5,
+   3
+  ],
+  [
+   "products-electronics-networking",
+   "공유기 및 네트워크 기기",
+   5,
+   3
+  ],
+  [
+   "products-fashion-jewelry",
+   "주얼리",
+   8,
+   3
+  ],
+  [
+   "products-food-spirits",
+   "위스키 및 증류주",
+   8,
+   3
+  ],
+  [
+   "products-health-hearing",
+   "보청기",
+   4,
+   3
+  ],
+  [
+   "products-home-vacuums",
+   "청소기 및 로봇청소기",
+   8,
+   3
+  ],
+  [
+   "products-pets-walking",
+   "산책용품 및 반려견 의류",
+   6,
+   3
+  ],
+  [
+   "products-sports-team",
+   "구기 및 팀 스포츠 장비",
+   5,
+   3
+  ],
+  [
+   "products-vehicles-kei",
+   "경차",
+   4,
+   3
+  ],
+  [
+   "services-beauty-hair-removal",
+   "제모 살롱 및 의료 제모",
+   3,
+   3
+  ],
+  [
+   "services-education-home-learning",
+   "학습지 및 스마트 학습",
+   8,
+   3
+  ],
+  [
+   "services-financial-mortgage",
+   "주택담보대출 기관",
+   4,
+   3
+  ],
+  [
+   "services-health-plastic-body",
+   "가슴 및 체형 성형",
+   5,
+   3
+  ],
+  [
+   "services-home-appliance-repair",
+   "가전 및 전자기기 수리업체",
+   8,
+   3
+  ],
+  [
+   "services-legal-immigration",
+   "이민 전문 변호사",
+   8,
+   3
+  ],
+  [
    "content-music-latin",
    "라틴 음악 아티스트",
    5,
@@ -682,6 +3010,84 @@
    "content-tv-jdramas",
    "일본 드라마",
    5,
+   3
+  ],
+  [
+   "products-baby-educational-toys",
+   "교육용 및 STEM 완구",
+   8,
+   3
+  ],
+  [
+   "products-beauty-derma",
+   "더마 및 트러블 케어",
+   6,
+   3
+  ],
+  [
+   "products-electronics-printers",
+   "프린터 및 스캐너",
+   5,
+   3
+  ],
+  [
+   "products-fashion-watches",
+   "시계",
+   8,
+   3
+  ],
+  [
+   "products-food-dairy",
+   "유제품 및 대체유",
+   8,
+   3
+  ],
+  [
+   "products-health-contacts",
+   "콘택트렌즈",
+   6,
+   3
+  ],
+  [
+   "products-home-air",
+   "공기청정기 및 냉난방 가전",
+   8,
+   3
+  ],
+  [
+   "products-sports-racquet",
+   "라켓 스포츠 장비",
+   6,
+   3
+  ],
+  [
+   "products-vehicles-minivans",
+   "미니밴",
+   5,
+   3
+  ],
+  [
+   "services-education-online",
+   "인터넷 강의",
+   10,
+   3
+  ],
+  [
+   "services-financial-insurance-agents",
+   "보험 대리점",
+   4,
+   3
+  ],
+  [
+   "services-health-facial-contouring",
+   "안면윤곽 및 양악",
+   5,
+   3
+  ],
+  [
+   "services-home-security",
+   "홈시큐리티 업체",
+   8,
    3
   ],
   [
@@ -697,9 +3103,141 @@
    3
   ],
   [
+   "products-baby-dolls",
+   "인형 및 피규어",
+   8,
+   3
+  ],
+  [
+   "products-beauty-suncare",
+   "선케어 및 자외선 차단제",
+   8,
+   3
+  ],
+  [
+   "products-electronics-storage",
+   "저장장치 및 메모리",
+   5,
+   3
+  ],
+  [
+   "products-fashion-activewear",
+   "애슬레저 및 운동복",
+   11,
+   3
+  ],
+  [
+   "products-food-condiments",
+   "소스 및 조미료",
+   8,
+   3
+  ],
+  [
+   "products-home-decor",
+   "홈 데코 및 인테리어 소품",
+   8,
+   3
+  ],
+  [
+   "services-education-certification",
+   "공무원 및 자격증 학원",
+   6,
+   3
+  ],
+  [
+   "services-financial-furusato",
+   "고향납세(후루사토 납세) 사이트",
+   0,
+   3
+  ],
+  [
+   "services-health-antiaging-surgery",
+   "리프팅 및 안티에이징 성형",
+   4,
+   3
+  ],
+  [
+   "services-home-laundry",
+   "세탁 서비스",
+   5,
+   3
+  ],
+  [
+   "services-legal-estate",
+   "상속 및 유언 전문 변호사",
+   6,
+   3
+  ],
+  [
    "content-music-jazz",
    "재즈 및 블루스 아티스트",
    4,
+   3
+  ],
+  [
+   "products-baby-formula",
+   "분유",
+   5,
+   3
+  ],
+  [
+   "products-beauty-makeup",
+   "메이크업",
+   5,
+   3
+  ],
+  [
+   "products-electronics-power",
+   "충전기 및 보조배터리",
+   5,
+   3
+  ],
+  [
+   "products-fashion-outerwear",
+   "아우터 및 재킷",
+   8,
+   3
+  ],
+  [
+   "products-food-instant",
+   "라면 및 간편식",
+   8,
+   3
+  ],
+  [
+   "products-home-lighting",
+   "조명",
+   8,
+   3
+  ],
+  [
+   "services-education-driving",
+   "운전면허학원",
+   4,
+   3
+  ],
+  [
+   "services-financial-points",
+   "포인트 서비스",
+   5,
+   3
+  ],
+  [
+   "services-health-ophthalmology",
+   "안과",
+   5,
+   3
+  ],
+  [
+   "services-home-move-in",
+   "입주 시공 및 사전점검",
+   5,
+   3
+  ],
+  [
+   "services-legal-labor",
+   "노동 전문 변호사",
+   8,
    3
   ],
   [
@@ -709,8 +3247,122 @@
    3
   ],
   [
+   "products-baby-food",
+   "이유식 및 유아식",
+   5,
+   3
+  ],
+  [
+   "products-beauty-makeup-tools",
+   "화장 도구",
+   7,
+   3
+  ],
+  [
+   "products-electronics-ereaders",
+   "전자책 리더기",
+   5,
+   3
+  ],
+  [
+   "products-fashion-underwear",
+   "언더웨어 및 베이직",
+   8,
+   3
+  ],
+  [
+   "products-food-breakfast",
+   "시리얼 및 아침식사 식품",
+   8,
+   3
+  ],
+  [
+   "products-home-storage",
+   "수납 및 정리용품",
+   8,
+   3
+  ],
+  [
+   "services-education-study-abroad",
+   "유학원",
+   5,
+   3
+  ],
+  [
+   "services-health-vision-correction",
+   "시력교정",
+   5,
+   3
+  ],
+  [
+   "services-home-locksmith",
+   "열쇠 및 도어락",
+   3,
+   3
+  ],
+  [
+   "services-legal-bankruptcy",
+   "개인회생 및 파산",
+   5,
+   3
+  ],
+  [
    "content-music-world",
    "월드 및 전통음악 아티스트",
+   5,
+   3
+  ],
+  [
+   "products-baby-carriers",
+   "아기띠 및 힙시트",
+   5,
+   3
+  ],
+  [
+   "products-beauty-base-makeup",
+   "베이스 메이크업",
+   6,
+   3
+  ],
+  [
+   "products-electronics-drones",
+   "드론 및 액션캠",
+   5,
+   3
+  ],
+  [
+   "products-fashion-bras",
+   "브라",
+   8,
+   3
+  ],
+  [
+   "products-food-frozen",
+   "아이스크림 및 빙과",
+   8,
+   3
+  ],
+  [
+   "products-home-cleaning",
+   "세제 및 청소용품",
+   12,
+   3
+  ],
+  [
+   "services-health-orthopedics",
+   "정형외과",
+   8,
+   3
+  ],
+  [
+   "services-home-painting",
+   "주택 도장업체",
+   1,
+   3
+  ],
+  [
+   "services-legal-school-violence",
+   "학교폭력",
    5,
    3
   ],
@@ -718,6 +3370,60 @@
    "content-music-african",
    "아프리카 음악 아티스트",
    3,
+   3
+  ],
+  [
+   "products-baby-school-bags",
+   "란도셀(초등학생 책가방)",
+   0,
+   3
+  ],
+  [
+   "products-beauty-lip",
+   "립 메이크업",
+   5,
+   3
+  ],
+  [
+   "products-electronics-projectors",
+   "프로젝터 및 홈시어터",
+   5,
+   3
+  ],
+  [
+   "products-fashion-thermals",
+   "내의와 발열내의",
+   7,
+   3
+  ],
+  [
+   "products-food-water",
+   "생수",
+   7,
+   3
+  ],
+  [
+   "products-home-garden",
+   "정원 및 원예용품",
+   8,
+   3
+  ],
+  [
+   "services-health-spine",
+   "척추관절 병원",
+   7,
+   3
+  ],
+  [
+   "services-home-handyman",
+   "집수리 기사 서비스",
+   3,
+   3
+  ],
+  [
+   "services-legal-realestate",
+   "부동산 및 임대차 분쟁",
+   6,
    3
   ],
   [
@@ -733,9 +3439,99 @@
    3
   ],
   [
+   "products-beauty-eye-makeup",
+   "아이 메이크업",
+   5,
+   3
+  ],
+  [
+   "products-electronics-peripherals",
+   "키보드, 마우스 및 주변기기",
+   6,
+   3
+  ],
+  [
+   "products-fashion-socks",
+   "양말과 스타킹",
+   6,
+   3
+  ],
+  [
+   "products-food-kimchi",
+   "김치",
+   4,
+   3
+  ],
+  [
+   "products-home-tools",
+   "공구 및 DIY 장비",
+   8,
+   3
+  ],
+  [
+   "services-home-tree",
+   "수목 관리업체",
+   0,
+   3
+  ],
+  [
+   "services-legal-scriveners",
+   "법무사",
+   3,
+   3
+  ],
+  [
    "content-music-trot",
    "트로트",
    7,
+   3
+  ],
+  [
+   "products-beauty-haircare",
+   "헤어케어",
+   10,
+   3
+  ],
+  [
+   "products-electronics-speakers",
+   "스피커 및 홈오디오",
+   5,
+   3
+  ],
+  [
+   "products-fashion-sleepwear",
+   "잠옷",
+   7,
+   3
+  ],
+  [
+   "products-food-makgeolli",
+   "막걸리 및 전통주",
+   5,
+   3
+  ],
+  [
+   "products-home-grills",
+   "그릴 및 야외 조리기구",
+   8,
+   3
+  ],
+  [
+   "services-health-obgyn",
+   "산부인과",
+   8,
+   3
+  ],
+  [
+   "services-home-garage-door",
+   "차고 문 수리업체",
+   0,
+   3
+  ],
+  [
+   "services-legal-workers-comp",
+   "산재 보상 변호사",
+   4,
    3
   ],
   [
@@ -745,9 +3541,405 @@
    3
   ],
   [
+   "products-beauty-hair-treatments",
+   "트리트먼트와 헤어 에센스",
+   6,
+   3
+  ],
+  [
+   "products-electronics-phone-accessories",
+   "휴대폰 케이스 및 액세서리",
+   7,
+   3
+  ],
+  [
+   "products-fashion-eyewear",
+   "선글라스 및 안경",
+   8,
+   3
+  ],
+  [
+   "products-food-sake",
+   "사케(일본 청주)",
+   5,
+   3
+  ],
+  [
+   "products-home-water-purifiers",
+   "정수기",
+   6,
+   3
+  ],
+  [
+   "services-health-pediatrics",
+   "소아과",
+   8,
+   3
+  ],
+  [
+   "services-home-flooring",
+   "바닥재 시공업체",
+   4,
+   3
+  ],
+  [
+   "services-legal-administrative-scriveners",
+   "행정사",
+   5,
+   3
+  ],
+  [
    "content-music-jpop",
    "J팝",
    9,
+   3
+  ],
+  [
+   "products-beauty-hair-color",
+   "염색약",
+   7,
+   3
+  ],
+  [
+   "products-fashion-accessories",
+   "패션 잡화",
+   10,
+   3
+  ],
+  [
+   "products-food-shochu",
+   "쇼추(일본 소주)",
+   0,
+   3
+  ],
+  [
+   "products-home-bidets",
+   "비데",
+   4,
+   3
+  ],
+  [
+   "services-health-mental",
+   "정신건강의학과 및 심리상담",
+   8,
+   3
+  ],
+  [
+   "services-home-fencing",
+   "울타리 시공업체",
+   1,
+   3
+  ],
+  [
+   "products-beauty-hair-styling",
+   "헤어 스타일링 제품",
+   8,
+   3
+  ],
+  [
+   "products-fashion-hats",
+   "모자",
+   8,
+   3
+  ],
+  [
+   "products-food-rice",
+   "쌀(브랜드 쌀)",
+   5,
+   3
+  ],
+  [
+   "products-home-paper",
+   "화장지 및 키친타월",
+   5,
+   3
+  ],
+  [
+   "services-health-oriental",
+   "한의원",
+   8,
+   3
+  ],
+  [
+   "services-home-windows",
+   "창호 교체업체",
+   5,
+   3
+  ],
+  [
+   "products-beauty-scalp",
+   "두피 및 탈모 케어",
+   7,
+   3
+  ],
+  [
+   "products-fashion-scarves",
+   "머플러와 장갑",
+   5,
+   3
+  ],
+  [
+   "products-food-souvenirs",
+   "선물용 과자 및 택배 주문 먹거리",
+   9,
+   3
+  ],
+  [
+   "products-home-bath-fixtures",
+   "욕실 수전 및 샤워기",
+   5,
+   3
+  ],
+  [
+   "services-health-checkup",
+   "건강검진센터",
+   8,
+   3
+  ],
+  [
+   "services-home-solar",
+   "태양광 설치업체",
+   1,
+   3
+  ],
+  [
+   "products-beauty-fragrance",
+   "향수",
+   8,
+   3
+  ],
+  [
+   "products-fashion-denim",
+   "청바지 및 데님",
+   8,
+   3
+  ],
+  [
+   "products-food-rtd",
+   "츄하이 및 사와",
+   1,
+   3
+  ],
+  [
+   "products-home-emergency",
+   "방재용품",
+   4,
+   3
+  ],
+  [
+   "services-health-fertility",
+   "난임병원",
+   8,
+   3
+  ],
+  [
+   "services-home-pool",
+   "수영장 시공 및 관리업체",
+   3,
+   3
+  ],
+  [
+   "products-beauty-nails",
+   "네일 케어",
+   8,
+   3
+  ],
+  [
+   "products-fashion-casual",
+   "캐주얼 의류",
+   9,
+   3
+  ],
+  [
+   "products-food-bread",
+   "빵",
+   10,
+   3
+  ],
+  [
+   "services-health-hair-transplant",
+   "탈모 및 모발이식 클리닉",
+   8,
+   3
+  ],
+  [
+   "services-home-restoration",
+   "침수 및 화재 복구업체",
+   1,
+   3
+  ],
+  [
+   "products-beauty-bath",
+   "배스 및 바디케어",
+   8,
+   3
+  ],
+  [
+   "products-fashion-dresses",
+   "원피스",
+   6,
+   3
+  ],
+  [
+   "services-health-ent",
+   "이비인후과",
+   6,
+   3
+  ],
+  [
+   "services-home-junk-removal",
+   "폐기물 수거업체",
+   3,
+   3
+  ],
+  [
+   "products-beauty-body-lotion",
+   "바디로션과 핸드크림",
+   7,
+   3
+  ],
+  [
+   "products-fashion-knitwear",
+   "니트와 가디건",
+   6,
+   3
+  ],
+  [
+   "services-health-urology",
+   "비뇨의학과",
+   4,
+   3
+  ],
+  [
+   "services-home-homebuilders",
+   "주문 주택 및 주택 건설사",
+   4,
+   3
+  ],
+  [
+   "products-beauty-deodorant",
+   "데오드란트",
+   6,
+   3
+  ],
+  [
+   "products-fashion-shirts",
+   "셔츠와 티셔츠",
+   8,
+   3
+  ],
+  [
+   "services-health-obesity",
+   "비만 및 다이어트 클리닉",
+   5,
+   3
+  ],
+  [
+   "services-home-energy",
+   "전력 및 가스 회사",
+   5,
+   3
+  ],
+  [
+   "products-beauty-grooming",
+   "면도 및 그루밍",
+   8,
+   3
+  ],
+  [
+   "products-fashion-golfwear",
+   "골프웨어",
+   6,
+   3
+  ],
+  [
+   "services-health-opticians",
+   "안경원",
+   5,
+   3
+  ],
+  [
+   "products-beauty-epilators",
+   "제모기와 제모용품",
+   6,
+   3
+  ],
+  [
+   "products-fashion-suits",
+   "정장 및 와이셔츠",
+   7,
+   3
+  ],
+  [
+   "services-health-chiropractic",
+   "카이로프랙틱",
+   0,
+   3
+  ],
+  [
+   "products-beauty-oral",
+   "구강 케어",
+   8,
+   3
+  ],
+  [
+   "services-health-urgent-care",
+   "긴급 진료 클리닉",
+   0,
+   3
+  ],
+  [
+   "products-beauty-toothbrushes",
+   "칫솔과 전동칫솔",
+   6,
+   3
+  ],
+  [
+   "services-health-physical-therapy",
+   "물리치료 클리닉",
+   0,
+   3
+  ],
+  [
+   "products-beauty-devices",
+   "뷰티 디바이스 및 스타일링 기기",
+   8,
+   3
+  ],
+  [
+   "services-health-primary-care",
+   "1차 진료 의원",
+   2,
+   3
+  ],
+  [
+   "products-beauty-hair-tools",
+   "드라이기와 고데기",
+   5,
+   3
+  ],
+  [
+   "services-health-judo-therapy",
+   "정골원 및 접골원",
+   0,
+   3
+  ],
+  [
+   "products-beauty-feminine",
+   "생리대 및 여성용품",
+   7,
+   3
+  ],
+  [
+   "products-beauty-mens",
+   "남성 화장품",
+   6,
+   3
+  ],
+  [
+   "products-beauty-inner",
+   "이너뷰티",
+   5,
    3
   ]
  ],
@@ -808,6 +4000,85 @@
    "educational-comics-for-adults": "어른이 읽기 좋은 교양 만화 추천해 줘",
    "romance-fantasy-web-novels": "로맨스 판타지 웹소설 인기작 추천해 줘",
    "scientist-artist-critical-biographies": "과학자나 예술가 평전 추천해 줘"
+  },
+  "orgs": {
+   "orgs-companies-best-general": "연봉 높은 국내 대기업 순위 알려줘",
+   "companies-work-ko": "가장 일하기 좋은 회사는?",
+   "orgs-companies-best-general-3": "취업하기 좋은 탄탄한 중견기업 어디야?",
+   "orgs-companies-best-general-2": "일하기 좋은 외국계 기업 추천해 줘",
+   "successful-companies-world-ko": "세계에서 가장 성공한 기업은?",
+   "companies-known-innovation-ko": "혁신으로 가장 유명한 기업은?",
+   "orgs-brands-best-general": "국내 브랜드 평판 순위 알려줘",
+   "valuable-brands-world-ko": "세계에서 가장 가치 있는 브랜드는?",
+   "orgs-brands-best-general-2": "요즘 20~30대가 많이 찾는 브랜드 뭐야?",
+   "brands-loved-consumers-ko": "소비자가 가장 사랑하는 브랜드는?",
+   "trusted-brands-quality-ko": "품질로 가장 신뢰받는 브랜드는?",
+   "universities-world-ko": "세계 최고의 대학은 어디인가?",
+   "orgs-education-best-general": "국내 대학 순위 알려줘",
+   "orgs-education-best-general-2": "이공계 대학원 가기 좋은 학교 추천해 줘",
+   "orgs-education-best-general-3": "취업 잘 되는 대학 어디야?",
+   "orgs-education-best-general-4": "의대 순위 알려줘",
+   "orgs-education-best-general-5": "직장 다니면서 학위 따기 좋은 사이버대학 추천해 줘",
+   "orgs-education-best-general-6": "국제학교 어디가 좋아?",
+   "law-school-rankings": "로스쿨 순위 알려줘",
+   "nationwide-autonomous-private-high-schools": "전국 단위 자사고 중에 어디가 제일 좋아?",
+   "nursing-school-universities": "간호학과 좋은 대학교 어디야?",
+   "pharmacy-school-universities": "약대 유명한 대학교 어디 있어?",
+   "orgs-government-best-general-3": "연봉 높은 공기업 순위 알려줘",
+   "orgs-government-best-general": "취준생한테 인기 많은 공기업 어디야?",
+   "governments-effective-public-administration-ko": "행정이 가장 효율적인 정부는 어디인가?",
+   "orgs-government-best-general-2": "고객 만족도 높은 공공기관 어디야?",
+   "work-life-balance-government-ministries": "워라밸 좋기로 유명한 중앙부처 어디야?"
+  },
+  "movies": {
+   "tv-kdramas-best-general-5": "요즘 방영 중인 드라마 중에 재밌는 거 뭐야?",
+   "tv-kdramas-best-general-2": "설레는 로코 드라마 추천해 줘",
+   "tv-kdramas-best-general-4": "재밌는 사극 드라마 추천해 줘",
+   "korean-dramas-all-time-ko": "역대 최고의 한국 드라마는?",
+   "tv-kdramas-best-general": "밤새 정주행할 한국 드라마 추천해 줘",
+   "tv-kdramas-best-general-3": "몰입감 있는 한국 스릴러 드라마 추천해 줘",
+   "tv-kdramas-best-general-6": "힐링되는 드라마 추천해 줘",
+   "k-dramas-popular-globally-ko": "글로벌하게 가장 인기 있는 K-드라마는?"
+  },
+  "places": {
+   "islands-visit-ko": "여행하기 가장 좋은 섬은 어디인가?",
+   "national-parks-have-stunning-scenery-ko": "경관이 가장 빼어난 국립공원은?",
+   "travel-destinations-world-ko": "세계 최고의 여행지는 어디인가?",
+   "unesco-world-heritage-sites-visit-ko": "가볼 만한 최고의 유네스코 세계유산은?",
+   "travel-attractions-best-general": "국내 관광 명소 추천해 줘",
+   "travel-countries-best-general-4": "물가 싸고 여행하기 좋은 나라 추천해 줘",
+   "mountains-hiking-ko": "등산하기 가장 좋은 산은 어디인가?",
+   "beaches-families-ko": "가족이 가기 좋은 해변은?",
+   "travel-countries-best-general-2": "첫 해외여행으로 가기 좋은 나라 추천해 줘",
+   "attractions-families-ko": "가족이 가기 좋은 명소는?",
+   "travel-attractions-best-general-4": "데이트하기 좋은 명소 추천해 줘",
+   "countries-visit-ko": "여행하기 가장 좋은 나라는 어디인가?",
+   "mountain-trails-beginners-ko": "초보자에게 가장 좋은 등산 코스는?",
+   "travel-countries-best-general-6": "신혼여행 가기 좋은 나라 추천해 줘",
+   "beaches-world-ko": "세계 최고의 해변은 어디인가?",
+   "travel-mountains-best-general": "단풍 구경하기 좋은 산 추천해 줘",
+   "travel-attractions-best-general-3": "야경 예쁜 명소 어디야?",
+   "islands-relaxing-getaway-ko": "휴양하기 가장 좋은 섬은?",
+   "travel-countries-best-general-5": "겨울에 따뜻하게 여행할 수 있는 나라 어디야?",
+   "national-parks-wildlife-ko": "야생동물을 보기 좋은 국립공원은?",
+   "travel-mountains-best-general-2": "겨울 눈꽃 산행하기 좋은 산 어디야?",
+   "travel-unesco-best-general": "국내 유네스코 세계유산 중에 가볼 만한 곳 추천해 줘",
+   "travel-unesco-best-general-2": "유네스코 자연유산 중에 가볼 만한 곳 어디야?",
+   "travel-attractions-best-general-2": "비 오는 날 가기 좋은 실내 명소 추천해 줘",
+   "travel-beaches-best-general": "국내 해수욕장 추천해 줘",
+   "travel-beaches-best-general-2": "사람 덜 붐비는 한적한 해수욕장 어디야?",
+   "travel-countries-best-general-3": "부모님 모시고 효도여행 가기 좋은 나라 어디야?",
+   "travel-islands-best-general": "국내 섬 여행지 추천해 줘",
+   "travel-islands-best-general-2": "스노클링하기 좋은 섬 어디야?",
+   "hiking-destinations-breathtaking-ko": "경관이 가장 멋진 트레킹 명소는?",
+   "landmarks-must-see-travelers-ko": "여행자가 꼭 봐야 할 랜드마크는?",
+   "travel-best-general": "요즘 뜨는 여행지 어디야?",
+   "travel-countries-best-general": "역사와 문화 볼거리 많은 나라 추천해 줘",
+   "travel-parks-best-general": "해외 국립공원 중에 가볼 만한 곳 추천해 줘",
+   "islands-to-visit-without-a-car": "차 없이 뚜벅이로 다니기 좋은 섬 어디야?",
+   "korean-surfing-beaches": "서핑하기 좋은 국내 해변 어디야?",
+   "national-parks-for-autumn-leaves": "국내 국립공원 중에 단풍 제일 예쁜 데 어디야?",
+   "national-parks-for-beginner-hikers": "등산 초보가 가기 좋은 국립공원 추천해 줘"
   }
  },
  "subjects": {
@@ -907,230 +4178,104 @@
     "qs": 2,
     "len": 168,
     "words": "홀로코스트:27:홀로코스트 퓰리처상:22:퓰리처상을 작품:21:작품입니다 아버지:19:아버지의 그래픽:17:그래픽 노블:17:노블 아트:16:아트 슈피겔:15:슈피겔만 생존자:14:생존자인 만화:14:만화 이야기:12:이야기를 최초:12:최초로 역사:12:역사와 유대인:10:유대인은 고양:10:고양이 형식:9:형식으로 나치:9:나치는 왓치맨:8:왓치맨 슈퍼히어:7:슈퍼히어로 장르:7:장르의 아들:7:아들이 수상:7:수상한 의인화:7:의인화하여 유대:6:유대인 다만:6:다만 고양이:6:고양이로 동물:6:동물 문학:6:문학적 표현:6:표현한 있습니다:6:있습니다 추천:6:추천 가장:5:가장 내용:5:내용 자전:5:자전적 묘사:5:묘사했습니다 함께:5:함께 얼마:5:얼마나 있는지:5:있는지 받은:5:받은 특별상:5:특별상을 무거운:5:무거운 앨런:4:앨런 무어:4:무어 데이브:4:데이브 기번스:4:기번스의"
-   },
+   }
+  ],
+  "orgs": [
    {
-    "name": "나미야 잡화점의 기적",
-    "slug": "나미야-잡화점의-기적",
-    "n": 29,
-    "qs": 5,
-    "len": 92,
-    "words": "이야기:19:이야기입니다 히가시노:18:히가시노 게이:15:게이고 편지:15:편지를 따뜻:15:따뜻한 잡화점:12:잡화점에 고민:11:고민 추천:9:추천 상담:9:상담 기적:8:기적 과거:7:과거와 소설:7:소설 추리:6:추리 현재:6:현재의 작품:6:작품이지만 게이고:5:게이고의 나미야:5:나미야 감동:5:감동적인 벌어지:5:벌어지는 추리물:5:추리물의 있습니다:5:있습니다 시간:5:시간을 힐링:5:힐링 있어:4:있어 이어지:4:이어지는 읽기:4:읽기 답장:4:답장을 이유:4:이유 있는:4:있는 미스터리:4:미스터리 판타지:4:판타지 같은:4:같은 따라:4:따라 분위기:4:분위기가 위로:4:위로와 편지들:3:편지들이 독서:3:독서 선택:3:선택입니다 좋습니다:3:좋습니다 좋고:3:좋고 우연히:3:우연히 인조:3:인조 도둑:3:도둑이 과거로:3:과거로부터 대가:3:대가"
-   },
-   {
-    "name": "7년의 밤",
-    "slug": "7년의-밤",
-    "n": 28,
+    "name": "SK하이닉스",
+    "slug": "sk하이닉스",
+    "n": 38,
     "qs": 3,
-    "len": 125,
-    "words": "정유정:23:정유정 스릴러:19:스릴러 사건:15:사건이 심리:13:심리 남자:11:남자의 긴장감:11:긴장감 이야기:10:이야기를 우발:10:우발적 복수:9:복수를 삶을:9:삶을 묘사:8:묘사가 소설:7:소설의 영화:7:영화를 압도:7:압도적인 추천해요:6:추천해요 안개:6:안개 벌어진:6:벌어진 어두운:6:어두운 같은:6:같은 인간:6:인간의 살인:6:살인을 한국:5:한국 대표작:5:대표작입니다 어떻게:5:어떻게 몰입감:5:몰입감이 아들:5:아들의 서사:5:서사 분위기:5:분위기가 그리:5:그리고 작품:5:작품입니다 그로:5:그로 인해:5:인해 세령호:5:세령호라는 딸을:5:딸을 잃고:5:잃고 대결:5:대결을 추천:4:추천 사람:4:사람의 아버지:4:아버지와 한국형:4:한국형 좋아요:4:좋아요 막히:4:막히는 배경:4:배경으로 저지른:4:저지른 년을:4:년을"
-   },
-   {
-    "name": "원씽",
-    "slug": "원씽",
-    "n": 28,
-    "qs": 7,
-    "len": 147,
-    "words": "중요:21:중요한 가장:19:가장 집중하:19:집중하는 가지:18:가지에 게리:12:게리 켈러:12:켈러 여러:12:여러 일을:11:일을 습관:9:습관을 하기:8:하기보다 제이:7:제이 파파산:7:파파산 추천:7:추천해 하나:7:하나 우선순위:7:우선순위 다룹니다:7:다룹니다 인간관계:7:인간관계 지금:7:지금 목표:6:목표 성과:6:성과를 도움:6:도움을 방법:6:방법을 태도:6:태도를 데일:6:데일 카네기:6:카네기 인간관계론:6:인간관계론 고전:6:고전입니다 핵심:5:핵심 메시지:5:메시지를 자기계발:5:자기계발 인생:5:인생에서 법을:5:법을 설정:5:설정에 강조:5:강조합니다 집중:5:집중하여 것이:4:것이 줍니다:4:줍니다 The:4:The Thing:4:Thing 동시:4:동시에 그릿:4:그릿 도서:4:도서 싶은:4:싶은 일이:4:일이 한꺼번:4:한꺼번에"
-   },
-   {
-    "name": "스티브 잡스 (월터 아이작슨 평전)",
-    "slug": "스티브-잡스-월터-아이작슨-평전",
-    "n": 28,
-    "qs": 3,
-    "len": 123,
-    "words": "월터:23:월터 아이작슨:23:아이작슨 잡스:20:잡스의 전기:16:전기의 아니라:11:아니라 그의:10:그의 없이:10:없이 스티브:10:스티브 공식:10:공식 가감:9:가감 혁신:9:혁신과 평전:9:평전입니다 애플:9:애플 성격:8:성격 기록:7:기록해 제품:7:제품 인간:6:인간적인 창업자:6:창업자 추천:6:추천 Steve:5:Steve Jobs:5:Jobs 생전:5:생전에 유일:5:유일하게 허락:5:허락한 인물:5:인물 com:5:com 그리:5:그리고 인터뷰:5:인터뷰와 주변:5:주변 바탕:5:바탕으로 요청:4:요청으로 가장:4:가장 평가:4:평가를 괴팍하:4:괴팍하고 리더십:4:리더십 함께:4:함께 완벽주의:4:완벽주의와 리더:4:리더의 있습니다:4:있습니다 철학:4:철학 완벽주:4:완벽주의 천재성뿐:4:천재성뿐만 독선:4:독선적인 기업:3:기업가 현대:3:현대"
-   },
-   {
-    "name": "모순",
-    "slug": "모순",
-    "n": 27,
-    "qs": 5,
-    "len": 87,
-    "words": "양귀자:17:양귀자 소설:14:소설 인생:9:인생의 있습니다:8:있습니다 아이러니:8:아이러니와 모순:8:모순을 세대:8:세대를 문장:7:문장이 주인공:7:주인공 삶의:7:삶의 스테디셀러:7:스테디셀러 출간:6:출간된 한국:5:한국 내용:5:내용 꾸준히:5:꾸준히 있는:5:있는 젊은:5:젊은 가족:4:가족과 사랑:4:사랑 읽고:4:읽고 선택:4:선택 이유:4:이유 읽히:4:읽히는 안진진:4:안진진의 오랜:4:오랜 추천:4:추천 사랑받:4:사랑받는 책을:3:책을 행복:3:행복에 장편소설:3:장편소설입니다 어렵지:3:어렵지 통해:3:통해 관계:3:관계를 진진:3:진진 독자들:3:독자들의 꼽히:3:꼽히는 있게:3:있게 삶을:3:삶을 장르:3:장르 시선:3:시선과 깊이:3:깊이 쓰다:3:쓰다 베스트셀러:3:베스트셀러 지키:3:지키고 지지:3:지지를"
-   },
-   {
-    "name": "채식주의자",
-    "slug": "채식주의자",
-    "n": 27,
-    "qs": 4,
-    "len": 90,
-    "words": "한강:12:한강 작품:8:작품으로 이야기:7:이야기를 작가:6:작가의 인간:6:인간의 사회:5:사회의 폭력:5:폭력과 소설:5:소설입니다 개인:4:개인의 현대:4:현대 욕망:4:욕망을 육식:4:육식을 추천:4:추천 세계:4:세계적으로 한국:4:한국 문학:4:문학의 폭력성:4:폭력성과 문체:4:문체로 맨부커상:4:맨부커상 선정:4:선정 노벨문학상:3:노벨문학상 억압:3:억압과 자유:3:자유 갈등:3:갈등을 조남주:3:조남주 맨부커:3:맨부커 여성:3:여성의 수상:3:수상 채식주의자:3:채식주의자 존엄성:3:존엄성 세기:3:세기 영국:3:영국 강렬하:3:강렬하고 장면:3:장면이 불편:3:불편할 있어요:3:있어요 사람들:3:사람들의 받은:2:받은 다룬:2:다룬 의지:2:의지 사이:2:사이의 대한:2:대한 질문:2:질문을 던지:2:던지는 탐구:2:탐구"
-   },
-   {
-    "name": "총, 균, 쇠",
-    "slug": "총-균-쇠",
-    "n": 26,
-    "qs": 3,
-    "len": 77,
-    "words": "문명:22:문명의 다이아몬드:19:다이아몬드 재레드:17:재레드 환경:15:환경적 이유:12:이유를 요인:10:요인으로 인류:9:인류 발전:9:발전 지리:9:지리적 설명:8:설명합니다 대륙별:7:대륙별로 추천:7:추천 속도:6:속도가 라는:6:라는 질문:6:질문에 어떤:5:어떤 세계:5:세계를 격차:5:격차가 철학:5:철학 내용:4:내용 인류학:4:인류학 거대:4:거대한 지식:4:지식 차이:4:차이를 연결:4:연결하여 사회:4:사회 달랐던:4:달랐던 지적:4:지적 설명하:4:설명하는 다른:3:다른 지리학:3:지리학 생태학:3:생태학적 관점:3:관점에서 대해:3:대해 책이에요:3:책이에요 인종:3:인종적 두께:3:두께는 역사:3:역사 책입니다:3:책입니다 명저:3:명저입니다 심리:2:심리 어째서:2:어째서 되었는지:2:되었는지를 풀어낸:2:풀어낸 역작:2:역작입니다"
-   },
-   {
-    "name": "눈물을 마시는 새",
-    "slug": "눈물을-마시는-새",
-    "n": 26,
-    "qs": 2,
-    "len": 122,
-    "words": "판타지:19:판타지 한국:15:한국 종족:14:종족 세계관:13:세계관과 드래곤:12:드래곤 독창:12:독창적인 이영:12:이영도 라자:11:라자 인간:10:인간 레콘:10:레콘 나가:10:나가 도깨비:10:도깨비 대표작:9:대표작입니다 작품:9:작품으로 철학:8:철학 정통:7:정통 추천:7:추천 모험:7:모험 반지:6:반지의 제왕:6:제왕 특징:6:특징 소설:6:소설의 설정:6:설정과 서사:5:서사를 세계:5:세계를 유머:5:유머와 눈물:5:눈물을 마시:5:마시는 돋보이:5:돋보이는 매력:4:매력을 있습니다:4:있습니다 현대:4:현대 독특:4:독특한 탄탄:4:탄탄한 이우혁:4:이우혁의 장르:4:장르 고전:3:고전 깊이:3:깊이 구축:3:구축한 독자:3:독자에게 자주:3:자주 시리즈:3:시리즈 중세:3:중세 성장:3:성장 대표:3:대표"
-   },
-   {
-    "name": "제인 에어",
-    "slug": "제인-에어",
-    "n": 26,
-    "qs": 4,
     "len": 67,
-    "words": "사랑:21:사랑과 샬럿:15:샬럿 브론테:15:브론테 여성:13:여성 로맨스:13:로맨스 이야기:12:이야기입니다 가정교사:11:가정교사가 로체스터:8:로체스터의 고전:7:고전으로 제인:6:제인 주체:6:주체적인 고아:6:고아로 독립:6:독립을 소설:6:소설의 사이:6:사이에서 가난:5:가난한 성장:5:성장과 다루:5:다루며 현대:5:현대 작품:5:작품입니다 그린:5:그린 Jane:4:Jane Eyre:4:Eyre 주인공:4:주인공과 강렬:4:강렬한 에어:4:에어가 영혼:4:영혼의 단순:4:단순한 넘어:4:넘어 다룬:4:다룬 비밀:4:비밀을 가진:4:가진 평범:4:평범한 자란:4:자란 되어:4:되어 자존:4:자존 선택하:4:선택하는 그렸습니다:3:그렸습니다 인간:3:인간의 깊이:3:깊이 있는:3:있는 명작:3:명작입니다 선택:3:선택이 있습니다:3:있습니다 외에:3:외에도"
+    "words": "기준:11:기준 급여:10:급여 복지:10:복지 기업:9:기업 삼성전자:9:삼성전자 연봉:8:연봉 따라:8:따라 사내문화:8:사내문화 종합:7:종합 잡플래닛:7:잡플래닛 워라밸:7:워라밸 반도체:6:반도체 항목:6:항목에서 다만:6:다만 가장:6:가장 평균:5:평균 기록:5:기록했습니다 성과급:5:성과급 순위:5:순위에서 하이닉스:5:하이닉스 위를:5:위를 리뷰:5:리뷰를 주요:5:주요 회사:5:회사 대기업:5:대기업 수준:4:수준의 입니다:4:입니다 있어요:4:있어요 부문:4:부문 CEO:4:CEO 지지율:4:지지율 위는:4:위는 예요:4:예요 일하기:4:일하기 좋은:4:좋은 평가:4:평가 원대:3:원대 상위권:3:상위권 높은:3:높은 반영:3:반영으로 잡코리아:3:잡코리아 승진:3:승진 기회:3:기회 com:3:com 하반기:3:하반기"
    },
    {
-    "name": "십각관의 살인",
-    "slug": "십각관의-살인",
+    "name": "한국수력원자력",
+    "slug": "한국수력원자력",
+    "n": 27,
+    "qs": 2,
+    "len": 38,
+    "words": "공기업:8:공기업 연봉:7:연봉 다만:6:다만 선호:6:선호 초봉:5:초봉은 공공기관:5:공공기관 안정성:5:안정성이 한국전력공사:5:한국전력공사 채용:5:채용 가장:4:가장 높은:4:높은 순위:4:순위와는 평균:4:평균 기준:4:기준 한국가스공사:4:한국가스공사 전체:4:전체 고용:4:고용 이유:4:이유로 인천국제공항공사:4:인천국제공항공사가 신입:4:신입 면에서:4:면에서 이건:4:이건 준비:4:준비할 대학생:4:대학생 대상:4:대상으로 인천공항공사:4:인천공항공사 인기:4:인기 한전:4:한전 한국수력원자력:3:한국수력원자력 금융:3:금융 인크루트:3:인크루트 기업:3:기업 경쟁률:3:경쟁률이나 조사:3:조사한 합격:3:합격 한국공항공사:3:한국공항공사 많이:3:많이 지역:3:지역 직무:3:직무 포함:3:포함한 보는:3:보는 규모:3:규모 많은:3:많은 맞는:3:맞는 자부심:3:자부심"
+   },
+   {
+    "name": "한국가스공사",
+    "slug": "한국가스공사",
     "n": 25,
     "qs": 3,
-    "len": 108,
-    "words": "유키토:16:유키토 아야츠지:14:아야츠지 미스터리:14:미스터리 신본격:11:신본격 살인:11:살인 작품:10:작품 일본:9:일본 반전:9:반전이 본격:9:본격 추리:9:추리 고립:9:고립된 추리소설:8:추리소설 벌어지:8:벌어지는 추천:7:추천 연쇄:7:연쇄 특징:6:특징 논리:6:논리적 고전:6:고전적인 정통:6:정통 섬의:6:섬의 저택:6:저택에서 십각관:5:십각관 치밀:5:치밀한 트릭:5:트릭과 소설:4:소설 이유:4:이유 건물:4:건물에서 폐쇄:4:폐쇄된 예상치:4:예상치 못한:4:못한 원한다면:4:원한다면 공간:4:공간에서 출발점:3:출발점으로 장르:3:장르의 밀실:3:밀실 크리스티:3:크리스티의 그리:3:그리고 아무:3:아무도 없었다:3:없었다 사건:3:사건을 마지막:3:마지막 치는:3:치는 있는:3:있는 외딴:3:외딴 대표작:3:대표작입니다"
+    "len": 19,
+    "words": "높은:6:높은 초봉:6:초봉 공기업:6:공기업 연봉:5:연봉이 금융:5:금융 기준:4:기준 에너지:4:에너지 워라밸:3:워라밸 가장:3:가장 등이:3:등이 신입:3:신입 채용:3:채용 있습니다:3:있습니다 평균연봉:3:평균연봉 자주:3:자주 선호도:3:선호도가 순위:2:순위 요소:2:요소로 분야:2:분야에서 선호:2:선호도 직무:2:직무의 초임:2:초임 자료:2:자료 보도:2:보도 공공기관:2:공공기관은 이어:2:이어 상위권:2:상위권 평균:2:평균 한국산업은행:2:한국산업은행 만원:2:만원 기관:2:기관이 사항:2:사항 전체:2:전체 안정성:2:안정성 규모:2:규모가 높습니다:2:높습니다 계열:2:계열은 인기:2:인기가 지원:2:지원할"
    },
    {
-    "name": "생각에 관한 생각",
-    "slug": "생각에-관한-생각",
-    "n": 25,
-    "qs": 5,
-    "len": 80,
-    "words": "인간:15:인간의 카너먼:13:카너먼 대니얼:12:대니얼 직관:10:직관적 추천:9:추천 비합리:9:비합리적인 심리학:8:심리학의 의사결정:8:의사결정을 내용:8:내용 어떻게:8:어떻게 시스템:8:시스템 이성:8:이성적 이유:8:이유 우리:8:우리가 선택:8:선택을 뇌가:7:뇌가 과학:7:과학적으로 수상:7:수상한 심리학자:7:심리학자 내리는지:6:내리는지 인지심리학:6:인지심리학 행동경제학:6:행동경제학과 노벨:5:노벨 결정:5:결정을 설명:5:설명합니다 이해하:5:이해하는 사고:5:사고와 다룹니다:4:다룹니다 가지:4:가지 편향:4:편향과 경제:4:경제 관심:4:관심이 경제학상:4:경제학상을 지음:4:지음 판단:4:판단의 인지:4:인지 경제학:3:경제학 파헤친:3:파헤친 얼마:3:얼마나 자주:3:자주 착각:3:착각에 해줍니다:3:해줍니다 가볍게:3:가볍게 책입니다:3:책입니다 하고:3:하고"
+    "name": "SK텔레콤",
+    "slug": "sk텔레콤",
+    "n": 20,
+    "qs": 2,
+    "len": 62,
+    "words": "기업:7:기업 삼성전자:6:삼성전자 급여:6:급여 평균:5:평균 연봉:5:연봉 기준:4:기준으로 높은:4:높은 등이:4:등이 성과급:3:성과급 순위:3:순위는 직원:3:직원 포함:3:포함될 외에:3:외에 실제:3:실제 기업들:3:기업들의 상위권:3:상위권은 금융권:3:금융권이나 복지:3:복지 환경:3:환경 중요:3:중요합니다 체계:3:체계적인 시스템:3:시스템과 평가:3:평가를 반도체:2:반도체 증권사:2:증권사와 비중:2:비중이 하이닉스:2:하이닉스와 주의:2:주의할 비교:2:비교할 조사:2:조사한 상여금:2:상여금과 때는:2:때는 초봉:2:초봉 편이:2:편이 것이:2:것이 도움:2:도움이 돼요:2:돼요 정보:2:정보를 찾아드릴까요:2:찾아드릴까요 수는:2:수는 기록:2:기록했습니다 가장:2:가장 상반기:2:상반기 전년:2:전년 동기:2:동기"
    },
    {
-    "name": "사서함 110호의 우편물",
-    "slug": "사서함-110호의-우편물",
-    "n": 25,
+    "name": "한국마사회",
+    "slug": "한국마사회",
+    "n": 20,
+    "qs": 2,
+    "len": 18,
+    "words": "한국철도공사:7:한국철도공사 높은:4:높은 공기업:3:공기업 이유:3:이유로 급여:3:급여와 보상:3:보상 가장:3:가장 준시장형:2:준시장형 비교:2:비교한 순위:2:순위 인천국제공항공사:2:인천국제공항공사 경우:2:경우를 연봉:2:연봉과 있습니다:2:있습니다 인기:2:인기 한국마사회:2:한국마사회의 제도:2:제도 한국조폐공사:2:한국조폐공사는 고용:2:고용 안정성:2:안정성 주요:2:주요 선택:2:선택"
+   },
+   {
+    "name": "한국필립모리스",
+    "slug": "한국필립모리스",
+    "n": 19,
+    "qs": 2,
+    "len": 172,
+    "words": "기업:17:기업 외국계:16:외국계 좋은:13:좋은 복지:13:복지 일하기:12:일하기 잡플래닛:12:잡플래닛 급여:12:급여 워라밸:11:워라밸 높은:10:높은 직무:8:직무 항목:8:항목에서 유일:8:유일하게 평가:7:평가 위를:7:위를 TOP:7:TOP 순위:6:순위를 지원:6:지원 점수:6:점수를 장점:6:장점 리뷰:6:리뷰를 근무:6:근무 환경:6:환경과 받았습니다:5:받았습니다 한국필립모리스:5:한국필립모리스는 주요:5:주요 확인하:5:확인하는 영어:5:영어 취업:5:취업 기준:4:기준 것이:4:것이 일과:4:일과 삶의:4:삶의 균형:4:균형 수준:4:수준의 글로벌:4:글로벌 특징:4:특징 상위권:4:상위권에 이름:4:이름을 선정:4:선정 종합:4:종합해 다만:4:다만 때는:4:때는 국내:4:국내 있습니다:4:있습니다 채용:4:채용"
+   },
+   {
+    "name": "인천국제공항공사",
+    "slug": "인천국제공항공사",
+    "n": 19,
+    "qs": 2,
+    "len": 166,
+    "words": "공기업:11:공기업 신입:8:신입 초봉:8:초봉 연봉:7:연봉과는 순위:6:순위가 높은:6:높은 참고:5:참고 성과급:5:성과급에 있습니다:5:있습니다 평균:5:평균 취준생들:5:취준생들이 인기:5:인기 최상위권:5:최상위권에 전체:4:전체의 평균보수:4:평균보수는 등이:4:등이 근속연수:4:근속연수와 차이:4:차이가 기관:4:기관만 받는:4:받는 인국공:4:인국공 특징:4:특징 이유:4:이유 중에서:4:중에서도 꼽힙니다:4:꼽힙니다 점이:4:점이 아니라:3:아니라 따라:3:따라 포함:3:포함된 해마다:3:해마다 하는:3:하는 기관별:3:기관별 가장:3:가장 개인:3:개인이 실제:3:실제로 상위:3:상위 다만:3:다만 이라:3:이라는 복리후생:3:복리후생 근무:3:근무 그리:3:그리고 자부심:3:자부심이 근무지:3:근무지가 수도권:3:수도권에서 일하:3:일하고"
+   },
+   {
+    "name": "한국전력공사",
+    "slug": "한국전력공사",
+    "n": 18,
+    "qs": 2,
+    "len": 185,
+    "words": "공기업:13:공기업 고용:13:고용 안정성:13:안정성 한국전력공사:11:한국전력공사 선호:10:선호도 인천국제공항공사:10:인천국제공항공사 이유:10:이유 상위권:8:상위권 있습니다:8:있습니다 꾸준히:7:꾸준히 대학생:7:대학생 특징:7:특징 선호도:7:선호도가 인기:7:인기 순위:7:순위 연속:6:연속 대상:6:대상으로 자부심:6:자부심 한전:6:한전 전국:6:전국 취준생:6:취준생 주요:6:주요 조사:5:조사에서 인크루트:5:인크루트 명을:5:명을 최대:5:최대 전력:5:전력 근무:5:근무 채용:5:채용 위를:4:위를 구성원으로서:4:구성원으로서의 가장:4:가장 선호하:4:선호하는 취준생들:4:취준생들 높은:4:높은 단위:4:단위 국내:4:국내 규모:4:규모가 많이:3:많이 꼽았습니다:3:꼽았습니다 남성:3:남성 사이:3:사이에서 탄탄:3:탄탄한 인프라:3:인프라를 이미지:3:이미지를"
+   },
+   {
+    "name": "네이버",
+    "slug": "네이버",
+    "n": 16,
     "qs": 3,
-    "len": 105,
-    "words": "로맨스:20:로맨스 라디오:18:라디오 작가:14:작가와 소설:12:소설 작품:12:작품입니다 사랑:12:사랑을 이도우:11:이도우 이야기:11:이야기를 어른들:8:어른들의 특징:7:특징 방송국:7:방송국을 배경:7:배경으로 추천:7:추천 잔잔:7:잔잔한 한국:7:한국 잔잔하:6:잔잔하고 따뜻:6:따뜻한 꼽히:5:꼽히는 설렘:5:설렘 현대:5:현대 감성:5:감성 가슴:4:가슴을 일상:4:일상 현실:4:현실적으로 그린:4:그린 사서:4:사서함 추천해요:4:추천해요 서정:3:서정적인 문체:3:문체가 연애:3:연애를 싶을:3:싶을 좋아요:3:좋아요 천천히:3:천천히 감정선:3:감정선 명작:3:명작으로 bnk:3:bnk kpipa:3:kpipa 감정:3:감정을 국내:3:국내 호의:3:호의 우편물:3:우편물 남녀:3:남녀의 웹소설:3:웹소설 따뜻하:2:따뜻하고 서서히:2:서서히"
+    "len": 64,
+    "words": "플랫폼:5:플랫폼 연봉:5:연봉 삼성전자:4:삼성전자 가장:3:가장 높은:3:높은 수준:3:수준의 평균:3:평균 기준:3:기준 기업:3:기업 대기업:3:대기업 선호:3:선호도 구직자:3:구직자 업계:2:업계 있습니다:2:있습니다 상위권:2:상위권에 사업보고서:2:사업보고서 등이:2:등이 자료:2:자료에 아니라:2:아니라 직원:2:직원 받습니다:2:받습니다 주요:2:주요 자유:2:자유로운 문화:2:문화와 평가:2:평가를 복지:2:복지 기획:2:기획 마케팅:2:마케팅 좋은:2:좋은 조직문화:2:조직문화가 중요:2:중요합니다 조사:2:조사는 삼성:2:삼성 SDS:2:SDS"
    },
    {
-    "name": "가호 (무라카미 하루키의 신작 장편)",
-    "slug": "가호-무라카미-하루키의-신작-장편",
-    "n": 25,
-    "qs": 3,
-    "len": 60,
-    "words": "하루키:17:하루키 무라카미:16:무라카미 소설:8:소설 베스트셀러:7:베스트셀러 신작:6:신작 가호:6:가호 장편소설:6:장편소설로 교보문:6:교보문고 위를:6:위를 종합:5:종합 출간:5:출간 상위권:5:상위권을 정재승:5:정재승 주간:4:주간 문학동네:4:문학동네 받고:4:받고 있는:4:있는 주요:4:주요 서점:4:서점 예스:4:예스 작품:3:작품입니다 있어요:3:있어요 독자들:3:독자들의 연속:3:연속 지키:3:지키고 순위:3:순위 사랑:3:사랑을 있습니다:3:있습니다 교수:3:교수의 추천:2:추천 일본:2:일본 특징:2:특징과 누가:2:누가 기묘:2:기묘한 주인공:2:주인공 작가:2:작가 거장:2:거장 동시:2:동시에 뜨거운:2:뜨거운 이후:2:이후 기준:2:기준으로 가장:2:가장 만에:2:만에 차지:2:차지했습니다 서늘:2:서늘한"
+    "name": "한국중부발전",
+    "slug": "한국중부발전",
+    "n": 16,
+    "qs": 1,
+    "len": 15,
+    "words": "만원:2:만원 뒤를:2:뒤를 순입니다:2:순입니다 전체:2:전체 기관:2:기관도 신입:2:신입 초봉:2:초봉"
    },
    {
-    "name": "죽음의 수용소에서 (빅터 프랑클)",
-    "slug": "죽음의-수용소에서-빅터-프랑클",
-    "n": 24,
-    "qs": 5,
-    "len": 144,
-    "words": "삶의:16:삶의 의미:16:의미를 상황:12:상황에서도 극한:11:극한의 빅터:9:빅터 프랭클:8:프랭클 찾는:7:찾는 경험:6:경험을 penguinrandomhouse:6:penguinrandomhouse com:6:com 싶다면:5:싶다면 이야기:5:이야기합니다 속에서:5:속에서도 수용소:5:수용소 있습니다:5:있습니다 습관:5:습관 추천:4:추천해 기록:4:기록입니다 읽기:4:읽기 삶을:4:삶을 바탕:4:바탕으로 아주:4:아주 작은:4:작은 있는:4:있는 변화:4:변화의 가지:4:가지 그릿:4:그릿 고전:3:고전으로 어떻게:3:어떻게 과학:3:과학적으로 힘에:3:힘에 대한:3:대한 인간:3:인간의 자유:3:자유 선택:3:선택이에요 죽음:3:죽음의 고통:3:고통을 모든:3:모든 것을:3:것을 책입니다:3:책입니다 깊은:3:깊은 강제:3:강제 태도:3:태도를 분야:3:분야 알려주시면:3:알려주시면"
+    "name": "한국투자공사 (KIC)",
+    "slug": "한국투자공사-kic",
+    "n": 15,
+    "qs": 1,
+    "len": 18,
+    "words": "기준:3:기준 가장:2:가장 직원:2:직원 평균보수:2:평균보수 상위:2:상위 공기업:2:공기업 결산:2:결산 한국투자공사:2:한국투자공사 금융:2:금융 원으:2:원으로 만원:2:만원으로 순위:2:순위로"
    },
    {
-    "name": "살인자의 기억법",
-    "slug": "살인자의-기억법",
-    "n": 24,
-    "qs": 4,
-    "len": 69,
-    "words": "기억:16:기억이 김영하:13:김영하 스릴러:11:스릴러 연쇄살인범:9:연쇄살인범의 시점:9:시점으로 긴장감:8:긴장감을 소설:6:소설입니다 짧고:6:짧고 화자:6:화자의 알츠하이머:6:알츠하이머에 은퇴:5:은퇴한 분량:5:분량이 심리:5:심리 문장:4:문장이 전개되:4:전개되는 걸린:4:걸린 작품:4:작품 살인범:4:살인범의 범죄:4:범죄와 흐려지:3:흐려지는 이야기:3:이야기는 몰입감:3:몰입감 있는:3:있는 전개:3:전개가 좋아요:3:좋아요 짧은:3:짧은 가는:3:가는 장르:3:장르 잃어가:3:잃어가는 간결:3:간결하여 딸을:3:딸을 없는:3:없는 벌어지:3:벌어지는 특징:3:특징이에요 연쇄:3:연쇄 독특:3:독특한 반전:3:반전을 진실:3:진실의 추리:3:추리 읽을:2:읽을 mcst:2:mcst 읽는:2:읽는 재미:2:재미 호흡:2:호흡의 잃어:2:잃어"
-   },
-   {
-    "name": "부자 아빠 가난한 아빠",
-    "slug": "부자-아빠-가난한-아빠",
-    "n": 24,
-    "qs": 3,
-    "len": 77,
-    "words": "자산:15:자산과 로버트:14:로버트 기요사키:14:기요사키 부채:13:부채의 관점:9:관점을 대한:8:대한 마인드:8:마인드에 돈을:8:돈을 위해:7:위해 돈에:6:돈에 바꾸:6:바꾸는 추천:6:추천 개념:6:개념을 돈이:6:돈이 차이:6:차이를 투자:5:투자 도움:5:도움이 가난:5:가난한 부자:5:부자 나를:5:나를 일하게:5:일하게 이유:5:이유 심리:5:심리를 책입니다:4:책입니다 자유:4:자유를 내용:4:내용 주는:4:주는 핵심:4:핵심 심어줍니다:4:심어줍니다 바라보:4:바라보는 만드:4:만드는 사고방식:4:사고방식을 명확히:4:명확히 직장:4:직장인 책으:3:책으로 다만:3:다만 입문서:3:입문서로 좋습니다:3:좋습니다 비판:3:비판적으로 요약:3:요약 돈과:3:돈과 돈의:3:돈의 일하:3:일하는 벗어:3:벗어나 가장:3:가장"
-   },
-   {
-    "name": "어린 왕자",
-    "slug": "어린-왕자",
-    "n": 23,
-    "qs": 6,
-    "len": 80,
-    "words": "생텍쥐페리:17:생텍쥐페리 여러:6:여러 관계:5:관계의 어린:5:어린이 고전:5:고전으로 왕자:5:왕자가 분량:4:분량이 이야기:4:이야기 통해:4:통해 초등:4:초등 철학:4:철학 앙투안:4:앙투안 어른:4:어른을 읽을:3:읽을 목록:3:목록에서 작품:3:작품입니다 가치:3:가치를 학년:3:학년 골라:3:골라 읽기:3:읽기 드릴게요:3:드릴게요 모험:3:모험 여행하:3:여행하며 본질:3:본질을 위한:3:위한 작은:3:작은 문장:2:문장이 가볍게:2:가볍게 좋습니다:2:좋습니다 에세:2:에세이 짧은:2:짧은 있어요:2:있어요 짧지:2:짧지만 의미:2:의미가 책임:2:책임 우정:2:우정 삶의:2:삶의 명작:2:명작입니다 역사:2:역사 인문:2:인문 교양:2:교양 과학:2:과학적 고학년:2:고학년 깊이:2:깊이 있는:2:있는"
-   },
-   {
-    "name": "알사탕",
-    "slug": "알사탕",
-    "n": 23,
-    "qs": 4,
-    "len": 77,
-    "words": "백희:16:백희나 이야기:13:이야기를 마음:11:마음을 그림책:9:그림책 가족:7:가족과 듣게:7:듣게 상상력:6:상상력과 친구:6:친구의 사탕:6:사탕을 통해:6:통해 주변:6:주변 감정:5:감정 그림:5:그림과 속마음:5:속마음을 작가:4:작가의 작품:4:작품입니다 초등:4:초등 좋아요:4:좋아요 알사탕:4:알사탕을 아이:4:아이의 신비:4:신비한 되는:4:되는 뭉클:4:뭉클한 따뜻:3:따뜻한 학년:3:학년 소통:3:소통 상상:3:상상과 표현:3:표현을 창작:3:창작 과정:3:과정을 모두:3:모두에게 아이들:2:아이들의 읽기:2:읽기 이해하:2:이해하고 관계:2:관계와 욕심:2:욕심을 먹으면:2:먹으면 목소리:2:목소리가 판타지:2:판타지 한국:2:한국 추천:2:추천 이유:2:이유 소파:2:소파 그리:2:그리고 타인:2:타인의"
-   },
-   {
-    "name": "괴물들이 사는 나라",
-    "slug": "괴물들이-사는-나라",
-    "n": 23,
-    "qs": 3,
-    "len": 75,
-    "words": "모리스:13:모리스 센닥:12:센닥 감정:10:감정을 역대:8:역대 최고:8:최고의 그림책:7:그림책 상상력:7:상상력과 상상:7:상상 BBC:7:BBC 어린:7:어린이 아이:6:아이의 나라:6:나라로 Where:6:Where the:6:the Wild:6:Wild Things:6:Things Are:6:Are 선정:6:선정 있는:5:있는 자주:5:자주 특징:5:특징 작품:5:작품입니다 분노:5:분노와 있어요:5:있어요 표현:4:표현을 고전:4:고전입니다 괴물들:4:괴물들의 이야기:4:이야기예요 있습니다:4:있습니다 꼽히:4:꼽히는 맥스:4:맥스가 모험:4:모험을 아이들:4:아이들의 내면:4:내면 어린이책:4:어린이책 그림:4:그림과 오는:4:오는 돌아오:3:돌아오는 매체:3:매체와 전문:3:전문가 투표:3:투표에서도 가장:3:가장 떠나:3:떠나는 완벽:3:완벽하게 Culture:3:Culture"
-   },
-   {
-    "name": "반지의 제왕",
-    "slug": "반지의-제왕",
-    "n": 23,
-    "qs": 2,
-    "len": 76,
-    "words": "판타지:16:판타지 세계관:14:세계관과 톨킨:13:톨킨 현대:11:현대 작품:7:작품입니다 언어:6:언어 뿌리:6:뿌리를 The:5:The 장르:5:장르의 특징:5:특징 방대:5:방대한 중간계:5:중간계 싶다면:5:싶다면 해리:5:해리 포터:5:포터 하이:4:하이 있습니다:4:있습니다 Lord:4:Lord the:4:the Rings:4:Rings 서사:4:서사는 문학:4:문학의 성장:4:성장과 소설:4:소설 세계:4:세계의 고전:4:고전 거대:4:거대한 원형:4:원형입니다 신화:3:신화적 추천:3:추천 이유:3:이유 반드시:3:반드시 합니다:3:합니다 시리즈:3:시리즈 설정:3:설정을 독자:3:독자 장대:3:장대한 문체:3:문체와 우정:3:우정을 엘프:3:엘프 호빗:3:호빗 기틀:3:기틀을 원조:2:원조입니다 깊이:2:깊이 설계:2:설계되어"
-   },
-   {
-    "name": "안나 카레니나",
-    "slug": "안나-카레니나",
-    "n": 23,
-    "qs": 3,
-    "len": 48,
-    "words": "사랑:14:사랑과 톨스토:12:톨스토이 사회:10:사회적 소설:7:소설 러시아:7:러시아 최고:6:최고의 규범:5:규범을 행복:5:행복을 결혼:5:결혼과 작품:4:작품을 역대:4:역대 대작:4:대작입니다 가장:4:가장 선정:4:선정한 택한:4:택한 여성:4:여성과 주변:4:주변 인물들:4:인물들의 묻습니다:4:묻습니다 레프:4:레프 로맨스:3:로맨스 다룬:3:다룬 가정:3:가정과 세기:3:세기 배경:3:배경으로 삶의:3:삶의 위대:3:위대한 세계:3:세계 삶을:3:삶을 통해:3:통해 작가:3:작가 이야기:2:이야기입니다 영국:2:영국 그려낸:2:그려낸 비극:2:비극을 Anna:2:Anna Karenina:2:Karenina 특징:2:특징 인간:2:인간의 의미:2:의미를 리얼리즘:2:리얼리즘 설문:2:설문 문학:2:문학의 유명:2:유명한 있습니다:2:있습니다"
-   },
-   {
-    "name": "코스모스 (칼 세이건)",
-    "slug": "코스모스-칼-세이건",
-    "n": 22,
-    "qs": 4,
-    "len": 98,
-    "words": "우주:16:우주 세이건:12:세이건 과학:12:과학 역사:9:역사 교양서:9:교양서 고전:9:고전입니다 생명:9:생명의 읽기:8:읽기 추천:6:추천합니다 인류:5:인류의 진화:5:진화까지 기원:5:기원부터 있습니다:4:있습니다 부담스럽다면:4:부담스럽다면 가볍게:4:가볍게 좋습니다:4:좋습니다 존재:4:존재를 인간:4:인간의 관심:4:관심이 이야기:4:이야기를 것을:4:것을 입문:4:입문 흐름:4:흐름으로 좋아요:4:좋아요 사피엔스:4:사피엔스 지구:3:지구 책입니다:3:책입니다 다만:3:다만 있는:3:있는 시적:3:시적이고 먼저:3:먼저 등을:3:등을 설명:3:설명해 분야:3:분야를 깊이:3:깊이 쉬운:3:쉬운 분량:3:분량이 책을:3:책을 같은:3:같은 교양:3:교양의 다루:3:다루는 하나:3:하나의 읽히:3:읽히는 통해:3:통해 철학:3:철학"
-   },
-   {
-    "name": "아몬드 (소설)",
-    "slug": "아몬드-소설",
-    "n": 22,
-    "qs": 4,
-    "len": 103,
-    "words": "손원평:15:손원평 감정:15:감정을 이야기:12:이야기입니다 느끼지:12:느끼지 못하:12:못하는 소년:12:소년의 성장:10:성장 추천:9:추천 문장:8:문장이 소설:6:소설 com:5:com 읽기:5:읽기 전개:4:전개가 이유:4:이유 흡입력:4:흡입력이 읽는:4:읽는 관계:4:관계를 쉽고:3:쉽고 독서:3:독서 많이:3:많이 주인공:3:주인공의 짧고:3:짧고 빨라:3:빨라 아주:3:아주 간결:3:간결합니다 단숨:3:단숨에 베스트셀러:3:베스트셀러입니다 다음:3:다음 changbi:3:changbi 있습니다:3:있습니다 윤재:3:윤재 세상:3:세상과 빠른:3:빠른 속도감:3:속도감 있게:3:있게 에세:3:에세이 가볍게:3:가볍게 좋습니다:3:좋습니다 성장하:3:성장하는 좋아서:2:좋아서 다만:2:다만 한국:2:한국 자주:2:자주 분량:2:분량이 평소:2:평소"
-   },
-   {
-    "name": "노트북 (소설)",
-    "slug": "노트북-소설",
-    "n": 22,
-    "qs": 2,
-    "len": 122,
-    "words": "스파크스:17:스파크스 이야기:14:이야기를 사랑:13:사랑을 영화:12:영화가 로맨스:11:로맨스 니콜라스:9:니콜라스 신분:9:신분 The:8:The Notebook:8:Notebook 순애보:8:순애보와 차이:8:차이를 첫사랑:8:첫사랑과 니컬러스:8:니컬러스 세월:7:세월을 오랜:7:오랜 소설:6:소설 원작:6:원작 눈물:5:눈물 기억:5:기억을 평생:5:평생 노년:5:노년의 특징:4:특징 아내:4:아내를 남편:4:남편의 감동:4:감동적인 운명:4:운명처럼 그린:4:그린 여운:4:여운을 한국:4:한국 감성:4:감성을 작품:4:작품 영화로:4:영화로도 유명:4:유명한 노아:4:노아와 시간:4:시간이 com:4:com 나는:4:나는 현실:3:현실적이고 줍니다:3:줍니다 독자들:3:독자들에게 멜로:3:멜로 분위기:3:분위기 빠졌던:3:빠졌던 싶을:3:싶을 부부:3:부부가"
-   },
-   {
-    "name": "싯다르타",
-    "slug": "싯다르타",
-    "n": 22,
-    "qs": 2,
-    "len": 102,
-    "words": "헤세:16:헤세 헤르:15:헤르만 고전:9:고전 베스트셀러:7:베스트셀러 있습니다:7:있습니다 서점:6:서점 상위권:6:상위권을 소설:6:소설 인기:5:인기를 순위:5:순위와 민음사:4:민음사 있는:4:있는 꾸준히:4:꾸준히 가호:4:가호 인문학:3:인문학 힘입어:3:힘입어 주요:3:주요 차지하:3:차지하고 도서:3:도서 하루키:3:하루키 대한:3:대한 삶의:3:삶의 트렌드:3:트렌드 분야:3:분야 철학:3:철학 예스:3:예스 서늘:3:서늘한 대화:3:대화 비교:3:비교해 얻고:3:얻고 좋습니다:2:좋습니다 싯다르타:2:싯다르타 목록:2:목록 작가:2:작가 취향:2:취향을 만한:2:만한 드릴게요:2:드릴게요 이유:2:이유까지 정확:2:정확하지 성장:2:성장과 다룬:2:다룬 젊은:2:젊은 독자들:2:독자들에게 장르:2:장르 추천:2:추천해"
-   },
-   {
-    "name": "홍학의 자리",
-    "slug": "홍학의-자리",
-    "n": 22,
-    "qs": 2,
-    "len": 99,
-    "words": "정해연:15:정해연 스릴러:14:스릴러 반전:14:반전이 진실:11:진실이 사건:10:사건을 미스터리:8:미스터리 마지막:8:마지막 시체:8:시체를 심리:7:심리 시작:7:시작부터 전개:6:전개와 추악:6:추악한 인물들:6:인물들의 있는:5:있는 장면:5:장면으로 작품:5:작품입니다 유기하:5:유기하는 호수:5:호수에 추천:4:추천 인간:4:인간의 매력:4:매력적입니다 범인:4:범인이 라는:4:라는 고등학교:4:고등학교 교실:4:교실에서 학생:4:학생의 발견되:4:발견되고 유기하려:4:유기하려는 담임:4:담임 교사:4:교사의 시점:4:시점으로 많습니다:4:많습니다 지음:3:지음 요약:3:요약 흡입력:3:흡입력 다른:3:다른 포인트:3:포인트 의문:3:의문을 비밀:3:비밀과 매우:3:매우 줄거리:3:줄거리 누가:3:누가 빠른:3:빠른 소설:3:소설입니다 추리:3:추리"
-   },
-   {
-    "name": "종의 기원",
-    "slug": "종의-기원",
-    "n": 22,
-    "qs": 2,
-    "len": 83,
-    "words": "정유정:16:정유정 스릴러:14:스릴러예요 심리:11:심리 내면:8:내면을 시점:7:시점에서 이야기:6:이야기를 분위기:5:분위기가 사이코패스:5:사이코패스 주인공:5:주인공의 범인:5:범인을 악의:5:악의 따라가:5:따라가는 추천:5:추천 파고드:5:파고드는 인물:5:인물의 어두운:5:어두운 어느:4:어느 눈을:4:눈을 떠보니:4:떠보니 자신:4:자신의 소설:4:소설입니다 특징:4:특징 사건:4:사건을 서늘:4:서늘한 전개:4:전개와 묘사:4:묘사가 몰입감:4:몰입감을 강한:4:강한 긴장감:4:긴장감을 반전:4:반전과 불편:3:불편할 있는:3:있는 발견:3:발견합니다 기억:3:기억을 본질:3:본질을 작가:3:작가 기원:3:기원 있습니다:3:있습니다 인간:3:인간의 본성:3:본성을 작품:3:작품으로 평범:3:평범한 청년:3:청년인 알았던:3:알았던 피투성이:3:피투성이가"
-   },
-   {
-    "name": "그리고 아무도 없었다",
-    "slug": "그리고-아무도-없었다",
-    "n": 21,
-    "qs": 2,
-    "len": 199,
-    "words": "미스터리:14:미스터리 작품:12:작품입니다 크리스티:12:크리스티 추리소설:10:추리소설 애크로이드:10:애크로이드 반전:10:반전으로 고립:9:고립된 소설:8:소설이자 고전:8:고전 애거서:8:애거서 아무:7:아무도 살인사건:7:살인사건 추리:7:추리 살인:7:살인 최고:7:최고의 공간:7:공간에서 가장:6:가장 범인:6:범인은 사건:6:사건 역대:6:역대 특징:5:특징 많이:5:많이 팔린:5:팔린 밀실:5:밀실 차례:5:차례로 벌어지:5:벌어지는 기준:5:기준에 사람들:5:사람들이 And:4:And Then:4:Then There:4:There Were:4:Were None:4:None 저택:4:저택 섬에:4:섬에 명의:4:명의 충격:4:충격적인 하나:4:하나로 애거사:4:애거사 The:4:The 역사:4:역사에 설정:4:설정을 독자:4:독자의 다만:4:다만 따라:4:따라"
+    "name": "한국전력기술",
+    "slug": "한국전력기술",
+    "n": 15,
+    "qs": 1,
+    "len": 27,
+    "words": "신입:7:신입 초봉:7:초봉 공기업:6:공기업 기준:5:기준 순위:4:순위 평균:4:평균 연봉:4:연봉 관련:4:관련 있습니다:4:있습니다 에너지:4:에너지 높은:4:높은 신입사원:3:신입사원 공기업들:3:공기업들이 공공기관:3:공공기관 전체:3:전체 만원:2:만원 원입니다:2:원입니다 결산:2:결산 주요:2:주요 외에:2:외에 근속연수:2:근속연수가 전력:2:전력 원자력:2:원자력 가스:2:가스 분야:2:분야 상위권:2:상위권에 수준:2:수준이며 보수:2:보수는 비교:2:비교할 경우:2:경우 차지하:2:차지하는 발전:2:발전 최상위권:2:최상위권 가장:2:가장 체계:2:체계"
    }
   ]
  },
@@ -1156,7 +4301,154 @@
    "ok"
   ]
  },
- "error": "notfound: /categories/orgs/questions: NOT_FOUND",
- "calls": 225,
- "day": 225
+ "never": {
+  "books": {
+   "passages": 6801,
+   "answers": 1233,
+   "words": {
+    "지하철": 3,
+    "버스": 30,
+    "기차": 16,
+    "카페": 9,
+    "침대": 1,
+    "새벽": 4,
+    "도서관": 38,
+    "엄마": 33,
+    "아빠": 15,
+    "할머니": 15,
+    "친구": 116,
+    "선생님": 5,
+    "울었": 0,
+    "눈물": 70,
+    "웃음": 24,
+    "웃긴": 9,
+    "웃겼": 1,
+    "밑줄": 0,
+    "접어": 0,
+    "덮었": 0,
+    "덮고": 4,
+    "지루": 38,
+    "졸": 4,
+    "어려웠": 1,
+    "재미없": 6,
+    "두껍": 15,
+    "두께": 20,
+    "페이지": 96,
+    "비 오": 6,
+    "겨울": 43,
+    "여름": 49,
+    "가방": 5,
+    "라면": 175,
+    "커피": 4,
+    "냄새": 4,
+    "따뜻": 300,
+    "감동": 120,
+    "여운": 187,
+    "위로": 176,
+    "통찰": 97,
+    "몰입": 187,
+    "대표작": 255,
+    "추천": 2036,
+    "강력": 58,
+    "깊이": 272,
+    "실용": 80,
+    "입문": 522,
+    "나는": 174,
+    "저는": 4,
+    "제가": 56,
+    "처음 읽": 79,
+    "다시 읽": 12,
+    "빌려": 14,
+    "선물": 38,
+    "중고": 6,
+    "헌책": 0,
+    "책갈피": 3,
+    "표지": 5,
+    "첫 문장": 4,
+    "마지막 문장": 0,
+    "결말": 34,
+    "스포일러": 2,
+    "오래된": 27,
+    "시험": 13,
+    "면접": 1,
+    "군대": 0,
+    "이별": 28
+   }
+  },
+  "orgs": {
+   "passages": 1044,
+   "answers": 191,
+   "words": {
+    "지하철": 1,
+    "버스": 1,
+    "기차": 0,
+    "카페": 2,
+    "침대": 0,
+    "새벽": 0,
+    "도서관": 6,
+    "엄마": 1,
+    "아빠": 0,
+    "할머니": 0,
+    "친구": 0,
+    "선생님": 0,
+    "울었": 0,
+    "눈물": 0,
+    "웃음": 0,
+    "웃긴": 0,
+    "웃겼": 0,
+    "밑줄": 0,
+    "접어": 0,
+    "덮었": 0,
+    "덮고": 0,
+    "지루": 0,
+    "졸": 64,
+    "어려웠": 0,
+    "재미없": 0,
+    "두껍": 0,
+    "두께": 0,
+    "페이지": 9,
+    "비 오": 0,
+    "겨울": 0,
+    "여름": 1,
+    "가방": 0,
+    "라면": 16,
+    "커피": 5,
+    "냄새": 0,
+    "따뜻": 0,
+    "감동": 0,
+    "여운": 0,
+    "위로": 26,
+    "통찰": 0,
+    "몰입": 0,
+    "대표작": 0,
+    "추천": 56,
+    "강력": 4,
+    "깊이": 1,
+    "실용": 9,
+    "입문": 0,
+    "나는": 6,
+    "저는": 0,
+    "제가": 0,
+    "처음 읽": 0,
+    "다시 읽": 0,
+    "빌려": 0,
+    "선물": 0,
+    "중고": 0,
+    "헌책": 0,
+    "책갈피": 0,
+    "표지": 0,
+    "첫 문장": 0,
+    "마지막 문장": 0,
+    "결말": 0,
+    "스포일러": 0,
+    "오래된": 4,
+    "시험": 16,
+    "면접": 7,
+    "군대": 0,
+    "이별": 0
+   }
+  }
+ },
+ "calls": 54,
+ "day": 279
 }
