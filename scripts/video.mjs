@@ -6,7 +6,7 @@ import { chromium } from '@playwright/test'
 import { serve } from './lib/app.mjs'
 import { at, readJson } from './lib/util.mjs'
 
-const edition = readJson(at(`data/editions/${readJson(at('data/index.json')).editions[0]}.json`)), book = edition.books.find(b => b.name === '사피엔스') ?? edition.books[0], url = `/book/${encodeURIComponent(book.slug)}`
+const edition = readJson(at(`data/editions/${readJson(at('data/index.json')).editions[0]}.json`)), book = edition.books.find(b => b.name === '사피엔스') ?? edition.books[0]
 const ffmpeg = [process.env.FFMPEG_PATH, 'ffmpeg'].find(f => f && spawnSync(f, ['-version']).status === 0)
 if (!ffmpeg) { console.log('영상을 만들려면 ffmpeg가 필요합니다.'); process.exit(3) }
 const out = at('demo'), tmp = at('.cache/video'), name = 'malbakkum-demo', num = n => n.toLocaleString('ko-KR')
@@ -50,19 +50,20 @@ const btn = n => page.getByRole('button', { name: n }), events = []
 await page.exposeFunction('__ev', (type, n) => { if (live) events.push({ t: clock(), type, n }) })
 await page.addInitScript(`window.webkitSpeechRecognition = window.SpeechRecognition = class extends EventTarget { static async available() { return 'available' } start() { window.__rec = this } stop() {} abort() {} }; addEventListener('DOMContentLoaded', () => { const e = document.querySelector('[data-stage]'); if (!e) return; let was = +e.dataset.asleep; new MutationObserver(() => { const n = +e.dataset.asleep; if (n !== was) window.__ev(n > was ? 'snore' : 'ding', Math.abs(n - was)); was = n }).observe(e, { attributes: true, attributeFilter: ['data-asleep'] }) })`)
 const open = async u => { await page.goto(u); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(500) }, wait = ms => page.waitForTimeout(ms), up = () => page.evaluate(() => scrollTo({ top: 0, behavior: 'smooth' }))
-const swap = async (tab, word) => { await tap(page.locator('[data-stale]').first()); await wait(900); if (tab) { await tap(page.getByRole('tab', { name: tab })); await wait(500) } await tap(page.locator(`[data-spark="${word}"]`)); await up(); await wait(1700) }
+const reply = async t => { const f = page.getByLabel('내 대답'); await tap(f); await f.pressSequentially(t, { delay: 55 }); await wait(700); await tap(page.locator('[data-answer]')); await up(); await wait(1900) }
 
 try {
-  await open(url); await say('AI가 써 준 대로 『사피엔스』를 소개해 보겠습니다'); roll(); await page.evaluate(() => document.querySelector('[data-play]').click()); await wait(6800)
-  await say('관객 한 명은 이 책을 추천한 실제 AI의 답 한 편. 자기가 한 말을 들으면 잡니다'); await wait(1500); await tap(page.locator('[data-seat="7"] svg')); await wait(3200)
-  const top = book.words[0]; await say(`AI의 소개 ${book.n}편 중 ${top.t}편에 나온 말, ‘${top.s}’. 정말 있었던 일로 바꿔 봅니다`); await swap('', '지하철')
-  await say(`AI는 책을 ${num(edition.intros)}번 소개하면서 “울었다”고 한 적이 ${edition.never['울었다']}번입니다`); await swap('어디서 멈췄나요?', '울었다')
-  await say('읽은 사람만 할 수 있는 말을 하자, 객석이 깨어납니다'); await swap('누가 떠올랐나요?', '우리 할머니'); while (await page.locator('[data-stale]').count()) await swap('읽고 뭘 했나요?', '사과'); await wait(900)
-  await say('소리 내어 말하면 객석이 바로 반응합니다 (시험용 받아쓰기로 시연)'); await tap(btn('소리 내어 말해 보기')); await wait(700); const talk = ['저는 이 책을', '저는 이 책을 지하철에서', '저는 이 책을 지하철에서 펼쳤습니다', '저는 이 책을 지하철에서 펼쳤습니다 거대한 역사', '저는 이 책을 지하철에서 펼쳤습니다 거대한 역사 인류의 흐름을']
-  for (const t of talk) { await page.evaluate(v => window.__rec.onresult({ results: [Object.assign([{ transcript: v }], { isFinal: true })] }), t); await wait(850) } await wait(900); await tap(btn('다 말했습니다')); await wait(1800)
+  await open('/'); await say('내일 책을 소개하나요? 책부터 고릅니다'); roll(); await wait(1600); const f = page.getByLabel('어떤 책을 소개하나요?'); await tap(f); await f.pressSequentially(book.name.slice(0, 3), { delay: 130 }); await wait(700); await tap(page.locator('[data-door] li a').first()); await cut()
+  await page.waitForURL(/book/); await page.reload(); await page.evaluate(() => document.fonts.ready); await say('먼저 AI가 써 준 대로 소개해 봅니다'); roll(); await page.locator('[data-ask]').waitFor({ timeout: 20000 }); await wait(1200)
+  await say('관객 한 명은 이 책을 추천한 실제 AI의 답 한 편. 자기가 한 말을 들으면 잡니다'); await tap(page.locator('[data-seat="7"] svg')); await wait(3000)
+  await say('잠든 관객이 묻습니다. 대답이 AI의 문장을 한 줄씩 밀어냅니다'); await reply('막차 끊긴 신촌역 벤치에서 읽었습니다.')
+  await say(`AI는 책을 ${num(edition.intros)}번 소개하면서 “울었다”고 한 적이 ${edition.never['울었다']}번입니다`); await tap(page.locator('[data-spark="울었다"]')); await wait(900); await tap(page.locator('[data-answer]')); await up(); await wait(1900)
+  const top = book.words[0]; await say(`흔한 말을 쓰면 바로 다시 좁니다. ‘${top.s}’는 소개 ${book.n}편 중 ${top.t}편에 나온 말입니다`); const g = page.getByLabel('내 대답'); await tap(g); await g.pressSequentially(`${top.s} 선생님이`, { delay: 110 }); await wait(2300); await g.fill(''); await say('읽은 사람만 할 수 있는 말로 바꿉니다'); await reply('수업 시간에 졸던 짝꿍이 떠올랐습니다.'); await reply('그날 밤 짝꿍에게 먼저 연락했습니다.')
+  await say('네 번 대답하면 내 소개가 완성됩니다'); await wait(2600); await page.locator('[data-line="3"]').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'smooth' })); await wait(2200)
+  await say('소리 내어 말하면 객석이 바로 반응합니다 (시험용 받아쓰기로 시연)'); await tap(btn('소리 내어 한 번 해 보기')); await wait(700)
+  for (const t of ['막차 끊긴', '막차 끊긴 신촌역 벤치에서 읽었습니다', '막차 끊긴 신촌역 벤치에서 읽었습니다 짝꿍이 떠올랐습니다']) { await page.evaluate(v => window.__rec.onresult({ results: [Object.assign([{ transcript: v }], { isFinal: true })] }), t); await wait(900) } await tap(btn('다 말했습니다')); await wait(1200)
   await say('시작 10분 전에 대본이 뜨도록 캘린더에 넣습니다'); await page.locator('[data-bring]').evaluate(e => e.scrollIntoView({ block: 'center', behavior: 'smooth' })); await wait(900); await tap(btn('캘린더에 넣기')); await wait(1700); await cut()
-  await open('/never'); await say('읽은 질문과 답은 모두 GenRank.com의 실제 측정 자료입니다'); roll(); await wait(3600); await page.evaluate(() => scrollTo({ top: 620, behavior: 'smooth' })); await wait(3000); await cut()
-  await open('/'); await say('내일 책을 소개하나요?  malbakkum.vercel.app'); roll(); await wait(4200); await cut()
+  await open('/'); await say('데이터 출처 GenRank.com.  malbakkum.vercel.app'); roll(); await wait(3600); await cut()
 } finally { await context.close(); await browser.close(); app.stop() }
 
 const gap = Math.max(...frames.map((x, i) => (frames[i + 1]?.t ?? total) - x.t)); if (gap > 2) { console.error(`녹화가 ${gap.toFixed(1)}초 멈췄습니다. 다시 실행하세요.`); process.exit(1) }

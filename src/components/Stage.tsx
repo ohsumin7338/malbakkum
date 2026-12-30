@@ -1,8 +1,9 @@
 'use client'
+import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { flushSync } from 'react-dom'
 import { josa } from '@/core/books.mjs'
-import { ASKS } from '@/core/sparks.mjs'
+import { person } from '@/core/crowd.mjs'
+import { ASKS, CLOSE } from '@/core/sparks.mjs'
 import { asleep, count, heard } from '@/core/words.mjs'
 import type { StageBook } from '@/lib/data'
 import { genrank, num, shortDay, SITE, bookPath } from '@/lib/site'
@@ -11,93 +12,123 @@ import { keepTalk, pack, split, unpack } from '@/lib/talks'
 import Bring from './Bring'
 import Mic, { type Spoken } from './Mic'
 import Seats from './Seats'
-import { ding, snore } from './Snore'
+import { ding, snore, speak } from './Snore'
 import css from './Stage.module.css'
 
-type Open = { line: number; word?: string; ask: number; own?: boolean } | null
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
-/** 책 한 권의 객석. 내 대본을 바꾸면 누가 자고 누가 깨는지 그 자리에서 다시 센다. */
-export default function Stage({ book: b, first, week, intros, never, when = '' }: { book: StageBook; first: string[]; week: string; intros: number; never: Record<string, number>; when?: string }) {
-  const n = b.seats.length
-  const [lines, setLines] = useState(first), [mine, setMine] = useState(false), [open, setOpen] = useState<Open>(null), [picked, setPicked] = useState<number | null>(null)
-  const [live, setLive] = useState<string | null>(null), [spoken, setSpoken] = useState<Spoken | null>(null), [sound, setSound] = useState(false), [note, setNote] = useState(''), [paste, setPaste] = useState<string | null>(null), [from, setFrom] = useState(false), [mic, setMic] = useState(false)
-  const [fresh, setFresh] = useState<number[]>([]), timer = useRef<ReturnType<typeof setTimeout>>(undefined), hall = useRef<HTMLDivElement>(null), field = useRef<HTMLTextAreaElement>(null)
-  const maskOf = useCallback((t: string) => asleep(t, b.words, b.name), [b]), mask = useMemo(() => maskOf(live ?? lines.join(' ')), [maskOf, live, lines])
-  const asleepNow = count(mask), awakeNow = n - asleepNow, worst = useMemo(() => [...new Map(heard(lines.join(' '), b.words, b.name).map(h => [h.word.s, h.word])).values()].sort((x, y) => count(y.b) - count(x.b))[0], [lines, b])
-  /** 대본 그대로일 때 자는 사람. 듣는 동안 아래 칸이 들썩이지 않게 이 값으로 정한다. */
-  const still = useMemo(() => count(maskOf(lines.join(' '))), [maskOf, lines])
-  const see = () => { const r = hall.current?.getBoundingClientRect(); if (r && (r.top < 0 || r.top > innerHeight * .35)) hall.current?.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }) }
+/**
+ * 책 한 권의 객석. 순서는 하나다.
+ * 1) AI가 써 준 소개에 객석이 잠든다 → 2) 관객이 한 가지씩 묻고, 대답이 AI의 문장을 한 줄씩 밀어낸다 → 3) 대답이 모여 대본이 된다.
+ */
+export default function Stage({ book: b, first, week, intros, never }: { book: StageBook; first: string[]; week: string; intros: number; never: Record<string, number> }) {
+  const n = b.seats.length, [open, ...ai] = first
+  /** 질문마다 내 대답. null은 아직, 빈 글은 건너뜀. */
+  const [mine, setMine] = useState<(string | null)[]>(() => ai.map(() => null)), [draft, setDraft] = useState(''), [final, setFinal] = useState<string[] | null>(null)
+  const [live, setLive] = useState<string | null>(null), [demo, setDemo] = useState(false), [spoken, setSpoken] = useState<Spoken | null>(null), [asker, setAsker] = useState({ seat: 0, up: -1 })
+  const [picked, setPicked] = useState<number | null>(null), [sound, setSound] = useState(false), [note, setNote] = useState(''), [paste, setPaste] = useState<string | null>(null), [from, setFrom] = useState(false), [edit, setEdit] = useState<number | null>(null), [fresh, setFresh] = useState<number[]>([])
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined), hall = useRef<HTMLDivElement>(null), field = useRef<HTMLTextAreaElement>(null), asked = useRef<HTMLHeadingElement>(null)
+  const maskOf = useCallback((t: string) => asleep(t, b.words, b.name), [b]), step = mine.findIndex(x => x === null)
+  /** 지금 대본. 아직 대답하지 않은 줄은 AI의 문장이 그대로 있다. */
+  const script = useMemo(() => final ?? [open, ...ai.map((l, i) => mine[i] ?? (i === step && draft.trim().length > 1 ? draft : l))].filter(Boolean), [final, open, ai, mine, step, draft])
+  const mask = useMemo(() => maskOf(live ?? script.join(' ')), [maskOf, live, script]), z = count(mask), own = useMemo(() => count(maskOf(script.join(' '))), [maskOf, script]), worstCase = useMemo(() => count(maskOf(first.join(' '))), [maskOf, first])
+  const words = (t: string) => [...new Map(heard(t, b.words, b.name).map(h => [h.word.s, h.word])).values()].sort((x, y) => count(y.b) - count(x.b))
   const seatsOf = (m: number) => Array.from({ length: n }, (_, i) => i).filter(i => m & (2 ** i))
-  /** 대본을 바꾸고, 새로 깬 자리를 튀어 오르게 한다 */
-  const change = (next: string[]) => { const was = maskOf(lines.join(' ')), now = maskOf(next.join(' ')), up = was & ~now; setFresh(seatsOf(up)); setLines(next); setMine(true); setSpoken(null); setNote(''); if (up) { navigator.vibrate?.(18); if (sound) ding() } else if (sound && now & ~was) snore(.8) }
-  const stop = () => { clearTimeout(timer.current); setLive(null) }
-  useEffect(() => () => clearTimeout(timer.current), [])
-  /** 친구가 보낸 대본으로 열렸을 때 */
-  useEffect(() => { const take = () => { const t = unpack(location.hash); if (t) { setLines(t); setMine(true); setFrom(true) } }; const id = setTimeout(take, 0); addEventListener('hashchange', take); return () => { clearTimeout(id); removeEventListener('hashchange', take) } }, [])
-  /** 다 깬 객석에서 시작해 한 어절씩 들려준다 */
-  const play = (pace: number, done?: () => void) => {
-    const words = lines.join(' ').split(' '); let i = 0; clearTimeout(timer.current); setFresh([]); setOpen(null); setLive(''); see()
-    const step = () => { i++; const t = words.slice(0, i).join(' '), more = maskOf(t) & ~maskOf(words.slice(0, i - 1).join(' ')); setLive(t); if (sound && more) snore(Math.min(1, .3 + count(more) / 12)); timer.current = setTimeout(i < words.length ? step : () => { setLive(null); done?.() }, i < words.length ? Math.max(140, words[i].length * pace) : 900) }
-    timer.current = setTimeout(step, 700)
+  const see = () => { const r = hall.current?.getBoundingClientRect(); if (r && (r.top < 0 || r.top > innerHeight * .35)) hall.current?.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }) }
+  const stop = useCallback(() => { clearTimeout(timer.current); setLive(null); setDemo(false) }, [])
+
+  /** 다 깬 객석에 한 어절씩 들려준다 */
+  const play = useCallback((text: string, pace: number, done?: () => void) => {
+    const w = text.split(' '); let i = 0; clearTimeout(timer.current); setFresh([]); setLive('')
+    const go = () => { i++; setLive(w.slice(0, i).join(' ')); timer.current = setTimeout(i < w.length ? go : () => { setLive(null); done?.() }, i < w.length ? Math.max(110, w[i].length * pace) : 700) }
+    timer.current = setTimeout(go, 500)
+  }, [])
+  /** 처음 열면 AI의 소개에 객석이 잠드는 것부터 보여 준다. 받은 대본이 있으면 그것부터. */
+  const line = first.join(' ')
+  useEffect(() => {
+    const take = () => { const t = unpack(location.hash); if (!t) return false; clearTimeout(timer.current); setLive(null); setDemo(false); setFinal(t); setFrom(true); return true }
+    const id = setTimeout(() => { if (!take() && !calm()) { setDemo(true); play(line, 45, () => setDemo(false)) } }, 0)
+    addEventListener('hashchange', take); return () => { clearTimeout(id); clearTimeout(timer.current); removeEventListener('hashchange', take) }
+  }, [play, line])
+
+  const answer = (text: string) => {
+    if (step < 0) return
+    const next = mine.map((x, i) => (i === step ? text.trim().replace(/([가-힣])$/, '$1.') : x)), was = maskOf([open, ...ai.map((l, i) => mine[i] ?? l)].join(' ')), now = maskOf([open, ...ai.map((l, i) => next[i] ?? l)].join(' ')), up = seatsOf(was & ~now), awake = seatsOf(~now & (2 ** n - 1))
+    const seat = up[step % (up.length || 1)] ?? awake[0] ?? asker.seat, last = next.every(x => x !== null)
+    setMine(next); setDraft(''); setFresh(up); setAsker({ seat, up: up.length }); setPicked(null)
+    if (up.length) navigator.vibrate?.(18)
+    if (sound) { if (up.length) ding(); else snore(.6); if (!last) setTimeout(() => speak(ASKS[step + 1].ask), 500) }
+    if (last) setFinal([open, ...(next as string[]).filter(Boolean), CLOSE])
+    field.current?.blur(); setTimeout(() => { see(); asked.current?.focus({ preventScroll: true }) }, 60)
   }
-  const show = (o: Open) => { flushSync(() => { setOpen(o); setPicked(null) }); if (o?.own) { field.current?.focus({ preventScroll: true }); field.current?.setSelectionRange(field.current.value.length, field.current.value.length) } document.querySelector('[data-swap]')?.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }) }
-  const swap = (i: number, text: string) => { change(lines.map((l, k) => (k === i ? text : l))); setOpen(null) }
-  const url = () => `${SITE}${bookPath(b.slug)}#t=${pack(lines)}`
+  const back = () => { const i = step < 0 ? mine.length - 1 : step - 1; if (i < 0) return; setFinal(null); setDraft(mine[i] ?? ''); setMine(mine.map((x, k) => (k >= i ? null : x))); setFresh([]); setAsker({ seat: asker.seat, up: -1 }) }
+  const restart = () => { stop(); setFinal(null); setMine(ai.map(() => null)); setDraft(''); setFrom(false); setSpoken(null); setEdit(null); setNote(''); setFresh([]); setAsker({ seat: 0, up: -1 }); history.replaceState(null, '', location.pathname); see() }
+
+  const url = () => `${SITE}${bookPath(b.slug)}#t=${pack(script)}`
   const copy = async (t: string, ok: string) => { try { await navigator.clipboard.writeText(t); setNote(ok) } catch { setNote('복사 권한이 없어 복사하지 못했습니다.') } }
-  const share = async () => { if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: `『${b.name}』 1분 소개`, text: `${n}명 중 ${awakeNow}명이 깨어 있습니다. 당신은 몇 명 깨울 수 있나요?`, url: url() }) } catch { /* 공유창을 닫음 */ } return } copy(url(), '대본이 든 주소를 복사했습니다. 받은 사람은 같은 객석에서 이어 바꿀 수 있습니다.') }
-  const save = async () => { try { const blob = await drawSheet({ name: b.name, lines, awake: Array.from({ length: n }, (_, i) => !(mask & (2 ** i))), of: n, week: shortDay(week) }), href = URL.createObjectURL(blob); Object.assign(document.createElement('a'), { href, download: 'malbakkum.png' }).click(); setTimeout(() => URL.revokeObjectURL(href), 2000); setNote('그림을 저장했습니다.') } catch { setNote('이 브라우저에서는 그림을 만들지 못했습니다.') } }
-  const keep = () => setNote(keepTalk({ slug: b.slug, name: b.name, lines, awake: awakeNow, of: n, week, at: new Date().toISOString() }) ? '이 브라우저에 남겼습니다. 새 측정 판이 나오면 다시 재 볼 수 있습니다.' : '이 브라우저는 저장을 막아 두었습니다. 복사해 두세요.')
-  const obj = josa(b.name, '을', '를'), seat = picked === null ? null : b.seats[picked], bit = picked === null ? 0 : 2 ** picked, talking = live !== null
-  const head = talking ? `${n}명 중 ${asleepNow}명이 잠들었습니다` : asleepNow === 0 ? `${n}명이 모두 깨어 있습니다` : asleepNow > n / 2 ? `『${b.name}』${obj} 이렇게 소개하면 ${asleepNow === n ? `${n}명이 모두` : `${n}명 중 ${asleepNow}명이`} 잡니다` : `${n}명 중 ${awakeNow}명이 깨어 있습니다`
-  /** 문장 속에서 객석이 이미 한 말만 누를 수 있게 한다 */
-  const pieces = (text: string, i: number) => { let at = 0; const out: React.ReactNode[] = [], t = text.normalize('NFC'); for (const h of heard(t, b.words, b.name)) { out.push(t.slice(at, h.at)); out.push(<button key={h.at} className={css.stale} onClick={() => show({ line: i, word: h.word.s, ask: Math.max(0, i - 1) % ASKS.length })} data-stale={count(h.word.b)} aria-label={`${t.slice(h.at, h.end)}, ${count(h.word.b)}명이 이미 한 말. 바꾸기`}>{t.slice(h.at, h.end)}<sup>{count(h.word.b)}명</sup></button>); at = h.end } out.push(t.slice(at)); return out }
-  const w = open?.word ? b.words.find(x => x.s === open.word) : null
+  const share = async () => { if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: `『${b.name}』 30초 소개`, text: `AI 대본은 ${worstCase}명이 잤는데, 제 소개는 ${own}명이 잡니다.`, url: url() }) } catch { /* 공유창을 닫음 */ } return } copy(url(), '대본이 든 주소를 복사했습니다. 받은 사람도 같은 객석을 봅니다.') }
+  const save = async () => { try { const blob = await drawSheet({ name: b.name, lines: script, awake: Array.from({ length: n }, (_, i) => !(mask & (2 ** i))), of: n, week: shortDay(week) }), href = URL.createObjectURL(blob); Object.assign(document.createElement('a'), { href, download: 'malbakkum.png' }).click(); setTimeout(() => URL.revokeObjectURL(href), 2000); setNote('그림을 저장했습니다.') } catch { setNote('이 브라우저에서는 그림을 만들지 못했습니다.') } }
+  const keep = () => setNote(keepTalk({ slug: b.slug, name: b.name, lines: script, awake: n - z, of: n, week, at: new Date().toISOString() }) ? '이 브라우저에 남겼습니다. 첫 화면에서 다시 열 수 있습니다.' : '이 브라우저는 저장을 막아 두었습니다. 복사해 두세요.')
+
+  const talking = live !== null, seat = picked === null ? null : b.seats[picked], bit = picked === null ? 0 : 2 ** picked, warn = words(draft)[0], secs = Math.max(5, Math.round(script.join('').length * .19))
+  const nap = z === n ? `${n}명이 모두` : `${n}명 중 ${z}명이`, head = talking ? `${n}명 중 ${z}명이 잠들었습니다` : !final && step === 0 && !draft.trim() ? `『${b.name}』, AI처럼 소개하면 ${nap} 잡니다` : z === 0 ? `${n}명이 모두 깨어 있습니다` : `${n}명 중 ${n - z}명이 깨어 있습니다`
+  const marked = (t: string) => { let at = 0; const out: React.ReactNode[] = []; for (const h of heard(t, b.words, b.name)) { out.push(t.slice(at, h.at), <mark key={h.at}>{t.slice(h.at, h.end)}<sup>{count(h.word.b)}명</sup></mark>); at = h.end } out.push(t.slice(at)); return out }
 
   return (
-    <section className={css.stage} aria-labelledby="say" data-stage data-asleep={asleepNow} data-mine={mine ? '' : undefined}>
-      <div className={css.top}>
-        <p className={css.what}>{when && <b>{when} </b>}{from ? '받은 대본입니다. 잠든 사람을 이어서 깨워 보세요.' : '내일 책을 소개하나요? AI가 이미 한 말을 내 이야기로 바꿔 객석을 깨우세요.'}</p>
-        <h1 id="say" aria-live="polite">{head}</h1>
-      </div>
+    <section className={css.stage} aria-labelledby="say" data-stage data-asleep={z} data-step={final ? 'done' : step + 1} data-demo={demo ? '' : undefined}>
+      <div className={css.top}><h1 id="say" aria-live={demo ? 'off' : 'polite'}>{head}</h1></div>
       <div className={css.hall} ref={hall}>
-        <Seats n={n} awake={i => !(mask & (2 ** i))} picked={picked} onPick={i => { setPicked(picked === i ? null : i); setOpen(null) }} fresh={talking ? [] : fresh} />
-        <div className={css.seat} role="status">{seat ? (
-          <div data-who>
-            <p><b>{(picked ?? 0) + 1}번 자리.</b> <a href={genrank.question(seat.slug)}>“{seat.text}”</a>에 답하며 이 책을 소개한 AI의 답 한 편입니다. {shortDay(seat.week)} 측정 주.</p>
-            <p>이 답이 한 말: {b.words.filter(x => x.b & bit).slice(0, 7).map(x => x.f).join(', ')}</p>
+        <Seats n={n} awake={i => !(mask & (2 ** i))} picked={picked} onPick={i => setPicked(picked === i ? null : i)} fresh={talking ? [] : fresh} />
+        <div className={css.seat}>{seat ? (
+          <div data-who role="status">
+            <p><b>{(picked ?? 0) + 1}번 관객</b>은 <a href={genrank.question(seat.slug)}>“{seat.text}”</a>에 이 책을 추천한 AI의 답입니다. {shortDay(seat.week)} 측정 주.</p>
+            <p>이미 한 말: {b.words.filter(x => x.b & bit).slice(0, 7).map(x => x.f).join(', ')}</p>
           </div>
-        ) : <p>{talking ? live || '객석이 모두 깨어 있습니다. 말하기를 시작합니다.' : '관객 한 명은 이 책을 추천한 AI의 답 한 편입니다. 자기가 한 말을 들으면 잠듭니다.'}</p>}</div>
+        ) : <p>관객은 이 책을 추천한 AI의 답 {n}편입니다. 자기가 한 말을 들으면 잡니다.</p>}
+          <button className={css.sound} aria-pressed={sound} onClick={() => { setSound(!sound); if (!sound) snore(.7) }}>{sound ? '소리 끄기' : '소리 켜기'}</button></div>
       </div>
+
       <div className={css.desk}>
-        <ol className={css.script} aria-label="내 대본">{lines.map((l, i) => (
-          <li key={i} data-line={i}>
-            <p>{pieces(l, i)}{!heard(l, b.words, b.name).length && i > 0 && <button className={css.fix} onClick={() => show({ line: i, ask: (i - 1) % ASKS.length, own: true })} aria-label={`${i + 1}번째 문장 고치기`}>고치기</button>}</p>
-            {open?.line === i && (
-              <div className={css.swap} data-swap>
-                <p>{w ? <><b>‘{w.f}’</b> {count(w.b)}명이 이미 한 말입니다.</> : '이 문장을 바꿉니다.'} <b>정말 있었던 일</b>로 바꿔 보세요.</p>
-                <div className={css.asks} role="tablist" aria-label="무엇을 떠올릴까요">{ASKS.map((a, k) => <button key={a.ask} role="tab" aria-selected={!open.own && open.ask === k} onClick={() => setOpen({ ...open, ask: k, own: false })}>{a.ask}</button>)}<button role="tab" aria-selected={!!open.own} onClick={() => show({ ...open, own: true })}>직접 쓰기</button></div>
-                {open.own ? (
-                  <form onSubmit={e => { e.preventDefault(); const v = field.current?.value.trim(); if (v) swap(i, v) }}><textarea ref={field} rows={2} maxLength={160} defaultValue={mine ? l : ''} placeholder="그날 있었던 일을 한 문장으로" aria-label="바꿀 문장" /><button className="btn">이 문장으로 바꾸기</button></form>
-                ) : <ul className={css.sparks}>{ASKS[open.ask].sparks.map(s => <li key={s.word}><button onClick={() => swap(i, s.line)} data-spark={s.word}><b>{s.word}</b><span>AI는 {never[s.word]}번</span></button></li>)}</ul>}
-                <p className={css.small}>AI가 책을 소개한 {num(intros)}편에서 센 횟수입니다.</p>
-                <button className={css.shut} onClick={() => setOpen(null)}>닫기</button>
+        {demo ? (
+          <div className={css.demo}>
+            <p className={css.by}>AI가 써 준 소개</p><p className={css.speech} aria-hidden="true">{live || ' '}</p>
+            <button className="btn line" onClick={stop} data-skip>바로 시작하기</button>
+          </div>
+        ) : !final ? (
+          <form className={css.ask} data-ask={step + 1} onSubmit={e => { e.preventDefault(); if (draft.trim()) answer(draft) }}>
+            <ol className={css.steps} aria-label={`질문 ${ASKS.length}개 중 ${step + 1}번째`}>{ASKS.map((a, i) => <li key={a.ask} data-now={i === step ? '' : undefined} data-past={i < step ? '' : undefined} />)}</ol>
+            <div className={css.asker}>
+              <svg viewBox="2 -10 96 104" aria-hidden="true" dangerouslySetInnerHTML={{ __html: person(asker.seat, asker.up >= 0) }} />
+              <div>
+                <p>{asker.up < 0 ? '음냐, 그 얘긴 제가 벌써 했는데요.' : asker.up ? `${asker.up}명이 깼어요! 그 얘긴 처음 들어요.` : '계속 듣고 있어요.'}</p>
+                <h2 ref={asked} tabIndex={-1}>{ASKS[step].ask}</h2>
               </div>
-            )}
-          </li>
-        ))}</ol>
-        <div className={css.act}>
-          {talking && !mic ? <button className="btn" onClick={stop}>그만 듣기</button> : !talking && still > n / 3 && worst ? <button className="btn" onClick={() => { const i = lines.findIndex(l => heard(l, b.words, b.name).some(h => h.word.s === worst.s)); show({ line: i, word: worst.s, ask: Math.max(0, i - 1) % ASKS.length }) }} data-next>가장 많이 재운 말 ‘{worst.f}’ 바꾸기</button> : null}
-          {!talking && <button className="btn line" onClick={() => play(70)} data-play>객석에 들려주기</button>}
-          <button className={css.sound} aria-pressed={sound} onClick={() => { setSound(!sound); if (!sound) snore(.7) }}>{sound ? '코 고는 소리 끄기' : '코 고는 소리 켜기'}</button>
-        </div>
-        <Mic onText={t => { clearTimeout(timer.current); setFresh([]); setLive(t); if (!mic) { setMic(true); setOpen(null); see() } }} onFail={() => { setMic(false); setLive(null) }} onDone={s => { setMic(false); setLive(null); setSpoken(s) }} onSilent={() => play(190, () => setSpoken({ text: lines.join(' '), secs: Math.round(lines.join('').length * .19), silent: true }))} ready={still <= n / 3} />
-        {spoken && <Report spoken={spoken} book={b} />}
-        {(still <= n / 3 || spoken) && <Bring name={b.name} lines={lines} url={url} />}
-        <div className={css.tools}>
-          <button onClick={share} data-share>이 객석 보내기</button><button onClick={save} data-save>그림으로 저장</button><button onClick={keep} data-keep>대본 남겨 두기</button><button onClick={() => setPaste(paste === null ? '' : null)} aria-expanded={paste !== null} data-paste>내 대본 붙여 넣기</button>{mine && <button onClick={() => { change(first); setMine(false); setFrom(false); setOpen(null); history.replaceState(null, '', location.pathname) }}>처음으로</button>}
-        </div>
-        {paste !== null && <form className={css.paste} onSubmit={e => { e.preventDefault(); const t = split(paste); if (t.length) { change(t); setPaste(null); setOpen(null); see() } else setNote('붙여 넣은 글이 비어 있습니다.') }}><textarea rows={5} value={paste} onChange={e => setPaste(e.target.value)} maxLength={1200} placeholder={`『${b.name}』${obj} 소개하는 대본을 붙여 넣으세요. AI가 써 준 것도 좋습니다.`} aria-label="내 대본" /><button className="btn">객석에 앉은 사람에게 들려주기</button><p className={css.small}>글은 서버로 보내지 않고 이 화면에서만 셉니다.</p></form>}
+            </div>
+            <textarea ref={field} rows={2} maxLength={120} value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && draft.trim()) { e.preventDefault(); answer(draft) } }} placeholder={ASKS[step].hint} aria-label="내 대답" />
+            <p className={css.warn} role="status" data-warn={warn ? '' : undefined}>{warn ? <><b>‘{warn.f}’</b>에 {count(warn.b)}명이 다시 좁니다. AI가 많이 쓴 말이에요.</> : draft.trim() ? '이 객석을 재우는 말이 없어요.' : `떠오르지 않으면 하나 눌러 내 일로 고쳐 쓰세요. 횟수는 AI의 책 소개 ${num(intros)}편에서 셌어요.`}</p>
+            {!draft && <ul className={css.examples} aria-label="대답의 예">{ASKS[step].sparks.slice(0, 4).map(s => <li key={s.word}><button type="button" onClick={() => { setDraft(s.line); setTimeout(() => field.current?.focus({ preventScroll: true }), 0) }} data-spark={s.word}>{s.word}<span>AI는 {never[s.word]}번</span></button></li>)}</ul>}
+            <button className="btn" disabled={!draft.trim()} data-answer>대답하기</button>
+            <div className={css.also}><Mic plain label="말로 대답하기" onText={t => setDraft(t.slice(0, 120))} onDone={() => {}} onFail={() => {}} /><button type="button" className={css.link} onClick={() => answer('')} data-pass>건너뛰기</button>{step > 0 ? <button type="button" className={css.link} onClick={back}>앞 질문으로</button> : <button type="button" className={css.link} onClick={() => setPaste(paste === null ? '' : null)} aria-expanded={paste !== null} data-paste>이미 쓴 대본이 있어요</button>}</div>
+            <p className={css.instead}>AI라면 이렇게 말했을 자리입니다. <s>{ai[step]}</s></p>
+          </form>
+        ) : (
+          <div className={css.done} data-done>
+            <h2 ref={asked} tabIndex={-1}>{from ? '받은 소개입니다' : `${secs}초 소개가 완성됐습니다`}</h2>
+            <dl className={css.versus}><div><dt>AI가 써 준 소개</dt><dd>{worstCase}명이 잡니다</dd></div><div data-mine><dt>{from ? '이 소개' : '내 소개'}</dt><dd>{own ? `${own}명${own < worstCase ? '만' : '이'} 잡니다` : '모두 듣습니다'}</dd></div></dl>
+            <ol className={css.script} aria-label="내 대본">{script.map((l, i) => (
+              <li key={i} data-line={i}>{edit === i ? (
+                <form onSubmit={e => { e.preventDefault(); const v = field.current?.value.trim(); setFinal(script.flatMap((x, k) => (k === i ? (v ? [v] : []) : [x]))); setEdit(null) }}><textarea ref={field} rows={2} maxLength={160} defaultValue={l} aria-label={`${i + 1}번째 문장`} autoFocus /><button className="btn">이 문장으로 바꾸기</button></form>
+              ) : <div className={css.row}><p>{marked(l)}</p><button className={css.link} onClick={() => setEdit(i)} aria-label={`${i + 1}번째 문장 고치기`}>고치기</button></div>}</li>
+            ))}</ol>
+            {talking && spoken === null && <p className={css.warn} role="status">객석이 듣고 있습니다.</p>}
+            <Mic label="소리 내어 한 번 해 보기" onText={t => { clearTimeout(timer.current); setFresh([]); setSpoken(null); if (live === null) see(); setLive(t) }} onFail={() => setLive(null)} onDone={s => { setLive(null); setSpoken(s) }} onSilent={() => { see(); play(script.join(' '), 190, () => setSpoken({ text: script.join(' '), secs, silent: true })) }} />
+            {spoken && <Report spoken={spoken} book={b} />}
+            <Bring name={b.name} lines={script} url={url} />
+            <div className={css.also}><button className={css.link} onClick={() => copy(script.join('\n'), '대본을 복사했습니다.')} data-copy>대본 복사</button><button className={css.link} onClick={share} data-share>객석째 보내기</button><button className={css.link} onClick={save} data-save>그림으로 저장</button><button className={css.link} onClick={keep} data-keep>이 브라우저에 남기기</button><button className={css.link} onClick={restart} data-again>{from ? '나도 질문 받기' : '처음부터 다시'}</button></div>
+          </div>
+        )}
+        {paste !== null && !final && <form className={css.paste} onSubmit={e => { e.preventDefault(); const t = split(paste); if (t.length) { setFinal(t); setPaste(null); see() } else setNote('붙여 넣은 글이 비어 있습니다.') }}><textarea rows={5} value={paste} onChange={e => setPaste(e.target.value)} maxLength={1200} placeholder={`『${b.name}』${josa(b.name, '을', '를')} 소개하는 대본을 붙여 넣으세요. AI가 써 준 것도 좋습니다.`} aria-label="내 대본" /><button className="btn">객석에 들려주기</button></form>}
         <p className={css.said} role="status">{note}</p>
+        <p className={css.small}>대본은 서버로 보내지 않습니다. <Link href="/books">다른 책 고르기</Link></p>
       </div>
     </section>
   )
@@ -107,9 +138,9 @@ export default function Stage({ book: b, first, week, intros, never, when = '' }
 function Report({ spoken: s, book: b }: { spoken: Spoken; book: StageBook }) {
   const n = b.seats.length, hit = [...new Map(heard(s.text, b.words, b.name).map(h => [h.word.s, h.word])).values()].sort((x, y) => count(y.b) - count(x.b)), z = count(asleep(s.text, b.words, b.name))
   return (
-    <div className={css.report} data-report>
-      <p><b>{n}명 중 {n - z}명이 끝까지 깨어 있었습니다.</b> {s.silent ? `소리 내어 읽으면 약 ${s.secs}초입니다.` : `${s.secs}초 동안 말했습니다.`} {s.secs > 60 ? '1분을 넘겼으니 한 문장을 빼 보세요.' : `1분까지 ${60 - s.secs}초 남았습니다.`}</p>
-      {hit.length > 0 && <p>많이 재운 말: {hit.slice(0, 3).map(w => `‘${w.f}’ ${count(w.b)}명`).join(', ')}</p>}
+    <div className={css.report} data-report role="status">
+      <p><b>{n}명 중 {n - z}명이 끝까지 들었습니다.</b> {s.silent ? `소리 내어 읽으면 약 ${s.secs}초입니다.` : `${s.secs}초 동안 말했습니다.`}</p>
+      {hit.length > 0 && <p>재운 말: {hit.slice(0, 3).map(w => `‘${w.f}’ ${count(w.b)}명`).join(', ')}</p>}
       {!s.silent && s.text && <p className={css.small}>알아들은 말: {s.text}</p>}
     </div>
   )

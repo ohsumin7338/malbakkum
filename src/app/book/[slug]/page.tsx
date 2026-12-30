@@ -12,7 +12,7 @@ export const generateStaticParams = () => (latest()?.books ?? []).map(b => ({ sl
 type P = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const b = findBook(decode((await params).slug)); if (!b) return { title: '객석이 없는 책', robots: { index: false } }
-  const w = b.words.slice(0, 4).map(x => x.f), title = `『${b.name}』 소개, AI가 이미 한 말`, description = `AI가 『${b.name}』을 소개한 ${b.n}편에서 가장 많이 한 말은 ${w.join(', ')}입니다. 이 말을 내 이야기로 바꿔 객석을 깨우는 1분 책 소개 연습입니다.`
+  const w = b.words.slice(0, 4).map(x => x.f), title = `『${b.name}』 소개, AI가 이미 한 말`, description = `AI가 『${b.name}』을 소개한 ${b.n}편에서 가장 많이 한 말은 ${w.join(', ')}입니다. 관객의 질문 네 개에 대답하면 나만 할 수 있는 30초 소개가 됩니다.`
   return { title, description, alternates: { canonical: bookPath(b.slug) }, openGraph: { title, description, url: bookPath(b.slug) } }
 }
 export default async function BookPage({ params }: P) {
