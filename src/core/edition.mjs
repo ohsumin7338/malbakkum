@@ -1,48 +1,27 @@
 // @ts-check
-// 공개해도 되는 최소 파생 자료(한 판)의 모양과 검사.
-import { week } from './normalize.mjs'
-import { checkAtlas } from './way.mjs'
+import { count } from './words.mjs'
+export const SEATS = 24
+/** @typedef {import('./words.mjs').Word} Word */
+/** @typedef {{ id: string, slug: string, name: string, n: number, seats: { q: number, w: number }[], words: Word[], lead: string[], tone: string | null }} Book n 전체 소개 편수, lead 가장 많이 한 이름씨, tone 가장 많이 한 꾸밈말 */
+/** @typedef {{ schema: 2, edition: string, weeks: string[], methodology: string, syncedAt: string, answers: number, intros: number, never: Record<string, number>, questions: { slug: string, text: string, answers: number }[], books: Book[] }} Edition */
 
-/**
- * @typedef {import('./select.mjs').Pair} Pair
- * @typedef {import('./select.mjs').Side} Side
- * @typedef {'standard' | 'focus' | 'explore'} Mode
- * @typedef {{ schema: 1, synthetic: boolean, edition: string, methodology: string, from: string, to: string, syncedAt: string, mode: Mode,
- *   rule: { minHits: number, minTrials: number, minBooks: number }, questionsRead: number, summary: ReturnType<typeof import('./select.mjs').summarize>, atlas: import('./way.mjs').Atlas, pairs: Pair[] }} Edition
- */
-
-/** @param {number} count @param {number} min @returns {Mode} */
-export function modeOf(count, min) { return min < 2 ? 'explore' : count >= 3 ? 'standard' : 'focus' }
-
-/** @param {unknown} value @returns {string[]} 문제 목록. 비어 있으면 통과 */
-export function checkEdition(value) {
+/** @param {any} e @returns {string[]} 공개하면 안 되는 이유 */
+export function checkEdition(e) {
   /** @type {string[]} */
-  const bad = []
-  const e = /** @type {Edition} */ (value)
-  if (!e || typeof e !== 'object' || e.schema !== 1) return ['판 파일의 schema가 1이 아닙니다']
-  for (const k of /** @type {const} */ (['edition', 'from', 'to'])) { try { week(e[k], k) } catch (x) { bad.push(String(/** @type {Error} */ (x).message)) } }
-  if (!e.methodology) bad.push('methodology가 없습니다')
-  if (typeof e.synthetic !== 'boolean') bad.push('synthetic 표시가 없습니다')
-  if (Number.isNaN(Date.parse(e.syncedAt))) bad.push('syncedAt이 날짜가 아닙니다')
-  if (!Array.isArray(e.pairs) || !e.pairs.length) return [...bad, '문제가 하나도 없습니다']
-  if (!e.summary || !(e.summary.books >= e.summary.oneQuestion) || !Array.isArray(e.summary.questions)) bad.push('판 요약이 없습니다')
-  bad.push(...checkAtlas(e.atlas, e.rule))
-  const ids = new Set()
-  for (const p of e.pairs) {
-    const at = `${p.book?.name ?? '?'}(${p.id})`
-    if (!p.id || ids.has(p.id)) bad.push(`${at}: id가 없거나 겹칩니다`)
-    ids.add(p.id)
-    if (!p.book?.id || !p.book.slug || !p.book.name) bad.push(`${at}: 책 정보가 비었습니다`)
-    if (!p.a?.slug || !p.b?.slug || p.a.slug === p.b.slug) bad.push(`${at}: 질문 두 개가 필요합니다`)
-    for (const s of [p.a, p.b]) {
-      if (!s?.text) bad.push(`${at}: 질문 원문이 없습니다`)
-      if (!(Number.isSafeInteger(s?.hits) && Number.isSafeInteger(s?.n) && s.hits >= e.rule.minHits && s.hits <= s.n && s.n >= e.rule.minTrials)) bad.push(`${at}: 언급 수가 기준과 맞지 않습니다`)
-      if (!Array.isArray(s?.byModel) || s.byModel.reduce((n, m) => n + m.hits, 0) !== s.hits || s.byModel.reduce((n, m) => n + m.n, 0) !== s.n) bad.push(`${at}: AI별 수를 더한 값이 합계와 다릅니다`)
-    }
-    if (!(p.common >= 1 && p.common <= p.union && p.union === p.a.books + p.b.books - p.common)) bad.push(`${at}: 합집합과 교집합이 맞지 않습니다`)
-    for (const n of [p.neighborA, p.neighborB]) {
-      if (n && (n.hits < e.rule.minHits || n.n < e.rule.minTrials || n.book.id === p.book.id || (n.other && n.other.hits >= e.rule.minHits && n.other.n >= e.rule.minTrials))) bad.push(`${at}: 옆자리 책 ${n.book.name}이 한쪽 기준에만 맞지 않습니다`)
-    }
+  const bad = [], day = /^\d{4}-\d{2}-\d{2}$/
+  if (e?.schema !== 2) return ['형식이 다릅니다']
+  if (!day.test(e.edition) || !e.weeks?.length || e.weeks[0] !== e.edition || !e.weeks.every((/** @type {string} */ w) => day.test(w))) bad.push('측정 주가 이상합니다')
+  if (!(e.books?.length >= 5)) bad.push('소개할 책이 다섯 권보다 적습니다')
+  const slugs = new Set()
+  for (const b of e.books ?? []) {
+    const full = 2 ** b.seats.length - 1
+    if (slugs.has(b.slug)) bad.push(`${b.name}: 주소가 겹칩니다`); slugs.add(b.slug)
+    if (b.seats.length > SEATS || b.seats.length > b.n || b.seats.length < 8) bad.push(`${b.name}: 자리 수가 이상합니다`)
+    if (b.seats.some((/** @type {any} */ s) => !e.questions[s.q] || !e.weeks[s.w])) bad.push(`${b.name}: 없는 질문이나 주를 가리킵니다`)
+    if (b.words.some((/** @type {Word} */ w) => !w.b || (w.b & ~full) || count(w.b) > w.t || w.t > b.n)) bad.push(`${b.name}: 낱말 수가 맞지 않습니다`)
+    if (b.lead.length < 3) bad.push(`${b.name}: 첫 소개를 만들 낱말이 모자랍니다`)
   }
+  if (Object.values(e.never ?? {}).some(n => n < 0 || n > e.intros)) bad.push('안 한 말의 횟수가 이상합니다')
+  if (/response_text|grk_/.test(JSON.stringify(e))) bad.push('원문이나 키가 섞였습니다')
   return bad
 }

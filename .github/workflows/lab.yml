@@ -13,8 +13,8 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/cache@v4
         with: { path: .cache/genrank, key: 'genrank-lab-${{ github.run_id }}', restore-keys: genrank-lab- }
-      - run: node scripts/lab.mjs
+      - run: node scripts/sync.mjs
         env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
       - run: |
           git config user.name "malbakkum-sync"; git config user.email "sync@users.noreply.github.com"
-          git add lab-out.json && (git diff --cached --quiet || (git commit -m "lab" && git push))
+          git add data && (git diff --cached --quiet || (git commit -m "lab" && git push))

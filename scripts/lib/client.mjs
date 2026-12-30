@@ -1,8 +1,8 @@
-// GenRank.com API v2 클라이언트. 계정 한도보다 낮은 자체 상한(분당 8, 하루 80, 월 800)을 지킨다.
+// GenRank.com API v2 클라이언트. 계정 한도보다 낮은 자체 상한(분당 24, 하루 600, 월 5000. 참가자 한도는 분당 30, 하루 1,000, 월 10,000)을 지킨다.
 import { readJson, writeAtomic } from './util.mjs'
 
 const BASE = 'https://www.genrank.com/api/v2'
-export const LIMITS = { minute: 8, day: 80, month: 800 }
+export const LIMITS = { minute: 24, day: 600, month: 5000 }
 
 export class ApiError extends Error {
   /** kind: auth | quota | rate | unavailable | timeout | network | notfound | gone | moved | request | badjson */
