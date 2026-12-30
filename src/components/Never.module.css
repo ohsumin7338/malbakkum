@@ -1,0 +1,5 @@
+.never { position: relative; display: grid; gap: 28px; padding: 32px 22px 150px; border-radius: 24px; background: var(--seat); overflow: hidden; }
+.never ul { display: flex; flex-wrap: wrap; gap: 8px; } .never li { display: flex; align-items: baseline; gap: 8px; padding: 6px 14px; border-radius: 20px; background: var(--ink); } .never li[data-zero] { background: var(--lamp); color: var(--ink); }
+.never b { font: 400 1.25rem var(--show); } .never span { font-size: .9375rem; }
+.face { position: absolute; right: 12px; bottom: -14px; width: 140px; }
+@media (min-width: 800px) { .never { grid-template-columns: 1.1fr 1fr; padding: 56px 48px; gap: 48px; align-items: center; } .never ul { padding-bottom: 120px; } .face { width: 190px; right: 40px; } }

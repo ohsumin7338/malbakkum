@@ -22,7 +22,7 @@
     "ready": "node scripts/ready.mjs"
   },
   "dependencies": {
-    "@fontsource/hahmlet": "^6.0.0",
+    "@fontsource/bagel-fat-one": "^6.0.1",
     "@fontsource/ibm-plex-sans-kr": "^6.0.0",
     "next": "^16.5.3",
     "qrcode": "^1.5.4",

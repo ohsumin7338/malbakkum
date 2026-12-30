@@ -1,0 +1,5 @@
+.week { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .week li:first-child { grid-column: 1 / -1; }
+.week a { display: grid; grid-template-rows: 96px auto; height: 100%; border-radius: 18px; background: var(--floor); text-decoration: none; overflow: hidden; } .week a:hover { background: #2C2740; }
+.week svg { height: 108px; justify-self: center; align-self: start; margin-top: 6px; } .week span { position: relative; padding: 10px 14px 14px; background: #37314B; line-height: 1.4; } .week b { display: block; font: 400 1.0625rem var(--show); color: var(--lamp); }
+.week li:first-child a { background: var(--lamp); } .week li:first-child span { background: var(--paper); color: var(--ink); } .week li:first-child b { color: var(--seat); }
+@media (min-width: 800px) { .week { grid-template-columns: repeat(7, 1fr); } .week li:first-child { grid-column: auto; } }

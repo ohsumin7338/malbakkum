@@ -27,9 +27,4 @@ export function env(name) {
   return ''
 }
 
-/** 실측 판이 있으면 그것, 없으면 가상 자료로 하는 내부 리허설. */
-export function target() {
-  const index = readJson(at('data/index.json'))
-  if (index?.editions?.length) return { real: true, dataDir: at('data'), distDir: '.next' }
-  return { real: false, dataDir: at('.rehearsal-data'), distDir: '.next-rehearsal' }
-}
+export const target = () => ({ real: true, dataDir: at('data'), distDir: '.next' })
