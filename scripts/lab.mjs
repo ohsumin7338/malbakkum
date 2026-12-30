@@ -12,15 +12,16 @@ try {
   const runs = await client.get('/runs', { language: 'ko' }); const weeks = [...new Set(runs.runs.filter(r => r.scope === 'national' && r.status === 'completed').map(r => r.week_start))].sort().reverse().slice(0, conf.weeks); out.weeks = weeks
   for (const [room, cats] of Object.entries(conf.rooms)) {
     const qs = new Map
-    for (const k of cats) { const r = await cached(`q-${k}`, () => client.get(`/categories/${k}/questions`, { language: 'ko', limit: 200 })); for (const q of r.questions) if (q.status === 'active' && !q.region_id) qs.set(q.slug, q.text) }
+    for (const k of cats) { const r = await cached(`q-${k}`, () => client.get(`/categories/${k}/questions`, { language: 'ko', limit: 200 })).catch(e => { if (['quota', 'auth'].includes(e.kind)) throw e; console.log(k, e.kind); return { questions: [] } }); for (const q of r.questions) if (q.status === 'active' && !q.region_id) qs.set(q.slug, q.text) }
     out.questions[room] = Object.fromEntries(qs)
     if (conf.listOnly?.includes(room)) continue
-    const S = new Map
-    for (const slug of qs.keys()) for (const w of weeks) {
+    const S = new Map, only = conf.match?.[room] && new RegExp(conf.match[room])
+    for (const slug of [...qs].filter(([, t]) => !only || only.test(t)).map(x => x[0])) for (const w of weeks) {
       let r; try { r = await cached(`${w}-${slug}`, () => client.get(`/questions/${slug}/results`, { language: 'ko', week: w })) } catch (e) { if (['quota', 'auth'].includes(e.kind)) throw e; continue }
       out.sample ??= { keys: Object.keys(r.responses?.[0] ?? {}), statuses: [...new Set((r.responses ?? []).map(x => x.status))] }
       for (const a of r.responses ?? []) { if (!a.response_text) continue; for (const [id, s] of passages(a.response_text, a.entities)) { const e = a.entities.find(x => x.id === id), v = S.get(id) ?? { name: e.name, slug: e.slug, answers: [] }; v.answers.push({ q: slug, w, m: a.model_id, s }); S.set(id, v) } }
     }
+    const all = [...S.values()].flatMap(v => v.answers.map(a => a.s)); out.never ??= {}; out.never[room] = { passages: all.length, answers: new Set([...S.values()].flatMap(v => v.answers.map(a => a.q + a.w + a.m))).size, words: Object.fromEntries((conf.never ?? []).map(w => [w, all.filter(s => new RegExp(w).test(s)).length])) }
     out.subjects[room] = [...S.values()].sort((a, b) => b.answers.length - a.answers.length).slice(0, conf.top).map(v => {
       const n = new Map; for (const a of v.answers) for (const [s, t] of new Map(tokens(a.s).map(t => [stem(t), t]))) { const x = n.get(s) ?? { c: 0, f: {} }; x.c++; x.f[t] = (x.f[t] ?? 0) + 1; n.set(s, x) }
       const len = v.answers.map(a => a.s.length).sort((a, b) => a - b)
