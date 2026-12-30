@@ -39,14 +39,14 @@ function seat(list) {
   return out
 }
 /** 제목 바로 뒤에 거듭 붙는 이름은 저자로 본다. 소개할 때 안 할 수 없는 말이라 세지 않는다. */
-const authorsOf = list => { const at = new Map; for (const x of list) { const head = tokens(x.s.slice(0, 26)).slice(0, 3).map(stem); for (const s of new Set(head)) at.set(s, (at.get(s) ?? 0) + 1) } return new Set([...at].filter(([, n]) => n >= Math.max(3, list.length * .2)).map(([s]) => s)) }
+const authorsOf = list => { const at = new Map; for (const x of list) { const head = tokens(x.s.slice(0, 18)).slice(0, 2).map(stem); for (const s of new Set(head)) at.set(s, (at.get(s) ?? 0) + 1) } return new Set([...at].filter(([, n]) => n >= Math.max(3, list.length * .3)).map(([s]) => s)) }
 
 export function bookOf({ id, slug, name, list }) {
   const title = titleOf(name), own = new Set(tokens(title).map(stem)), who = authorsOf(list), seats = seat(list), map = new Map
   const add = (x, bit) => { for (const [s, f] of new Map(tokens(x.s).map(t => [stem(t), t]))) { if (common(f) || own.has(s) || who.has(s)) continue; const v = map.get(s) ?? { s, b: 0, t: 0, f: {}, noun: 0, tone: 0 }; v.t++; if (bit >= 0) v.b |= 2 ** bit; v.f[f] = (v.f[f] ?? 0) + 1; if (nounForm(f)) v.noun++; if (/(한|적인|로운|스러운)$/.test(f)) v.tone++; map.set(s, v) } }
   for (const x of list) add(x, seats.indexOf(x))
   const top = v => Object.entries(v.f).sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)[0][0], all = [...map.values()].filter(v => v.b).sort((a, b) => count(b.b) - count(a.b) || b.t - a.t || (a.s < b.s ? -1 : 1))
-  const noun = v => v.noun === v.t && v.f[v.s] && Object.keys(v.f).some(f => /^(을|를|의|와|과|이|가)$/.test(f.slice(v.s.length)) && f.startsWith(v.s)), tone = all.find(v => v.tone >= 3 && v.tone > v.noun)
+  const noun = v => v.noun === v.t && !/(는지|었|았|게|던|면|서로|으로)$/.test(v.s) && v.f[v.s] && Object.keys(v.f).some(f => /^(을|를|의|와|과|이|가)$/.test(f.slice(v.s.length)) && f.startsWith(v.s)), tone = all.find(v => v.tone >= 3 && v.tone > v.noun)
   return { id, slug, name: title, n: list.length, seats: seats.map(({ q, w }) => ({ q, w })), words: all.map(v => ({ s: v.s, f: top(v), b: v.b, t: v.t })), lead: all.filter(noun).slice(0, 6).map(v => v.s), tone: tone ? Object.entries(tone.f).filter(([f]) => /(한|적인|로운|스러운)$/.test(f)).sort((a, b) => b[1] - a[1])[0][0] : null, who: [...who] }
 }
 
@@ -57,7 +57,7 @@ export async function run({ client, cacheDir, log = () => {}, now = Date.now() }
   const got = []
   for (const [q, x] of questions.entries()) for (const [w, week] of weeks.entries()) { const r = await resultOf(client, cacheDir, x.slug, week); if (r) got.push({ q, w, r }) }
   const major = got.find(g => g.w === 0)?.r.methodology; if (!major) return { edition: null }
-  return { edition: build({ questions, weeks, got: got.filter(g => g.r.methodology === major), methodology: major, now }), latestWeek: weeks[0] }
+  return { edition: build({ questions, weeks, got, methodology: major, now }), latestWeek: weeks[0] }
 }
 export function build({ questions, weeks, got, methodology, now }) {
   const books = new Map, asked = questions.map(() => 0); let answers = 0, intros = 0

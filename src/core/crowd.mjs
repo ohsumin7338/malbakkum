@@ -124,13 +124,13 @@ export function person(i, on) {
 export const chair = on => p('M4 132c-2-16 1-27 9-29 24-4 50-4 74 0 8 2 11 13 9 29Z', on ? SEAT_ON : SEAT) + `<path d="M14 110c22-4 50-4 72 0" fill="none" stroke="#FFF" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/>`
 
 /** 불이 꺼진 자리의 색. 화면과 그림이 같은 필터를 쓴다. */
-export const DIM = '<filter id="dim" color-interpolation-filters="sRGB"><feColorMatrix values=".36 .10 .04 0 .035  .06 .36 .06 0 .035  .07 .12 .42 0 .085  0 0 0 1 0"/></filter>'
+export const DIM = '<filter id="dim" color-interpolation-filters="sRGB"><feColorMatrix values=".36 .10 .04 0 .035  .06 .36 .06 0 .035  .07 .12 .42 0 .085  0 0 0 1 0"/></filter><radialGradient id="lamp"><stop offset="0" stop-color="#FFD35C" stop-opacity=".62"/><stop offset=".55" stop-color="#FFD35C" stop-opacity=".26"/><stop offset="1" stop-color="#FFD35C" stop-opacity="0"/></radialGradient>'
 /** 객석을 한 장으로. 뒷줄부터 그려 앞줄이 뒷줄을 가린다. @param {{ on: (i: number) => boolean, n: number, cols: number, w: number, h: number, gap?: number }} o */
 export function hall({ on, n, cols, w, h, gap = 88 }) {
   const rows = Math.ceil(n / cols), k = w / ((cols - .5) * gap + 40), step = (h / k - 150) / Math.max(1, rows - 1), out = []
   for (let r = 0; r < rows; r++) {
     const mine = Array.from({ length: Math.min(cols, n - r * cols) }, (_, c) => r * cols + c), lit = [], row = []
-    for (const [c, i] of mine.entries()) { const at = `translate(${c * gap + (r % 2 ? gap / 2 : 0) - 14} ${r * step + 12})`, a = on(i); if (a) lit.push(`<ellipse cx="50" cy="56" rx="66" ry="72" fill="${LAMP}" opacity=".26" transform="${at}"/>`); row.push(`<g transform="${at}"${a ? '' : ' filter="url(#dim)"'}>${person(i, a)}<g transform="translate(0 20)">${chair(a)}</g></g>`) }
+    for (const [c, i] of mine.entries()) { const at = `translate(${c * gap + (r % 2 ? gap / 2 : 0) - 14} ${r * step + 12})`, a = on(i); if (a) lit.push(`<circle cx="50" cy="58" r="84" fill="url(#lamp)" transform="${at}"/>`); row.push(`<g transform="${at}"${a ? '' : ' filter="url(#dim)"'}>${person(i, a)}<g transform="translate(0 20)">${chair(a)}</g></g>`) }
     out.push(...lit, ...row)
   }
   return `<defs>${DIM}</defs><g transform="scale(${k})">${out.join('')}</g>`
