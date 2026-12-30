@@ -1,0 +1,2 @@
+{ "keys": "content|orgs|places|people|기업|취업|채용|직장", "weeks": 4, "top": 40,
+  "rooms": { "books": ["content-books"], "orgs": ["orgs"], "movies": ["content-movies"], "places": ["places"] }, "listOnly": ["orgs", "movies", "places"] }
